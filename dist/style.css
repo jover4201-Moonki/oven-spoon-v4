@@ -905,3 +905,49 @@ nav{gap:18px;min-width:0}
   .nav-sub{border-left:0;padding-left:0;justify-content:flex-end}
   .nav-sub button{font-size:12.5px;height:28px}
 }
+
+/* 리뷰와 별점 (2026-12-20) */
+.reviews{margin:34px 0 10px;padding:22px 22px 8px;border-radius:20px;background:#fff;box-shadow:0 0 0 1.5px #f6dde6 inset}
+.rv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:14px}
+.rv-head h3{margin:0}
+.rv-avg{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.rv-avg b{font-size:20px;color:var(--ink)}
+.rv-stars{display:inline-flex;gap:1px;vertical-align:middle}
+.rv-stars svg{width:17px;height:17px;fill:#f1dfe5}
+.rv-stars .on svg{fill:#f5b83d}
+.rv-form{display:grid;gap:12px;padding:16px;border-radius:16px;background:#fff7f9;margin-bottom:8px}
+.rv-pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.rv-pick legend{font-size:15px;font-weight:700;margin-bottom:6px;padding:0}
+.rv-pick label{cursor:pointer;display:inline-flex;padding:3px;border-radius:10px}
+.rv-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-pick svg{width:34px;height:34px;fill:#f1dfe5;transition:fill .12s}
+.rv-pick label.on svg,.rv-pick label:hover svg{fill:#f5b83d}
+.rv-pick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.rv-pick output{margin-left:10px;font-size:15px;font-weight:700;color:var(--accent)}
+.rv-fields{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:10px;align-items:start}
+.rv-fields label{display:grid;gap:5px;font-size:15px;font-weight:650;align-content:start;min-width:0}
+.rv-fields small{font-weight:500;color:var(--muted)}
+.rv-fields input,.rv-fields textarea{font:inherit;font-size:16px;font-weight:450;padding:10px 12px;border-radius:12px;border:1.5px solid #f0d5de;background:#fff;color:var(--ink);min-height:46px;resize:vertical;width:100%;box-sizing:border-box;min-width:0}
+.rv-fields input:focus,.rv-fields textarea:focus{outline:none;border-color:var(--accent)}
+.rv-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rv-submit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rv-submit small{font-size:13px;color:var(--muted)}
+.rv-submit button{background:var(--accent);color:#fff;font-size:16px;font-weight:750;padding:0 22px;height:46px;border-radius:999px}
+.rv-submit button:disabled{opacity:.6}
+.rv-off{padding:14px 16px;border-radius:14px;background:#fff7f9;color:var(--muted);font-size:15px}
+.rv-list{list-style:none;margin:0;padding:0}
+#content .rv-list li{padding:14px 2px;margin:0;border-top:1.5px dashed #f3dbe3;counter-increment:none}
+#content .rv-list li::before{content:none!important}
+#content .rv-list li:first-child{border-top:0}
+.rv-list p{margin:6px 0 0;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px}
+.rv-meta time{font-size:13px;color:var(--muted)}
+.rv-del{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:underline}
+.rv-empty{color:var(--muted);font-size:15px}
+@media(max-width:640px){
+  .reviews{padding:16px 14px 4px}
+  .rv-fields{grid-template-columns:1fr}
+  .rv-pick svg{width:38px;height:38px}
+  .rv-submit button{width:100%}
+}
+@media print{.reviews{display:none}}
