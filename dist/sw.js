@@ -1,6 +1,6 @@
 'use strict';
 // 자동 생성 파일: build-pwa.py가 만듭니다. 직접 고치지 마세요.
-const VERSION = '4787a8e58a0e';
+const VERSION = '63d26edce8ff';
 const CACHE = 'oven-spoon-' + VERSION;
 const PRECACHE = [
 "./",
