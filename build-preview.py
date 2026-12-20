@@ -14,6 +14,8 @@ def uri(name, mime):
     return 'data:' + mime + ';base64,' + base64.b64encode((dist / name).read_bytes()).decode('ascii')
 
 html = read('index.html')
+# PNG·ICO 파비콘 링크는 단일 파일 사본에서 빼고 SVG 아이콘만 data URI로 넣어요
+html = re.sub(r'\s*<link rel="icon" href="(?:favicon\.ico|icons/favicon-[^"]+)"[^>]*>', '', html)
 css = read('style.css').replace('PretendardVariable.woff2', uri('PretendardVariable.woff2','font/woff2'))
 css = '/*\n' + read('Pretendard-OFL.txt') + '\n*/\n' + css
 html = re.sub(r'<link rel="preload"[^>]*>', '', html)

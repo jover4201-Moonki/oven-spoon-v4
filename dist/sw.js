@@ -1,6 +1,6 @@
 'use strict';
 // 자동 생성 파일: build-pwa.py가 만듭니다. 직접 고치지 마세요.
-const VERSION = '63d26edce8ff';
+const VERSION = '891c8548e377';
 const CACHE = 'oven-spoon-' + VERSION;
 const PRECACHE = [
 "./",
@@ -9,7 +9,11 @@ const PRECACHE = [
 "app.js",
 "assets/recipe-photos/hero.webp",
 "catalog.js",
+"favicon.ico",
 "icons/apple-touch-icon.png",
+"icons/favicon-16x16.png",
+"icons/favicon-32x32.png",
+"icons/favicon-48x48.png",
 "icons/icon-192.png",
 "icons/icon-512.png",
 "icons/maskable-192.png",
