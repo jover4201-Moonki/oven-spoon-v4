@@ -1,6 +1,6 @@
 'use strict';
 // 자동 생성 파일: build-pwa.py가 만듭니다. 직접 고치지 마세요.
-const VERSION = '432955929e48';
+const VERSION = '4787a8e58a0e';
 const CACHE = 'oven-spoon-' + VERSION;
 const PRECACHE = [
 "./",
@@ -17,12 +17,15 @@ const PRECACHE = [
 "index.html",
 "loaf.svg",
 "manifest.webmanifest",
+"members.js",
 "photos.js",
 "pwa.js",
 "recipes.js",
 "reviews-config.js",
 "reviews.js",
-"style.css"
+"style.css",
+"vendor/supabase-LICENSE.txt",
+"vendor/supabase.js"
 ];
 const PHOTO_CACHE = 'oven-spoon-photos';
 const PHOTOS = [

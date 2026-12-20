@@ -15,13 +15,14 @@
   <meta name="apple-mobile-web-app-title" content="오븐 한 스푼">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script src="recipes.js?v=13" defer></script>
   <script src="catalog.js?v=13" defer></script>
   <script src="photos.js?v=13" defer></script>
   <script src="reviews-config.js?v=2" defer></script>
   <script src="reviews.js?v=1" defer></script>
   <script src="app.js?v=16" defer></script>
+  <script src="members.js?v=1" defer></script>
   <script src="pwa.js?v=2" defer data-pwa></script>
 </head>
 <body id="top">
@@ -40,6 +41,7 @@
       <div class="nav-sub">
         <button id="guide">초보자 가이드</button>
         <button id="convert">계량 도우미</button>
+        <button type="button" data-m="jump">회원 레시피</button>
       </div>
     </nav>
     <button id="favorites" class="pill" aria-pressed="false"><i data-icon="heart"></i>저장한 레시피<span id="savedCount" hidden></span></button>
@@ -147,6 +149,16 @@
       <noscript>레시피를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
       <div id="cards" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
       <div class="more-row"><button class="pill" id="moreRecipes" hidden>레시피 더 보기</button></div>
+    </section>
+    <section id="members" class="members" aria-labelledby="membersTitle" tabindex="-1">
+      <div class="section-heading m-head">
+        <h2 id="membersTitle">회원 레시피<span id="memberCount" class="m-count"></span></h2>
+        <button type="button" class="m-primary" data-m="write">+ 내 레시피 올리기</button>
+      </div>
+      <p class="m-lead">회원이 직접 만들어 사진과 함께 올린 레시피예요. 보기는 누구나, 올리기는 회원가입 후 로그인하면 돼요.</p>
+      <div id="memberAccount" class="m-account"></div>
+      <div id="memberCards" class="m-cards"></div>
+      <div class="more-row"><button class="pill" id="moreMembers" hidden>회원 레시피 더 보기</button></div>
     </section>
   </main>
   <footer class="wrap site-footer">

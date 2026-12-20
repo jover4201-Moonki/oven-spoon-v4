@@ -1065,6 +1065,76 @@ nav{gap:18px;min-width:0}
 @media print{.reviews{display:none}}
 .recipe-jumps{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:520px){.recipe-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 회원 레시피(members.js) ===== */
+.members{margin-top:64px;scroll-margin-top:20px}
+.members:focus{outline:none}
+.m-head{flex-wrap:wrap}
+.m-head h2{margin:0}
+.m-count{font-size:.7em;color:var(--soft);margin-left:.4em;font-weight:750}
+.m-lead{color:var(--muted);font-size:16px;margin:6px 0 4px}
+.m-account{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:15px;color:var(--muted);min-height:44px;margin-bottom:12px}
+.m-account b{color:var(--ink)}
+.m-account [aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.m-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px clamp(14px,1.6vw,24px)}
+.m-cards>.rv-off{grid-column:1/-1}
+.m-nophoto{display:grid;place-items:center;width:100%;height:100%;background:var(--vanilla,#fff1c9);color:var(--muted);font-size:15px;font-weight:650}
+.m-hidden-tag{background:#5a3d4a;color:#fff}
+.m-primary{background:var(--accent);color:#fff;font-size:16px;font-weight:750;padding:0 22px;min-height:46px;border-radius:999px}
+.m-primary:hover{color:#fff;filter:brightness(1.06)}
+.m-primary:disabled{opacity:.6}
+.m-danger{color:#a3263f!important}
+.m-tabs{display:flex;gap:8px;margin:4px 0 16px}
+.m-tabs button{flex:1;min-height:46px;border-radius:999px;background:var(--surface);font-size:16px;font-weight:700;color:var(--muted)}
+.m-tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.m-form{display:grid;gap:14px}
+.m-form label,.m-form fieldset{display:grid;gap:6px;font-size:16px;font-weight:680;min-width:0}
+.m-form small{font-weight:500;color:var(--muted);font-size:14px}
+.m-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.m-form textarea,.m-form select{font:inherit;font-size:16px;font-weight:450;padding:10px 12px;border-radius:12px;border:1.5px solid #f0d5de;background:#fff;color:var(--ink);min-height:46px;width:100%;box-sizing:border-box;min-width:0}
+.m-form textarea{resize:vertical;line-height:1.55}
+.m-form input:focus,.m-form textarea:focus,.m-form select:focus{outline:none;border-color:var(--accent)}
+.m-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m-form .m-check{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:15px;line-height:1.5}
+.m-check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.m-form fieldset{border:0;padding:0;margin:0}
+.m-form legend{padding:0;margin-bottom:6px;font-weight:680}
+.m-reasons{gap:4px!important}
+.m-hint{font-size:14px;color:var(--muted);line-height:1.55;margin:4px 0}
+.m-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:6px}
+.m-actions .pill,.m-empty .pill{background:var(--surface);color:var(--ink);min-height:46px;font-weight:700}
+.m-empty .pill{background:var(--accent);color:#fff}
+#content .m-thumbs{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+#content .m-thumbs li{position:relative;width:104px;height:104px;margin:0;padding:0;border-radius:14px;overflow:hidden;background:var(--surface)}
+#content .m-thumbs li::before{content:none}
+.m-thumbs img{width:100%;height:100%;object-fit:cover}
+.m-thumbs span{position:absolute;left:6px;top:6px;background:var(--accent);color:#fff;font-size:12px;font-weight:750;padding:2px 8px;border-radius:999px}
+.m-thumbs button{position:absolute;right:5px;top:5px;width:32px;height:32px;border-radius:50%;background:#000a;color:#fff;font-size:20px;line-height:1}
+.m-add{width:fit-content}
+.m-add input{position:absolute;opacity:0;width:1px;height:1px}
+.m-add span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px dashed var(--accent);color:var(--accent);font-weight:720;cursor:pointer}
+.m-add input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.m-by{color:var(--muted);font-size:15px;margin:2px 0 14px}
+.m-by b{color:var(--ink)}
+.m-gallery{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;padding-bottom:4px}
+.m-gallery img{flex:none;width:min(100%,520px);min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:var(--surface)}
+.m-gallery img:only-child{width:100%}
+.m-summary{font-size:17px;line-height:1.6}
+.m-info{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.m-info div{background:var(--surface);border-radius:12px;padding:8px 14px}
+.m-info dt{font-size:13px;color:var(--muted)}
+.m-info dd{margin:0;font-weight:720;font-size:16px}
+#content .m-ing{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px}
+#content .m-ing li{margin:0;padding:8px 12px;border-radius:10px;background:#fff7f9;font-size:16px}
+#content .m-ing li::before{content:none}
+#content .m-steps li{font-size:16px;line-height:1.6}
+.m-warn{background:#fde3ea;color:#7a2440;border-radius:12px;padding:10px 14px;font-weight:650}
+@media(max-width:740px){
+  .m-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .m-head .m-primary{width:100%}
+  .m-actions>*{flex:1 1 auto}
+}
+@media print{.members{display:none!important}}
 .credit-recipes summary{cursor:pointer;font-weight:700;padding:8px 0}
 .credit-recipes .credit-list{max-height:420px;overflow:auto}
 
@@ -1090,6 +1160,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
   
   
   
+  
 </head>
 <body id="top">
   <a href="#catalog" class="skip">레시피로 건너뛰기</a>
@@ -1107,6 +1178,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
       <div class="nav-sub">
         <button id="guide">초보자 가이드</button>
         <button id="convert">계량 도우미</button>
+        <button type="button" data-m="jump">회원 레시피</button>
       </div>
     </nav>
     <button id="favorites" class="pill" aria-pressed="false"><i data-icon="heart"></i>저장한 레시피<span id="savedCount" hidden></span></button>
@@ -1214,6 +1286,16 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
       <noscript>레시피를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
       <div id="cards" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
       <div class="more-row"><button class="pill" id="moreRecipes" hidden>레시피 더 보기</button></div>
+    </section>
+    <section id="members" class="members" aria-labelledby="membersTitle" tabindex="-1">
+      <div class="section-heading m-head">
+        <h2 id="membersTitle">회원 레시피<span id="memberCount" class="m-count"></span></h2>
+        <button type="button" class="m-primary" data-m="write">+ 내 레시피 올리기</button>
+      </div>
+      <p class="m-lead">회원이 직접 만들어 사진과 함께 올린 레시피예요. 보기는 누구나, 올리기는 회원가입 후 로그인하면 돼요.</p>
+      <div id="memberAccount" class="m-account"></div>
+      <div id="memberCards" class="m-cards"></div>
+      <div class="more-row"><button class="pill" id="moreMembers" hidden>회원 레시피 더 보기</button></div>
     </section>
   </main>
   <footer class="wrap site-footer">
@@ -2259,6 +2341,473 @@ $('#timerDetail').onclick=()=>{
 };
 updateTimer();
 setInterval(()=>{if(timer?.end)updateTimer();},300);
+
+</script>
+<script>
+'use strict';
+// 회원 레시피: 보기는 누구나, 올리기·고치기·지우기는 로그인한 사람이 자기 글만(Supabase Auth + DB + Storage).
+// 연결값은 reviews-config.js(window.OVEN_REVIEWS: url + publishable 키)를 같이 써요.
+(() => {
+  const cfg = window.OVEN_REVIEWS || {};
+  const base = String(cfg.url || '').replace(/\/+$/, '');
+  const ready = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && !!cfg.key;
+  const BUCKET = 'recipe-photos';
+  const MAX_PHOTOS = 5, MAX_BYTES = 2 * 1024 * 1024, MAX_INPUT = 20 * 1024 * 1024, MAX_SIDE = 1600;
+  const PAGE = 12;
+  const CATS = {bread: '빵', cookies: '쿠키', muffins: '머핀', cakes: '케이크·브라우니', toast: '토스트·러스크', etc: '기타'};
+  const DEVICES = ['에어프라이어', '오븐', '둘 다'];
+  const REPORTS = {spam: '광고·도배', copy: '남의 글·사진을 베낌', rude: '욕설·불쾌한 내용', private: '개인정보가 보여요', unsafe: '위험한 방법', etc: '기타'};
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const say = t => (window.message || alert)(t);
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  const photoUrl = p => /^[0-9a-f-]{36}\/[a-z0-9-]{8,60}\.(webp|jpg)$/.test(p) ? `${base}/storage/v1/object/public/${BUCKET}/${p}` : '';
+  const lines = t => String(t || '').split('\n').map(s => s.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, '').trim()).filter(Boolean);
+  const dateText = iso => new Date(iso).toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'});
+  const SHARE = 'member-';
+  const errText = e => {
+    const m = String(e?.message || e?.code || e || '');
+    const map = [
+      [/too_fast/, '조금 전에 레시피를 올렸어요. 1분 뒤에 다시 올려 주세요.'],
+      [/daily_limit/, '오늘은 많이 올렸어요. 내일 다시 해 주세요.'],
+      [/site_busy/, '지금 글이 너무 많이 올라오고 있어요. 잠시 뒤에 다시 해 주세요.'],
+      [/bad_photo/, '사진 정보가 맞지 않아요. 사진을 다시 골라 주세요.'],
+      [/own_recipe/, '내 글은 신고할 수 없어요.'],
+      [/login_required|JWT|not authenticated/i, '로그인이 풀렸어요. 다시 로그인해 주세요.'],
+      [/Invalid login credentials/i, '이메일이나 비밀번호가 맞지 않아요.'],
+      [/Email not confirmed/i, '이메일 인증이 아직 안 됐어요. 메일함에서 인증 링크를 눌러 주세요.'],
+      [/already registered|already been registered|user_already_exists/i, '이미 가입한 이메일이에요. 로그인해 주세요.'],
+      [/Password should|weak_password/i, '비밀번호가 너무 쉬워요. 8자 이상으로 숫자와 글자를 섞어 주세요.'],
+      [/rate limit|too many|429/i, '시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.'],
+      [/signup.*disabled|Signups not allowed/i, '지금은 회원가입을 잠시 막아 두었어요.'],
+      [/invalid.*email|email_address_invalid/i, '이메일 주소를 다시 확인해 주세요.'],
+      [/exceeded|maximum allowed size|Payload too large|413/i, '사진이 너무 커요. 다른 사진을 골라 주세요.'],
+      [/row-level security|violates|policy/i, '사진을 더 올릴 수 없어요. 한 사람당 사진은 100장까지예요.'],
+      [/Failed to fetch|NetworkError|Load failed/i, '인터넷 연결을 확인해 주세요.']
+    ];
+    for (const [re, text] of map) if (re.test(m)) return text;
+    return '잘 안 됐어요. 잠시 뒤에 다시 해 주세요.';
+  };
+
+  // ---- Supabase 도구는 필요할 때만 불러와요(첫 화면을 가볍게) ----
+  let clientPromise = null;
+  function client() {
+    if (!ready) return Promise.reject(new Error('not_ready'));
+    if (!clientPromise) clientPromise = new Promise((resolve, reject) => {
+      const go = () => {
+        try {
+          const sb = window.supabase.createClient(base, cfg.key, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'oven-spoon.member-auth'}});
+          sb.auth.onAuthStateChange((_event, session) => { user = session?.user || null; renderAccount(); });
+          resolve(sb);
+        } catch (e) { reject(e); }
+      };
+      if (window.supabase?.createClient) return go();
+      const s = document.createElement('script');
+      s.src = 'vendor/supabase.js?v=2.120.1';
+      s.onload = go;
+      s.onerror = () => { clientPromise = null; reject(new Error('Failed to fetch')); };
+      document.head.append(s);
+    });
+    return clientPromise;
+  }
+  let user = null;
+  const nick = () => String(user?.user_metadata?.nickname || '').trim() || '이름 없는 제빵사';
+  async function currentUser() {
+    const sb = await client();
+    const {data} = await sb.auth.getSession();
+    user = data.session?.user || null;
+    return user;
+  }
+
+  // ---- 첫 화면 '회원 레시피' 칸 ----
+  const section = $('#members');
+  if (!section) return;
+  const grid = $('#memberCards'), more = $('#moreMembers'), countEl = $('#memberCount');
+  let rows = [], limit = PAGE, onlyMine = false, loaded = false, loading = null;
+
+  function renderAccount() {
+    const box = $('#memberAccount');
+    if (!box) return;
+    if (!ready) { box.innerHTML = ''; return; }
+    box.innerHTML = user
+      ? `<span><b>${esc(nick())}</b>님으로 로그인했어요</span>
+         <button type="button" class="text-button" data-m="mine" aria-pressed="${onlyMine}">내 레시피만</button>
+         <button type="button" class="text-button" data-m="account">내 계정</button>
+         <button type="button" class="text-button" data-m="logout">로그아웃</button>`
+      : `<button type="button" class="text-button" data-m="login">로그인 · 회원가입</button>`;
+  }
+
+  const card = r => {
+    const cover = photoUrl(r.photos?.[0]);
+    return `<article class="card m-card">
+      <div class="card-cover">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">` : `<div class="m-nophoto" aria-hidden="true">사진 없음</div>`}
+        ${r.hidden ? '<span class="photo-tag m-hidden-tag">숨겨진 글(나만 보여요)</span>' : ''}</div>
+      <div class="card-copy">
+        <p class="card-category">${esc(CATS[r.category] || '기타')}${r.device ? ` <span aria-hidden="true">·</span> ${esc(r.device)}` : ''}</p>
+        <h3><button type="button" data-mopen="${esc(r.id)}">${esc(r.title)}</button></h3>
+        <p class="card-description">${esc(r.summary || r.ingredients.slice(0, 4).join(', '))}</p>
+        <div class="card-stats"><span>${esc(r.author_name)}</span><span>${esc(dateText(r.created_at))}</span></div>
+      </div></article>`;
+  };
+
+  function renderList() {
+    const items = onlyMine && user ? rows.filter(r => r.user_id === user.id) : rows;
+    countEl.textContent = loaded ? items.length + (rows.length >= 300 && !onlyMine ? '+' : '') : '';
+    more.hidden = items.length <= limit;
+    if (!loaded) return;
+    grid.innerHTML = items.length ? items.slice(0, limit).map(card).join('')
+      : `<div class="empty m-empty"><h3>${onlyMine ? '아직 내가 올린 레시피가 없어요' : '아직 올라온 레시피가 없어요'}</h3>
+         <p>내가 만든 빵·과자 레시피를 사진과 함께 처음으로 올려 보세요.</p>
+         <button type="button" class="pill" data-m="write">내 레시피 올리기</button></div>`;
+  }
+
+  async function load() {
+    if (!ready) {
+      grid.innerHTML = '<p class="rv-off">회원 레시피 기능을 준비하고 있어요.</p>';
+      return;
+    }
+    if (loading) return loading;
+    grid.innerHTML = '<p class="rv-off">회원 레시피를 불러오는 중이에요…</p>';
+    loading = (async () => {
+      try {
+        const sb = await client();
+        await currentUser();
+        const {data, error} = await sb.from('member_recipes')
+          .select('id,user_id,author_name,title,category,device,minutes,temp,summary,ingredients,steps,photos,hidden,created_at,updated_at')
+          .order('created_at', {ascending: false}).limit(300);
+        if (error) throw error;
+        rows = data || []; loaded = true; renderAccount(); renderList();
+      } catch (e) {
+        grid.innerHTML = `<p class="rv-off">회원 레시피를 불러오지 못했어요. ${esc(errText(e))}</p>`;
+      } finally { loading = null; }
+    })();
+    return loading;
+  }
+
+  // 화면 가까이 오면 불러와요
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, {rootMargin: '600px'});
+    io.observe(section);
+  } else load();
+  renderAccount();
+
+  // ---- 큰 창(#panel)을 같이 써요 ----
+  const open = (label, html) => { window.show(label, html); return $('#content'); };
+
+  // 로그인 · 회원가입
+  function authView(mode = 'login', after) {
+    const c = open('회원', `
+      <h2 id="panelTitle">${mode === 'signup' ? '회원가입' : '로그인'}</h2>
+      <div class="m-tabs" role="group" aria-label="로그인 또는 회원가입">
+        <button type="button" data-tab="login" aria-pressed="${mode === 'login'}">로그인</button>
+        <button type="button" data-tab="signup" aria-pressed="${mode === 'signup'}">회원가입</button>
+      </div>
+      <form class="m-form" id="mAuth" novalidate>
+        ${mode === 'signup' ? `<label><span>닉네임 <small>(레시피에 보이는 이름, 20자까지)</small></span><input name="nickname" maxlength="20" required autocomplete="nickname" placeholder="예: 빵굽는곰"></label>` : ''}
+        <label><span>이메일</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
+        <label><span>비밀번호 ${mode === 'signup' ? '<small>(8자 이상, 숫자와 글자를 섞어 주세요)</small>' : ''}</span><input name="password" type="password" required minlength="8" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}"></label>
+        ${mode === 'signup' ? `<label><span>비밀번호 한 번 더</span><input name="password2" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label class="m-check"><input type="checkbox" name="agree" required><span>이메일은 로그인에만 쓰고 다른 사람에게 보이지 않아요. 닉네임과 내가 올린 레시피·사진은 누구나 볼 수 있어요. 이 내용에 동의해요.</span></label>` : ''}
+        <button type="submit" class="m-primary">${mode === 'signup' ? '가입하기' : '로그인'}</button>
+        <p class="m-hint">${mode === 'signup' ? '가입하면 바로 레시피를 올릴 수 있어요. 언제든 ‘내 계정’에서 탈퇴할 수 있어요.' : '레시피 보기는 가입 없이 누구나 할 수 있어요. 올리려면 로그인해 주세요.'}</p>
+      </form>`);
+    c.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => authView(b.dataset.tab, after));
+    const f = c.querySelector('#mAuth');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = f.email.value.trim(), password = f.password.value;
+      if (mode === 'signup') {
+        const nickname = f.nickname.value.trim();
+        if (!nickname) { f.nickname.focus(); return say('닉네임을 써 주세요.'); }
+        if (!/^\S+@\S+\.\S+$/.test(email)) { f.email.focus(); return say('이메일 주소를 다시 확인해 주세요.'); }
+        if (password.length < 8 || !/\d/.test(password) || !/\D/.test(password)) { f.password.focus(); return say('비밀번호는 8자 이상, 숫자와 글자를 섞어 주세요.'); }
+        if (password !== f.password2.value) { f.password2.focus(); return say('비밀번호 두 개가 서로 달라요.'); }
+        if (!f.agree.checked) return say('안내 내용에 동의해 주세요.');
+      } else if (!email || !password) return say('이메일과 비밀번호를 써 주세요.');
+      const btn = f.querySelector('[type=submit]'); btn.disabled = true;
+      try {
+        const sb = await client();
+        if (mode === 'signup') {
+          const {data, error} = await sb.auth.signUp({email, password, options: {data: {nickname: f.nickname.value.trim()}, emailRedirectTo: location.origin + location.pathname}});
+          if (error) throw error;
+          if (!data.session) {
+            if (data.user && !data.user.identities?.length) throw new Error('already registered');
+            open('회원', `<h2 id="panelTitle">메일함을 확인해 주세요</h2><p>${esc(email)}로 인증 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요. 그다음 여기서 로그인해 주세요.</p>`);
+            return;
+          }
+          user = data.session.user;
+          say(`${nick()}님, 가입을 환영해요!`);
+        } else {
+          const {data, error} = await sb.auth.signInWithPassword({email, password});
+          if (error) throw error;
+          user = data.user;
+          say(`${nick()}님, 반가워요!`);
+        }
+        renderAccount(); await reload();
+        if (after) after(); else $('#panel').close();
+      } catch (err) { say(errText(err)); }
+      finally { btn.disabled = false; }
+    });
+    f.querySelector('input')?.focus();
+  }
+
+  async function needLogin(after) {
+    try {
+      if (await currentUser()) return true;
+    } catch (e) { say(errText(e)); return false; }
+    say('레시피를 올리려면 먼저 로그인해 주세요.');
+    authView('login', after);
+    return false;
+  }
+
+  async function reload() { loaded = false; await load(); }
+
+  // ---- 사진 줄이기: 긴 쪽 1600px, WebP(안 되면 JPG), 2MB 아래로 ----
+  async function shrink(file) {
+    if (!/^image\//.test(file.type)) throw new Error('사진 파일만 올릴 수 있어요.');
+    if (file.size > MAX_INPUT) throw new Error('사진 한 장은 20MB까지 고를 수 있어요.');
+    let bmp;
+    try { bmp = await createImageBitmap(file, {imageOrientation: 'from-image'}); }
+    catch {
+      bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('이 사진은 열 수 없어요. JPG나 PNG로 골라 주세요.')); i.src = URL.createObjectURL(file); });
+    }
+    let side = MAX_SIDE;
+    for (let tries = 0; tries < 6; tries++) {
+      const w0 = bmp.width, h0 = bmp.height, k = Math.min(1, side / Math.max(w0, h0));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(w0 * k)); cv.height = Math.max(1, Math.round(h0 * k));
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+      const q = tries < 2 ? 0.82 : 0.72;
+      let blob = await new Promise(r => cv.toBlob(r, 'image/webp', q));
+      if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q + 0.04));
+      if (blob && blob.size <= MAX_BYTES) return {blob, ext: blob.type === 'image/webp' ? 'webp' : 'jpg'};
+      side = Math.round(side * 0.8);
+    }
+    throw new Error('사진을 2MB 아래로 줄이지 못했어요. 다른 사진을 골라 주세요.');
+  }
+
+  // ---- 올리기 · 고치기 ----
+  async function editor(recipe) {
+    if (!(await needLogin(() => editor(recipe)))) return;
+    const r = recipe || {title: '', category: '', device: '', minutes: '', temp: '', summary: '', ingredients: [], steps: [], photos: []};
+    const keep = [...(r.photos || [])];          // 그대로 둘 예전 사진(경로)
+    const fresh = [];                             // 새로 고른 사진 {blob, ext, url}
+    const c = open(recipe ? '레시피 고치기' : '내 레시피 올리기', `
+      <h2 id="panelTitle">${recipe ? '레시피 고치기' : '내 레시피 올리기'}</h2>
+      <p class="m-hint">글쓴이: <b>${esc(nick())}</b> · 내가 직접 만든 레시피와 직접 찍은 사진만 올려 주세요.</p>
+      <form class="m-form" id="mEdit" novalidate>
+        <label><span>레시피 이름 <small>(2~60자)</small></span><input name="title" maxlength="60" required value="${esc(r.title)}" placeholder="예: 에어프라이어 우유 식빵"></label>
+        <div class="m-row">
+          <label><span>분류</span><select name="category" required><option value="">골라 주세요</option>${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${r.category === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+          <label><span>굽는 기기 <small>(선택)</small></span><select name="device"><option value="">고르지 않음</option>${DEVICES.map(d => `<option ${r.device === d ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
+          <label><span>전체 시간(분) <small>(선택)</small></span><input name="minutes" type="number" min="1" max="1440" inputmode="numeric" value="${esc(r.minutes ?? '')}" placeholder="예: 40"></label>
+          <label><span>온도 <small>(선택)</small></span><input name="temp" maxlength="30" value="${esc(r.temp)}" placeholder="예: 160℃ 15분"></label>
+        </div>
+        <label><span>한 줄 소개 <small>(선택, 300자까지)</small></span><textarea name="summary" maxlength="300" rows="2" placeholder="어떤 맛인지, 어떤 점이 쉬운지 알려 주세요.">${esc(r.summary)}</textarea></label>
+        <label><span>재료 <small>(한 줄에 하나씩, 40개까지)</small></span><textarea name="ingredients" rows="6" required placeholder="강력분 250g&#10;우유 170ml&#10;설탕 20g">${esc(r.ingredients.join('\n'))}</textarea></label>
+        <label><span>만드는 순서 <small>(한 줄에 한 단계씩, 30단계까지)</small></span><textarea name="steps" rows="8" required placeholder="볼에 가루 재료를 넣고 섞어요.&#10;우유를 넣고 한 덩어리가 될 때까지 반죽해요.">${esc(r.steps.join('\n'))}</textarea></label>
+        <fieldset class="m-photos"><legend>사진 <small>(5장까지, 첫 사진이 대표 사진이에요)</small></legend>
+          <ul id="mThumbs" class="m-thumbs"></ul>
+          <label class="m-add"><input type="file" id="mFile" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><span>+ 사진 고르기</span></label>
+          <p class="m-hint">큰 사진은 자동으로 줄여서 올려요(긴 쪽 1600px, 한 장 2MB 아래). 얼굴·집 주소·이름표가 보이지 않게 해 주세요.</p>
+        </fieldset>
+        <label class="m-check"><input type="checkbox" name="own" required ${recipe ? 'checked' : ''}><span>내가 만든 레시피이고, 사진도 내가 찍었어요. 다른 사이트의 글이나 사진을 베끼지 않았어요.</span></label>
+        <div class="m-actions"><button type="button" class="pill" data-cancel>취소</button><button type="submit" class="m-primary">${recipe ? '고친 내용 저장' : '레시피 올리기'}</button></div>
+      </form>`);
+    const f = c.querySelector('#mEdit'), thumbs = c.querySelector('#mThumbs'), file = c.querySelector('#mFile');
+    const total = () => keep.length + fresh.length;
+    const drawThumbs = () => {
+      thumbs.innerHTML = [...keep.map((p, i) => ({src: photoUrl(p), kind: 'keep', i})), ...fresh.map((p, i) => ({src: p.url, kind: 'fresh', i}))]
+        .map((t, n) => `<li><img src="${esc(t.src)}" alt="사진 ${n + 1}">${n === 0 ? '<span>대표</span>' : ''}<button type="button" data-rm="${t.kind}:${t.i}" aria-label="사진 ${n + 1} 빼기">×</button></li>`).join('');
+      file.closest('.m-add').hidden = total() >= MAX_PHOTOS;
+    };
+    drawThumbs();
+    thumbs.onclick = e => {
+      const b = e.target.closest('[data-rm]'); if (!b) return;
+      const [kind, i] = b.dataset.rm.split(':');
+      if (kind === 'keep') keep.splice(+i, 1); else URL.revokeObjectURL(fresh.splice(+i, 1)[0].url);
+      drawThumbs();
+    };
+    file.onchange = async () => {
+      const picked = [...file.files]; file.value = '';
+      if (total() + picked.length > MAX_PHOTOS) say(`사진은 ${MAX_PHOTOS}장까지예요. 앞의 ${Math.max(0, MAX_PHOTOS - total())}장만 넣을게요.`);
+      for (const p of picked.slice(0, Math.max(0, MAX_PHOTOS - total()))) {
+        try { const s = await shrink(p); fresh.push({...s, url: URL.createObjectURL(s.blob)}); drawThumbs(); }
+        catch (err) { say(err.message || '사진을 넣지 못했어요.'); }
+      }
+    };
+    c.querySelector('[data-cancel]').onclick = () => recipe ? detail(recipe) : $('#panel').close();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = {
+        author_name: nick().slice(0, 20),
+        title: f.title.value.trim(), category: f.category.value, device: f.device.value,
+        minutes: f.minutes.value ? Math.round(+f.minutes.value) : null, temp: f.temp.value.trim(), summary: f.summary.value.trim(),
+        ingredients: lines(f.ingredients.value), steps: lines(f.steps.value)
+      };
+      if (data.title.length < 2) { f.title.focus(); return say('레시피 이름을 2자 이상 써 주세요.'); }
+      if (!data.category) { f.category.focus(); return say('분류를 골라 주세요.'); }
+      if (data.minutes !== null && !(data.minutes >= 1 && data.minutes <= 1440)) { f.minutes.focus(); return say('시간은 1분부터 1440분까지 쓸 수 있어요.'); }
+      if (!data.ingredients.length || data.ingredients.length > 40 || data.ingredients.some(x => x.length > 100)) { f.ingredients.focus(); return say('재료는 1~40줄, 한 줄 100자까지 써 주세요.'); }
+      if (!data.steps.length || data.steps.length > 30 || data.steps.some(x => x.length > 600)) { f.steps.focus(); return say('만드는 순서는 1~30줄, 한 줄 600자까지 써 주세요.'); }
+      if (!f.own.checked) return say('내가 만든 레시피인지 확인하고 체크해 주세요.');
+      const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '올리는 중…';
+      const uploaded = [];
+      try {
+        const sb = await client();
+        const me = await currentUser();
+        if (!me) throw new Error('login_required');
+        for (const [n, p] of fresh.entries()) {
+          btn.textContent = `사진 올리는 중 ${n + 1}/${fresh.length}…`;
+          const path = `${me.id}/${uuid()}.${p.ext}`;
+          const {error} = await sb.storage.from(BUCKET).upload(path, p.blob, {contentType: p.blob.type, cacheControl: '31536000', upsert: false});
+          if (error) throw error;
+          uploaded.push(path);
+        }
+        data.photos = [...keep, ...uploaded];
+        btn.textContent = '저장하는 중…';
+        const q = recipe ? sb.from('member_recipes').update(data).eq('id', recipe.id) : sb.from('member_recipes').insert(data);
+        const {data: saved, error} = await q.select().single();
+        if (error) throw error;
+        const removed = (recipe?.photos || []).filter(p => !keep.includes(p));
+        if (removed.length) sb.storage.from(BUCKET).remove(removed).catch(() => {});
+        fresh.forEach(p => URL.revokeObjectURL(p.url));
+        say(recipe ? '고친 내용을 저장했어요.' : '레시피를 올렸어요. 고마워요!');
+        await reload();
+        detail(saved);
+      } catch (err) {
+        if (uploaded.length) client().then(sb => sb.storage.from(BUCKET).remove(uploaded)).catch(() => {});
+        say(errText(err));
+      } finally { btn.disabled = false; btn.textContent = recipe ? '고친 내용 저장' : '레시피 올리기'; }
+    });
+    f.title.focus();
+  }
+
+  // ---- 자세히 보기 ----
+  function detail(r) {
+    const mineNow = user && user.id === r.user_id;
+    const photos = (r.photos || []).map(photoUrl).filter(Boolean);
+    const info = [r.device && ['굽는 기기', r.device], r.minutes && ['전체 시간', r.minutes + '분'], r.temp && ['온도', r.temp]].filter(Boolean);
+    const c = open('회원 레시피', `
+      <article class="m-detail">
+        ${r.hidden ? '<p class="m-warn">이 글은 신고가 많거나 관리자가 숨겨서 나만 볼 수 있어요.</p>' : ''}
+        <p class="card-category">${esc(CATS[r.category] || '기타')} · 회원 레시피</p>
+        <h2 id="panelTitle">${esc(r.title)}</h2>
+        <p class="m-by"><b>${esc(r.author_name)}</b> · ${esc(dateText(r.created_at))}${r.updated_at && new Date(r.updated_at) - new Date(r.created_at) > 60000 ? ' (고침)' : ''}</p>
+        ${photos.length ? `<div class="m-gallery">${photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(r.title)} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" decoding="async">`).join('')}</div>` : ''}
+        ${r.summary ? `<p class="m-summary">${esc(r.summary)}</p>` : ''}
+        ${info.length ? `<dl class="m-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+        <h3>재료</h3><ul class="m-ing">${r.ingredients.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h3>만드는 순서</h3><ol class="m-steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <p class="m-hint">회원이 직접 올린 레시피예요. 오븐 한 스푼이 확인한 배합이 아니니, 처음에는 조금만 만들어 보세요.</p>
+        <div class="m-actions">
+          <button type="button" class="pill" data-share>링크 복사</button>
+          ${mineNow ? `<button type="button" class="pill" data-edit>고치기</button><button type="button" class="pill m-danger" data-del>지우기</button>`
+                    : `<button type="button" class="pill" data-report>신고하기</button>`}
+        </div>
+      </article>`);
+    c.querySelector('[data-share]').onclick = async () => {
+      const url = location.origin + location.pathname + '#' + SHARE + r.id;
+      try { await navigator.clipboard.writeText(url); say('링크를 복사했어요.'); } catch { prompt('이 링크를 복사해 주세요.', url); }
+    };
+    c.querySelector('[data-edit]')?.addEventListener('click', () => editor(r));
+    c.querySelector('[data-del]')?.addEventListener('click', async () => {
+      if (!confirm('이 레시피와 사진을 지울까요? 지우면 되돌릴 수 없어요.')) return;
+      try {
+        const sb = await client();
+        const {error} = await sb.from('member_recipes').delete().eq('id', r.id);
+        if (error) throw error;
+        if (r.photos?.length) await sb.storage.from(BUCKET).remove(r.photos).catch(() => {});
+        $('#panel').close(); say('레시피를 지웠어요.'); reload();
+      } catch (err) { say(errText(err)); }
+    });
+    c.querySelector('[data-report]')?.addEventListener('click', () => report(r));
+  }
+
+  async function report(r) {
+    if (!(await currentUser())) { say('신고하려면 로그인해 주세요. 장난 신고를 막기 위해서예요.'); return authView('login', () => report(r)); }
+    const c = open('신고하기', `
+      <h2 id="panelTitle">이 레시피 신고하기</h2>
+      <p>“${esc(r.title)}”에 어떤 문제가 있나요? 서로 다른 3명이 신고하면 글이 자동으로 숨겨지고, 관리자가 확인해요.</p>
+      <form class="m-form" id="mReport">
+        <fieldset class="m-reasons"><legend>이유</legend>${Object.entries(REPORTS).map(([k, v]) => `<label class="m-check"><input type="radio" name="why" value="${k}"><span>${v}</span></label>`).join('')}</fieldset>
+        <label><span>더 알려 줄 내용 <small>(선택, 200자까지)</small></span><textarea name="memo" maxlength="200" rows="3"></textarea></label>
+        <div class="m-actions"><button type="button" class="pill" data-cancel>취소</button><button type="submit" class="m-primary">신고 보내기</button></div>
+      </form>`);
+    c.querySelector('[data-cancel]').onclick = () => detail(r);
+    const f = c.querySelector('#mReport');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.why.value) return say('신고 이유를 골라 주세요.');
+      try {
+        const sb = await client();
+        const {error} = await sb.rpc('report_member_recipe', {target: r.id, why: f.why.value, memo: f.memo.value.trim()});
+        if (error) throw error;
+        say('신고를 받았어요. 고마워요.'); $('#panel').close(); reload();
+      } catch (err) { say(errText(err)); }
+    });
+  }
+
+  function accountView() {
+    const c = open('내 계정', `
+      <h2 id="panelTitle">내 계정</h2>
+      <p>닉네임: <b>${esc(nick())}</b><br>이메일: ${esc(user?.email || '')} <small>(나만 보여요)</small></p>
+      <form class="m-form" id="mNick"><label><span>닉네임 바꾸기 <small>(앞으로 올리거나 고치는 글에 보여요)</small></span><input name="nickname" maxlength="20" value="${esc(nick())}"></label>
+        <div class="m-actions"><button type="submit" class="pill">닉네임 저장</button></div></form>
+      <h3>탈퇴하기</h3>
+      <p>탈퇴하면 내가 올린 레시피와 사진이 모두 지워지고 되돌릴 수 없어요.</p>
+      <div class="m-actions"><button type="button" class="pill m-danger" data-leave>탈퇴하기</button></div>`);
+    c.querySelector('#mNick').addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = e.target.nickname.value.trim();
+      if (!v) return say('닉네임을 써 주세요.');
+      try { const sb = await client(); const {data, error} = await sb.auth.updateUser({data: {nickname: v}}); if (error) throw error; user = data.user; renderAccount(); say('닉네임을 바꿨어요.'); }
+      catch (err) { say(errText(err)); }
+    });
+    c.querySelector('[data-leave]').onclick = async () => {
+      if (!confirm('정말 탈퇴할까요? 내 레시피와 사진이 모두 지워져요.')) return;
+      try {
+        const sb = await client();
+        const {data: files} = await sb.storage.from(BUCKET).list(user.id, {limit: 1000});
+        if (files?.length) await sb.storage.from(BUCKET).remove(files.map(x => `${user.id}/${x.name}`));
+        const {error} = await sb.rpc('delete_my_account');
+        if (error) throw error;
+        await sb.auth.signOut({scope: 'local'}).catch(() => {});
+        user = null; onlyMine = false; renderAccount(); $('#panel').close(); say('탈퇴했어요. 그동안 고마웠어요.'); reload();
+      } catch (err) { say(errText(err)); }
+    };
+  }
+
+  // ---- 버튼 연결 ----
+  document.addEventListener('click', async e => {
+    const opener = e.target.closest('[data-mopen]');
+    if (opener) { const r = rows.find(x => x.id === opener.dataset.mopen); if (r) detail(r); return; }
+    const b = e.target.closest('[data-m]');
+    if (!b) return;
+    const what = b.dataset.m;
+    if (what === 'write') return editor();
+    if (what === 'login') return authView('login');
+    if (what === 'account') return accountView();
+    if (what === 'logout') { try { const sb = await client(); await sb.auth.signOut({scope: 'local'}); } catch {} user = null; onlyMine = false; renderAccount(); renderList(); say('로그아웃했어요.'); return; }
+    if (what === 'mine') { onlyMine = !onlyMine; limit = PAGE; renderAccount(); renderList(); return; }
+    if (what === 'jump') { load(); section.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); section.focus({preventScroll: true}); }
+  });
+  more.onclick = () => { limit += PAGE; renderList(); };
+
+  // 공유 링크(#member-<번호>)로 들어오면 바로 열어요
+  async function fromHash() {
+    const m = location.hash.match(new RegExp('^#' + SHARE + '([0-9a-f-]{36})$'));
+    if (!m || !ready) return;
+    await load();
+    let r = rows.find(x => x.id === m[1]);
+    if (!r) {
+      try { const sb = await client(); const {data} = await sb.from('member_recipes').select('*').eq('id', m[1]).maybeSingle(); r = data; } catch {}
+    }
+    if (r) detail(r); else say('이 회원 레시피를 찾지 못했어요. 지워졌을 수 있어요.');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
 
 </script>
 <script>document.querySelector('.brand').addEventListener('click',()=>{if(document.querySelector('#panel').open)document.querySelector('#panel').close();reset(false)});</script>
