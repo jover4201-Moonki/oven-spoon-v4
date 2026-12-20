@@ -95,6 +95,10 @@
         });
       });
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+      // 레시피 사진을 뒤에서 조금씩 받아 두어 오프라인에서도 보이게 해요(데이터 절약 모드면 건너뜀).
+      const warm = () => { if (!(navigator.connection && navigator.connection.saveData) && navigator.onLine) navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('WARM_PHOTOS')); };
+      setTimeout(warm, 8000);
+      addEventListener('online', warm);
     } catch (error) {
       console.warn('서비스 워커 등록 실패', error);
     }
