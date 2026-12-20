@@ -202,7 +202,7 @@ function render(){
   const status=items.length+'개 레시피';
   if($('#resultStatus').textContent!==status) $('#resultStatus').textContent=status;
   $('#favorites').setAttribute('aria-pressed',filters.favorites);
-  $('#browse').setAttribute('aria-pressed',!filters.favorites);
+  all('[data-navcat]').forEach(b=>b.setAttribute('aria-pressed',!filters.favorites&&filters.category===b.dataset.navcat));
   $('#clearSearch span').textContent='검색어 “'+query.value.trim()+'”';
   $('#clearSearch').hidden=!query.value.trim();
   all('[data-shortcut]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shortcut==='quick'?time.value==='15':filters.simpleOnly));
@@ -242,7 +242,7 @@ function jump(){
   $('#catalog').focus({preventScroll:true});
   $('#catalog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
-$('#browse').onclick=()=>{reset(false);jump();};
+all('[data-navcat]').forEach(b=>b.onclick=()=>{reset(false);selectCategory(b.dataset.navcat);jump();});
 $('#favorites').onclick=()=>{reset(!filters.favorites);jump();};
 $('#clearSearch').onclick=()=>{query.value='';render();};
 $('#reset').onclick=()=>reset(filters.favorites);
@@ -408,6 +408,7 @@ function showRecipe(r){
       <button data-section="ingredientTitle">재료로 이동</button>
       <button data-section="methodTitle">순서로 이동</button>
       <button data-section="notesTitle">기록으로 이동</button>
+      <button data-section="reviewsTitle">리뷰로 이동</button>
     </div>
     <section class="bake-summary" aria-labelledby="bakeTitle">
       <h3 id="bakeTitle">굽기 전에 확인</h3>
@@ -442,9 +443,11 @@ function showRecipe(r){
     </div>
     <small>이 브라우저에 자동 저장되고, 같은 브라우저의 다른 탭에도 바로 반영돼요.</small>
     <details id="noteBackups" class="note-backups" hidden><summary>보관된 이전 메모 <span></span>건</summary><ol></ol><button id="clearBackups">보관 메모 지우기</button></details>
+    <section id="reviews" class="reviews" aria-labelledby="reviewsTitle"></section>
     ${sourceBlock(r)}
     <p class="print-source">원문 ${esc(r.url)}</p>`,true);
   rememberRecent(r.id);
+  window.mountReviews?.(r,$('#reviews'));
   const checks=all('#checklist input');
   function progress(){
     $('#checked').textContent=`${checks.length}개 중 ${state.checked.length}개 준비 완료`;

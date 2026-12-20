@@ -15,11 +15,13 @@
   <meta name="apple-mobile-web-app-title" content="오븐 한 스푼">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="recipes.js?v=13" defer></script>
   <script src="catalog.js?v=13" defer></script>
   <script src="photos.js?v=13" defer></script>
-  <script src="app.js?v=13" defer></script>
+  <script src="reviews-config.js?v=2" defer></script>
+  <script src="reviews.js?v=1" defer></script>
+  <script src="app.js?v=14" defer></script>
   <script src="pwa.js?v=2" defer data-pwa></script>
 </head>
 <body id="top">
@@ -27,9 +29,18 @@
   <header class="wrap">
     <a class="brand" href="./index.html" aria-label="오븐 한 스푼 처음으로"><img src="loaf.svg" width="50" height="45" alt="">오븐 한 스푼</a>
     <nav aria-label="주요 메뉴">
-      <button id="browse" aria-pressed="true">레시피</button>
-      <button id="guide">초보자 가이드</button>
-      <button id="convert">계량 도우미</button>
+      <div class="nav-cats" role="group" aria-label="레시피 대분류">
+        <button id="browse" data-navcat="" aria-pressed="true">전체</button>
+        <button data-navcat="bread" aria-pressed="false">빵</button>
+        <button data-navcat="cookies" aria-pressed="false">쿠키</button>
+        <button data-navcat="muffins" aria-pressed="false">머핀</button>
+        <button data-navcat="cakes" aria-pressed="false">케이크·브라우니</button>
+        <button data-navcat="toast" aria-pressed="false">토스트·러스크</button>
+      </div>
+      <div class="nav-sub">
+        <button id="guide">초보자 가이드</button>
+        <button id="convert">계량 도우미</button>
+      </div>
     </nav>
     <button id="favorites" class="pill" aria-pressed="false"><i data-icon="heart"></i>저장한 레시피<span id="savedCount" hidden></span></button>
   </header>
