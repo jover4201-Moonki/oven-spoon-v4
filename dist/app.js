@@ -146,6 +146,7 @@ const creditsView=()=>{
     <h3>글꼴</h3><p>Pretendard (SIL Open Font License 1.1)</p>`;
 };
 if($('#credits')) $('#credits').onclick=()=>show('출처',creditsView());
+all('[data-footer]').forEach(b=>b.onclick=()=>$('#'+b.dataset.footer)?.click());
 const methodView = r => r.methodGuide ? `<ol class="method-list">${r.methodGuide.map((m,i)=>`<li id="step${i}"><h4>${esc(m.label)}</h4><p>${esc(m.text)}</p>${m.checks?.length ? `<div class="step-checks">${m.checks.map(c=>`<p><b>${esc(c.label)}</b> ${esc(c.text)}</p>`).join('')}</div>` : ''}</li>`).join('')}</ol>` :
   `<ol class="method-list">${r.steps.map((step,i)=>`<li id="step${i}"><p>${esc(step.text)}</p>${step.minutes>0?`<div><button class="start" data-step="${i}">${icon('clock')}${duration(step.minutes)} 뒤 확인</button></div>`:''}</li>`).join('')}</ol>`;
 const coreNotes = {

@@ -1068,6 +1068,21 @@ nav{gap:18px;min-width:0}
 .credit-recipes summary{cursor:pointer;font-weight:700;padding:8px 0}
 .credit-recipes .credit-list{max-height:420px;overflow:auto}
 
+/* 바닥글: 사이트 소개·제작자 (2026-12-20) */
+footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-areas:"about top" "links links" "bottom bottom";gap:16px 24px;align-items:start;padding:34px 0 52px;margin-top:20px;border-top:1.5px solid #f6dde6;color:var(--muted);font-size:14px}
+.site-footer .ft-about{grid-area:about;max-width:620px}
+.site-footer .ft-brand{display:block;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.site-footer .ft-about p{margin:0;font-size:15px;line-height:1.65}
+.site-footer .ft-links{grid-area:links;display:flex;flex-wrap:wrap;gap:6px 18px;width:auto;margin:0;order:0;justify-content:flex-start;flex-direction:row}
+.site-footer .ft-links button{font-size:14px;font-weight:650;height:auto;min-height:36px;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#f0c9d6}
+.site-footer .ft-links button:hover{color:var(--accent)}
+.site-footer .ft-links button::after{content:none!important}
+.site-footer .ft-bottom{grid-area:bottom;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:14px;border-top:1px dashed #f3dbe3}
+.site-footer .ft-bottom p{margin:0;font-size:13px}
+.site-footer .ft-bottom b{color:var(--ink);font-weight:750}
+.site-footer .ft-top{grid-area:top;margin:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pale)}
+@media(max-width:640px){.site-footer .ft-bottom{flex-direction:column}}
+
 </style>
   
   
@@ -1201,11 +1216,21 @@ nav{gap:18px;min-width:0}
       <div class="more-row"><button class="pill" id="moreRecipes" hidden>레시피 더 보기</button></div>
     </section>
   </main>
-  <footer class="wrap">
-    <span>오븐 한 스푼</span>
-    <p>별점과 평가 수는 원문 기준이며 달라질 수 있어요. 굽는 시간은 원문 참고값이에요. 사진은 비슷한 메뉴의 참고 사진이에요.</p>
-    <a href="#top" aria-label="맨 위로"><i data-icon="up"></i></a>
-    <button id="credits" class="text-button footer-credits">사진·레시피 출처</button>
+  <footer class="wrap site-footer">
+    <div class="ft-about">
+      <strong class="ft-brand">오븐 한 스푼</strong>
+      <p>처음 굽는 사람도 따라 하기 쉬운 빵·과자 레시피 모음이에요. 에어프라이어와 오븐으로 집에서 천천히 만들어 보세요.</p>
+    </div>
+    <nav class="ft-links" aria-label="바닥글 메뉴">
+      <button type="button" data-footer="guide">초보자 가이드</button>
+      <button type="button" data-footer="convert">계량 도우미</button>
+      <button id="credits" type="button" class="footer-credits">사진·레시피 출처</button>
+    </nav>
+    <div class="ft-bottom">
+      <p>만든 사람 <b>Rug Astal</b></p>
+      <p>© 2026 Rug Astal. All rights reserved.</p>
+    </div>
+    <a href="#top" class="ft-top" aria-label="맨 위로"><i data-icon="up"></i></a>
   </footer>
   <dialog id="panel" aria-labelledby="panelTitle">
     <div class="panel-bar">
@@ -1742,6 +1767,7 @@ const creditsView=()=>{
     <h3>글꼴</h3><p>Pretendard (SIL Open Font License 1.1)</p>`;
 };
 if($('#credits')) $('#credits').onclick=()=>show('출처',creditsView());
+all('[data-footer]').forEach(b=>b.onclick=()=>$('#'+b.dataset.footer)?.click());
 const methodView = r => r.methodGuide ? `<ol class="method-list">${r.methodGuide.map((m,i)=>`<li id="step${i}"><h4>${esc(m.label)}</h4><p>${esc(m.text)}</p>${m.checks?.length ? `<div class="step-checks">${m.checks.map(c=>`<p><b>${esc(c.label)}</b> ${esc(c.text)}</p>`).join('')}</div>` : ''}</li>`).join('')}</ol>` :
   `<ol class="method-list">${r.steps.map((step,i)=>`<li id="step${i}"><p>${esc(step.text)}</p>${step.minutes>0?`<div><button class="start" data-step="${i}">${icon('clock')}${duration(step.minutes)} 뒤 확인</button></div>`:''}</li>`).join('')}</ol>`;
 const coreNotes = {

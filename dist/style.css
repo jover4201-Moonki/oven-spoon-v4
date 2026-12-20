@@ -955,3 +955,18 @@ nav{gap:18px;min-width:0}
 @media(max-width:520px){.recipe-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .credit-recipes summary{cursor:pointer;font-weight:700;padding:8px 0}
 .credit-recipes .credit-list{max-height:420px;overflow:auto}
+
+/* 바닥글: 사이트 소개·제작자 (2026-12-20) */
+footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-areas:"about top" "links links" "bottom bottom";gap:16px 24px;align-items:start;padding:34px 0 52px;margin-top:20px;border-top:1.5px solid #f6dde6;color:var(--muted);font-size:14px}
+.site-footer .ft-about{grid-area:about;max-width:620px}
+.site-footer .ft-brand{display:block;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.site-footer .ft-about p{margin:0;font-size:15px;line-height:1.65}
+.site-footer .ft-links{grid-area:links;display:flex;flex-wrap:wrap;gap:6px 18px;width:auto;margin:0;order:0;justify-content:flex-start;flex-direction:row}
+.site-footer .ft-links button{font-size:14px;font-weight:650;height:auto;min-height:36px;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#f0c9d6}
+.site-footer .ft-links button:hover{color:var(--accent)}
+.site-footer .ft-links button::after{content:none!important}
+.site-footer .ft-bottom{grid-area:bottom;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:14px;border-top:1px dashed #f3dbe3}
+.site-footer .ft-bottom p{margin:0;font-size:13px}
+.site-footer .ft-bottom b{color:var(--ink);font-weight:750}
+.site-footer .ft-top{grid-area:top;margin:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pale)}
+@media(max-width:640px){.site-footer .ft-bottom{flex-direction:column}}
