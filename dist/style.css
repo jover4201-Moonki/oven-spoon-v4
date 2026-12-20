@@ -884,3 +884,24 @@ footer a{background:var(--pale)}
 }
 @media(max-width:410px){.cat-menu .cat-label{font-size:12px;letter-spacing:-.05em}}
 @media print{.cat-menu{display:none}}
+
+/* 상단 바: 대분류 메뉴 + 작은 도우미 링크 (2026-12-20) */
+header{column-gap:20px}
+nav{gap:18px;min-width:0}
+.nav-cats{display:flex;gap:clamp(12px,1.6vw,26px);align-items:center}
+.nav-cats button{font-size:16px;white-space:nowrap}
+.nav-sub{display:flex;gap:4px;align-items:center;padding-left:16px;border-left:1.5px solid #f0d5de}
+.nav-sub button{font-size:13px;font-weight:600;height:30px;padding:0 6px;border-radius:999px;color:var(--muted);white-space:nowrap}
+.nav-sub button:hover{color:var(--accent);background:#fde8ef}
+@media(max-width:1180px){
+  header{height:auto;display:flex;justify-content:space-between;flex-wrap:wrap;padding:13px 0;row-gap:4px}
+  nav{order:3;width:100%;justify-content:space-between;gap:12px}
+}
+@media(max-width:840px){
+  nav{flex-direction:column;align-items:stretch;gap:2px;margin-top:2px}
+  .nav-cats{overflow-x:auto;scrollbar-width:none;gap:20px;padding:0 2px;-webkit-overflow-scrolling:touch}
+  .nav-cats::-webkit-scrollbar{display:none}
+  .nav-cats button{font-size:15px;height:42px;flex:none}
+  .nav-sub{border-left:0;padding-left:0;justify-content:flex-end}
+  .nav-sub button{font-size:12.5px;height:28px}
+}

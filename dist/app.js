@@ -202,7 +202,7 @@ function render(){
   const status=items.length+'개 레시피';
   if($('#resultStatus').textContent!==status) $('#resultStatus').textContent=status;
   $('#favorites').setAttribute('aria-pressed',filters.favorites);
-  $('#browse').setAttribute('aria-pressed',!filters.favorites);
+  all('[data-navcat]').forEach(b=>b.setAttribute('aria-pressed',!filters.favorites&&filters.category===b.dataset.navcat));
   $('#clearSearch span').textContent='검색어 “'+query.value.trim()+'”';
   $('#clearSearch').hidden=!query.value.trim();
   all('[data-shortcut]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shortcut==='quick'?time.value==='15':filters.simpleOnly));
@@ -242,7 +242,7 @@ function jump(){
   $('#catalog').focus({preventScroll:true});
   $('#catalog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
-$('#browse').onclick=()=>{reset(false);jump();};
+all('[data-navcat]').forEach(b=>b.onclick=()=>{reset(false);selectCategory(b.dataset.navcat);jump();});
 $('#favorites').onclick=()=>{reset(!filters.favorites);jump();};
 $('#clearSearch').onclick=()=>{query.value='';render();};
 $('#reset').onclick=()=>reset(filters.favorites);
