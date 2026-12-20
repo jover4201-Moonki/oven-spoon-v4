@@ -33,7 +33,7 @@ for name in re.findall(r'<script src="([^"?]+)(?:\?[^"]*)?" defer></script>',htm
     if '</script' in js.lower():
         raise ValueError(name)
     scripts.append('<script>\n'+js+'\n</script>')
-assert len(scripts)==6
+assert len(scripts)==7
 html = re.sub(r'<script src="[^"]+" defer></script>', '',html)
 assert not re.search(r'(?:src|href)="(?!#|data:|https:)',html)
 scripts.append("""<script>document.querySelector('.brand').addEventListener('click',()=>{if(document.querySelector('#panel').open)document.querySelector('#panel').close();reset(false)});</script>""")
