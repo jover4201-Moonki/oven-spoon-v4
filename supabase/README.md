@@ -7,7 +7,7 @@
 3. **Project Settings > API Keys**(또는 Connect 버튼)에서 두 가지를 복사해요.
    - Project URL: `https://xxxx.supabase.co`
    - **Publishable key**(`sb_publishable_...`) 또는 예전 이름 **anon public** 키
-4. 두 값을 `dist/reviews-config.js`에 넣어요. (Claude에게 알려 주시면 대신 넣어 드려요.)
+4. 두 값을 `dist/reviews-config.js`에 넣어요. (2026-12-20 프로젝트 oven-spoon-reviews, 서울 지역으로 연결 완료)
 5. `python build-pwa.py` 를 실행하고 main에 올리면 홈페이지에 리뷰 칸이 켜져요.
 
 ## 꼭 지킬 것
