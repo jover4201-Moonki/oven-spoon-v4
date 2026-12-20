@@ -951,3 +951,5 @@ nav{gap:18px;min-width:0}
   .rv-submit button{width:100%}
 }
 @media print{.reviews{display:none}}
+.recipe-jumps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.recipe-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
