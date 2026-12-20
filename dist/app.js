@@ -130,19 +130,23 @@ const photoFigure = r => {
   const p = photoFor(r);
   return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>참고 사진이에요. 원문 완성 사진과 달라요.</figcaption></figure>` : '';
 };
-/* 출처는 화면 맨 아래 '사진·레시피 출처' 버튼과 레시피 상세 맨 아래 '출처'에서 보여 줘요. */
+/* 출처(사진 작가·라이선스, 레시피 원문 링크)는 화면 맨 아래 '사진·레시피 출처' 버튼에서 모두 보여 줘요. */
 const creditsView=()=>{
   const used=new Set(Object.values(snapshot.recipes||{}));
   if(snapshot.hero)used.add(snapshot.hero);
   const items=Object.entries(snapshot.assets||{}).filter(([k])=>used.has(k)).sort((a,b)=>a[0].localeCompare(b[0]));
   return `<h2 id="panelTitle">사진·레시피 출처</h2>
-    <p>레시피는 각 원문을 참고해 재료·양·온도·시간만 옮겼어요. 원문 링크와 작성자는 레시피 상세 맨 아래 '출처'에 있어요.</p>
+    <p>레시피는 각 원문을 참고해 재료·양·온도·시간 같은 정보만 옮기고, 설명은 초보자용으로 새로 썼어요. 원문 링크는 아래 '레시피 원문'에 모아 두었어요.</p>
     <h3>사진 (위키미디어 공용)</h3>
     <p class="hint">모든 사진은 크기를 줄이고 화면에 맞춰 잘라서 보여 줘요. 레시피 원문의 완성 사진이 아니에요.</p>
     <ul class="credit-list">${items.map(([,p])=>`<li>${ext(p.page,p.file||p.credit)} · ${esc(p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)}</li>`).join('')}</ul>
+    <h3>레시피 원문</h3>
+    <details class="credit-recipes"><summary>레시피 ${recipes.length}개의 원문 링크 보기</summary>
+    <ul class="credit-list">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r=>`<li>${esc(r.title)} · ${r.url?ext(r.url,(r.source||'원문')+' 원문'):esc(r.source||'')}${r.author?' · '+esc(r.author):''}</li>`).join('')}</ul></details>
     <h3>글꼴</h3><p>Pretendard (SIL Open Font License 1.1)</p>`;
 };
 if($('#credits')) $('#credits').onclick=()=>show('출처',creditsView());
+all('[data-footer]').forEach(b=>b.onclick=()=>$('#'+b.dataset.footer)?.click());
 const methodView = r => r.methodGuide ? `<ol class="method-list">${r.methodGuide.map((m,i)=>`<li id="step${i}"><h4>${esc(m.label)}</h4><p>${esc(m.text)}</p>${m.checks?.length ? `<div class="step-checks">${m.checks.map(c=>`<p><b>${esc(c.label)}</b> ${esc(c.text)}</p>`).join('')}</div>` : ''}</li>`).join('')}</ol>` :
   `<ol class="method-list">${r.steps.map((step,i)=>`<li id="step${i}"><p>${esc(step.text)}</p>${step.minutes>0?`<div><button class="start" data-step="${i}">${icon('clock')}${duration(step.minutes)} 뒤 확인</button></div>`:''}</li>`).join('')}</ol>`;
 const coreNotes = {
@@ -161,12 +165,6 @@ const checkBadge=r=>{const st=checkStatus(r);return `<span class="check-badge ch
 const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
   const head=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`${esc(c.checkedOn)}에 일부만 원문과 맞춰 봤어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
   return `<p class="check-detail check-${st}">${checkBadge(r)} ${head}${c.basis?` <span>근거: ${esc(c.basis)}.</span>`:''}${c.note?` <span>${esc(c.note)}</span>`:''}</p>`;};
-const sourceBlock=r=>{const c=r.sourceCheck||{},st=checkStatus(r),p=photoFor(r);
-  const state=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`재료와 온도·시간은 원문에서 옮겼어요. 사람이 하나하나 대조하지는 않았어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
-  return `<section class="source-note" aria-labelledby="sourceTitle"><h3 id="sourceTitle">출처</h3>
-    <p>레시피: ${ext(r.url,r.source+' 원문')}${r.author?' · '+esc(r.author):''}</p>
-    <p>${state}</p>
-    ${p?`<p>사진: ${ext(p.page,p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)} · 크기 조정·잘라서 표시</p>`:''}</section>`;};
 const card=r=>`<article class="card">
   <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">참고 사진</span></div>
   <div class="card-copy">
@@ -444,7 +442,6 @@ function showRecipe(r){
     <small>이 브라우저에 자동 저장되고, 같은 브라우저의 다른 탭에도 바로 반영돼요.</small>
     <details id="noteBackups" class="note-backups" hidden><summary>보관된 이전 메모 <span></span>건</summary><ol></ol><button id="clearBackups">보관 메모 지우기</button></details>
     <section id="reviews" class="reviews" aria-labelledby="reviewsTitle"></section>
-    ${sourceBlock(r)}
     <p class="print-source">원문 ${esc(r.url)}</p>`,true);
   rememberRecent(r.id);
   window.mountReviews?.(r,$('#reviews'));

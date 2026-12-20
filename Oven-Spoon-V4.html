@@ -1135,6 +1135,23 @@ nav{gap:18px;min-width:0}
   .m-actions>*{flex:1 1 auto}
 }
 @media print{.members{display:none!important}}
+.credit-recipes summary{cursor:pointer;font-weight:700;padding:8px 0}
+.credit-recipes .credit-list{max-height:420px;overflow:auto}
+
+/* 바닥글: 사이트 소개·제작자 (2026-12-20) */
+footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-areas:"about top" "links links" "bottom bottom";gap:16px 24px;align-items:start;padding:34px 0 52px;margin-top:20px;border-top:1.5px solid #f6dde6;color:var(--muted);font-size:14px}
+.site-footer .ft-about{grid-area:about;max-width:620px}
+.site-footer .ft-brand{display:block;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.site-footer .ft-about p{margin:0;font-size:15px;line-height:1.65}
+.site-footer .ft-links{grid-area:links;display:flex;flex-wrap:wrap;gap:6px 18px;width:auto;margin:0;order:0;justify-content:flex-start;flex-direction:row}
+.site-footer .ft-links button{font-size:14px;font-weight:650;height:auto;min-height:36px;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#f0c9d6}
+.site-footer .ft-links button:hover{color:var(--accent)}
+.site-footer .ft-links button::after{content:none!important}
+.site-footer .ft-bottom{grid-area:bottom;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:14px;border-top:1px dashed #f3dbe3}
+.site-footer .ft-bottom p{margin:0;font-size:13px}
+.site-footer .ft-bottom b{color:var(--ink);font-weight:750}
+.site-footer .ft-top{grid-area:top;margin:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pale)}
+@media(max-width:640px){.site-footer .ft-bottom{flex-direction:column}}
 
 </style>
   
@@ -1281,11 +1298,21 @@ nav{gap:18px;min-width:0}
       <div class="more-row"><button class="pill" id="moreMembers" hidden>회원 레시피 더 보기</button></div>
     </section>
   </main>
-  <footer class="wrap">
-    <span>오븐 한 스푼</span>
-    <p>별점과 평가 수는 원문 기준이며 달라질 수 있어요. 굽는 시간은 원문 참고값이에요. 사진은 비슷한 메뉴의 참고 사진이에요.</p>
-    <a href="#top" aria-label="맨 위로"><i data-icon="up"></i></a>
-    <button id="credits" class="text-button footer-credits">사진·레시피 출처</button>
+  <footer class="wrap site-footer">
+    <div class="ft-about">
+      <strong class="ft-brand">오븐 한 스푼</strong>
+      <p>처음 굽는 사람도 따라 하기 쉬운 빵·과자 레시피 모음이에요. 에어프라이어와 오븐으로 집에서 천천히 만들어 보세요.</p>
+    </div>
+    <nav class="ft-links" aria-label="바닥글 메뉴">
+      <button type="button" data-footer="guide">초보자 가이드</button>
+      <button type="button" data-footer="convert">계량 도우미</button>
+      <button id="credits" type="button" class="footer-credits">사진·레시피 출처</button>
+    </nav>
+    <div class="ft-bottom">
+      <p>만든 사람 <b>Rug Astal</b></p>
+      <p>© 2026 Rug Astal. All rights reserved.</p>
+    </div>
+    <a href="#top" class="ft-top" aria-label="맨 위로"><i data-icon="up"></i></a>
   </footer>
   <dialog id="panel" aria-labelledby="panelTitle">
     <div class="panel-bar">
@@ -1806,19 +1833,23 @@ const photoFigure = r => {
   const p = photoFor(r);
   return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>참고 사진이에요. 원문 완성 사진과 달라요.</figcaption></figure>` : '';
 };
-/* 출처는 화면 맨 아래 '사진·레시피 출처' 버튼과 레시피 상세 맨 아래 '출처'에서 보여 줘요. */
+/* 출처(사진 작가·라이선스, 레시피 원문 링크)는 화면 맨 아래 '사진·레시피 출처' 버튼에서 모두 보여 줘요. */
 const creditsView=()=>{
   const used=new Set(Object.values(snapshot.recipes||{}));
   if(snapshot.hero)used.add(snapshot.hero);
   const items=Object.entries(snapshot.assets||{}).filter(([k])=>used.has(k)).sort((a,b)=>a[0].localeCompare(b[0]));
   return `<h2 id="panelTitle">사진·레시피 출처</h2>
-    <p>레시피는 각 원문을 참고해 재료·양·온도·시간만 옮겼어요. 원문 링크와 작성자는 레시피 상세 맨 아래 '출처'에 있어요.</p>
+    <p>레시피는 각 원문을 참고해 재료·양·온도·시간 같은 정보만 옮기고, 설명은 초보자용으로 새로 썼어요. 원문 링크는 아래 '레시피 원문'에 모아 두었어요.</p>
     <h3>사진 (위키미디어 공용)</h3>
     <p class="hint">모든 사진은 크기를 줄이고 화면에 맞춰 잘라서 보여 줘요. 레시피 원문의 완성 사진이 아니에요.</p>
     <ul class="credit-list">${items.map(([,p])=>`<li>${ext(p.page,p.file||p.credit)} · ${esc(p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)}</li>`).join('')}</ul>
+    <h3>레시피 원문</h3>
+    <details class="credit-recipes"><summary>레시피 ${recipes.length}개의 원문 링크 보기</summary>
+    <ul class="credit-list">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r=>`<li>${esc(r.title)} · ${r.url?ext(r.url,(r.source||'원문')+' 원문'):esc(r.source||'')}${r.author?' · '+esc(r.author):''}</li>`).join('')}</ul></details>
     <h3>글꼴</h3><p>Pretendard (SIL Open Font License 1.1)</p>`;
 };
 if($('#credits')) $('#credits').onclick=()=>show('출처',creditsView());
+all('[data-footer]').forEach(b=>b.onclick=()=>$('#'+b.dataset.footer)?.click());
 const methodView = r => r.methodGuide ? `<ol class="method-list">${r.methodGuide.map((m,i)=>`<li id="step${i}"><h4>${esc(m.label)}</h4><p>${esc(m.text)}</p>${m.checks?.length ? `<div class="step-checks">${m.checks.map(c=>`<p><b>${esc(c.label)}</b> ${esc(c.text)}</p>`).join('')}</div>` : ''}</li>`).join('')}</ol>` :
   `<ol class="method-list">${r.steps.map((step,i)=>`<li id="step${i}"><p>${esc(step.text)}</p>${step.minutes>0?`<div><button class="start" data-step="${i}">${icon('clock')}${duration(step.minutes)} 뒤 확인</button></div>`:''}</li>`).join('')}</ol>`;
 const coreNotes = {
@@ -1837,12 +1868,6 @@ const checkBadge=r=>{const st=checkStatus(r);return `<span class="check-badge ch
 const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
   const head=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`${esc(c.checkedOn)}에 일부만 원문과 맞춰 봤어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
   return `<p class="check-detail check-${st}">${checkBadge(r)} ${head}${c.basis?` <span>근거: ${esc(c.basis)}.</span>`:''}${c.note?` <span>${esc(c.note)}</span>`:''}</p>`;};
-const sourceBlock=r=>{const c=r.sourceCheck||{},st=checkStatus(r),p=photoFor(r);
-  const state=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`재료와 온도·시간은 원문에서 옮겼어요. 사람이 하나하나 대조하지는 않았어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
-  return `<section class="source-note" aria-labelledby="sourceTitle"><h3 id="sourceTitle">출처</h3>
-    <p>레시피: ${ext(r.url,r.source+' 원문')}${r.author?' · '+esc(r.author):''}</p>
-    <p>${state}</p>
-    ${p?`<p>사진: ${ext(p.page,p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)} · 크기 조정·잘라서 표시</p>`:''}</section>`;};
 const card=r=>`<article class="card">
   <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">참고 사진</span></div>
   <div class="card-copy">
@@ -2120,7 +2145,6 @@ function showRecipe(r){
     <small>이 브라우저에 자동 저장되고, 같은 브라우저의 다른 탭에도 바로 반영돼요.</small>
     <details id="noteBackups" class="note-backups" hidden><summary>보관된 이전 메모 <span></span>건</summary><ol></ol><button id="clearBackups">보관 메모 지우기</button></details>
     <section id="reviews" class="reviews" aria-labelledby="reviewsTitle"></section>
-    ${sourceBlock(r)}
     <p class="print-source">원문 ${esc(r.url)}</p>`,true);
   rememberRecent(r.id);
   window.mountReviews?.(r,$('#reviews'));

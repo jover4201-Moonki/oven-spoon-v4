@@ -15,13 +15,13 @@
   <meta name="apple-mobile-web-app-title" content="오븐 한 스푼">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script src="recipes.js?v=13" defer></script>
   <script src="catalog.js?v=13" defer></script>
   <script src="photos.js?v=13" defer></script>
   <script src="reviews-config.js?v=2" defer></script>
   <script src="reviews.js?v=1" defer></script>
-  <script src="app.js?v=14" defer></script>
+  <script src="app.js?v=16" defer></script>
   <script src="members.js?v=1" defer></script>
   <script src="pwa.js?v=2" defer data-pwa></script>
 </head>
@@ -161,11 +161,21 @@
       <div class="more-row"><button class="pill" id="moreMembers" hidden>회원 레시피 더 보기</button></div>
     </section>
   </main>
-  <footer class="wrap">
-    <span>오븐 한 스푼</span>
-    <p>별점과 평가 수는 원문 기준이며 달라질 수 있어요. 굽는 시간은 원문 참고값이에요. 사진은 비슷한 메뉴의 참고 사진이에요.</p>
-    <a href="#top" aria-label="맨 위로"><i data-icon="up"></i></a>
-    <button id="credits" class="text-button footer-credits">사진·레시피 출처</button>
+  <footer class="wrap site-footer">
+    <div class="ft-about">
+      <strong class="ft-brand">오븐 한 스푼</strong>
+      <p>처음 굽는 사람도 따라 하기 쉬운 빵·과자 레시피 모음이에요. 에어프라이어와 오븐으로 집에서 천천히 만들어 보세요.</p>
+    </div>
+    <nav class="ft-links" aria-label="바닥글 메뉴">
+      <button type="button" data-footer="guide">초보자 가이드</button>
+      <button type="button" data-footer="convert">계량 도우미</button>
+      <button id="credits" type="button" class="footer-credits">사진·레시피 출처</button>
+    </nav>
+    <div class="ft-bottom">
+      <p>만든 사람 <b>Rug Astal</b></p>
+      <p>© 2026 Rug Astal. All rights reserved.</p>
+    </div>
+    <a href="#top" class="ft-top" aria-label="맨 위로"><i data-icon="up"></i></a>
   </footer>
   <dialog id="panel" aria-labelledby="panelTitle">
     <div class="panel-bar">
