@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "오븐 한 스푼 · 쉬운 홈베이킹 레시피",
+  "short_name": "오븐 한 스푼",
+  "description": "간단한 손도구로 시작하는 빵과 과자 레시피. 한 번 열면 인터넷 없이도 볼 수 있어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7f9",
+  "theme_color": "#fff7f9",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "loaf.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

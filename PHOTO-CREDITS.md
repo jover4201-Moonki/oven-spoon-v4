@@ -1,0 +1,48 @@
+# 실물 참고 사진 출처
+
+사이트는 원본 사진 크기를 조정하고 화면 비율에 맞춰 사진 일부를 표시합니다. 각 라이선스는 원본 출처에 연결돼 있습니다.
+
+- `bagel`: [Bagel-Plain-Alt.jpg](https://commons.wikimedia.org/wiki/File:Bagel-Plain-Alt.jpg) · Evan-Amos · Public domain
+- `banana-muffin`: [Banana muffins.jpg](https://commons.wikimedia.org/wiki/File:Banana_muffins.jpg) · Myamin39 · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `bar`: [Flapjacks.jpg](https://commons.wikimedia.org/wiki/File:Flapjacks.jpg) · Alistair young · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `berry-muffin`: [BlueberryMuffin.jpg](https://commons.wikimedia.org/wiki/File:BlueberryMuffin.jpg) · Renee Comet (photographer) · Public domain
+- `berry-scone`: [Blueberry scones.jpg](https://commons.wikimedia.org/wiki/File:Blueberry_scones.jpg) · kristin_a · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `bread`: [White bread (1).jpg](https://commons.wikimedia.org/wiki/File:White_bread_(1).jpg) · Sakhalinio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `brownie`: [Best brownies ever.jpg](https://commons.wikimedia.org/wiki/File:Best_brownies_ever.jpg) · Heather · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `bundt`: [Bundt cake 2012.jpg](https://commons.wikimedia.org/wiki/File:Bundt_cake_2012.jpg) · Roozitaa · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `carrot-muffin`: [Carrot Cake Muffins.jpg](https://commons.wikimedia.org/wiki/File:Carrot_Cake_Muffins.jpg) · Colorado State University Extension · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `cheese-grilled`: [Grilled cheese sandwich.jpg](https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich.jpg) · Maggie Hoffman · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `cheese-scone`: [Cheese scones.jpg](https://commons.wikimedia.org/wiki/File:Cheese_scones.jpg) · jemsweb · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `cheesecake`: [Baked vanilla cheesecake (6103133844).jpg](https://commons.wikimedia.org/wiki/File:Baked_vanilla_cheesecake_(6103133844).jpg) · Saaleha Bamjee from Johannesburg, South africa · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `chip-cookie`: [Chocolate Chip Cookies (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies_(Unsplash).jpg) · Erol Ahmed erol · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `choc-cookie`: [Chocolate cookies.jpg](https://commons.wikimedia.org/wiki/File:Chocolate_cookies.jpg) · Daniel Schwen · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `choc-layer`: [Chocolate cupcakes.jpg](https://commons.wikimedia.org/wiki/File:Chocolate_cupcakes.jpg) · Pamela from DC Metro · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `choc-muffin`: [Chocolate muffins.jpg](https://commons.wikimedia.org/wiki/File:Chocolate_muffins.jpg) · Tamoghna chakraborty · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `choc-scone`: [Chocolate cinnamon scones.jpg](https://commons.wikimedia.org/wiki/File:Chocolate_cinnamon_scones.jpg) · Infrogmation of New Orleans · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `churro`: [Churros.jpg](https://commons.wikimedia.org/wiki/File:Churros.jpg) · Alpha from Melbourne, Victoria, Australia · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `cornbread`: [Cornbread in cast iron pan.jpg](https://commons.wikimedia.org/wiki/File:Cornbread_in_cast_iron_pan.jpg) · Douglas P Perkins (Douglaspperkins (talk)) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- `egg-bread`: [Gyeranppang (egg bread) (Seoul street food).jpg](https://commons.wikimedia.org/wiki/File:Gyeranppang_(egg_bread)_(Seoul_street_food).jpg) · tragrpx · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `financier`: [Financiers.jpg](https://commons.wikimedia.org/wiki/File:Financiers.jpg) · Fanny Schertzer · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
+- `focaccia`: [Focaccia Bread.jpg](https://commons.wikimedia.org/wiki/File:Focaccia_Bread.jpg) · Kurtkaiser · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `garlic`: [Garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Garlic_toast.jpg) · Scudsvlad · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `ginger-cookie`: [Gingerbread men.jpg](https://commons.wikimedia.org/wiki/File:Gingerbread_men.jpg) · Gaetan Lee · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `hero`: [Assortment of breads and pastries.jpg](https://commons.wikimedia.org/wiki/File:Assortment_of_breads_and_pastries.jpg) · Daniel Sone (Photographer) · Public domain
+- `jam-cookie`: [Thumbprint Cookies.JPG](https://commons.wikimedia.org/wiki/File:Thumbprint_Cookies.JPG) · ParentingPatch · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `matcha-cookie`: [Matcha cookies.jpg](https://commons.wikimedia.org/wiki/File:Matcha_cookies.jpg) · jam343 · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `monkey`: [Monkey Bread.jpg](https://commons.wikimedia.org/wiki/File:Monkey_Bread.jpg) · Andrew Currie from Toronto, Canada · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `muffin`: [Homemade Muffins (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Homemade_Muffins_(Unsplash).jpg) · NordWood Themes nordwood · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `pecan`: [Pecan pie.jpg](https://commons.wikimedia.org/wiki/File:Pecan_pie.jpg) · Quinn Dombrowski · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `pie`: [Apple pie.jpg](https://commons.wikimedia.org/wiki/File:Apple_pie.jpg) · Dan Parsons · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `pizza-toast`: [Pizza toast (2015-08-20).JPG](https://commons.wikimedia.org/wiki/File:Pizza_toast_(2015-08-20).JPG) · Lombroso · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `plain-banana-bread`: [Slices of Banana bread.jpg](https://commons.wikimedia.org/wiki/File:Slices_of_Banana_bread.jpg) · Queen Asali · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `plain-cookie`: [Tasty Butter Cookies.jpg](https://commons.wikimedia.org/wiki/File:Tasty_Butter_Cookies.jpg) · UmaDeshpande · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `plain-scone`: [Buttermilk-Scones-batch.jpg](https://commons.wikimedia.org/wiki/File:Buttermilk-Scones-batch.jpg) · No machine-readable author provided. J.P.Lon~commonswiki assumed (based on copyright claims). · Public domain
+- `pound`: [Pound cake 1.jpg](https://commons.wikimedia.org/wiki/File:Pound_cake_1.jpg) · Douglas Paul Perkins · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- `ring-cookie`: [Danish-butter-cookies (ring-shaped).jpg](https://commons.wikimedia.org/wiki/File:Danish-butter-cookies_(ring-shaped).jpg) · sdnet01 · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `roll`: [Home-baked breadrolls.jpg](https://commons.wikimedia.org/wiki/File:Home-baked_breadrolls.jpg) · Veikk0.ma · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `rusk`: [Rusk from India.jpg](https://commons.wikimedia.org/wiki/File:Rusk_from_India.jpg) · Barthateslisa · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `shell`: [Madeleine cookies.jpg](https://commons.wikimedia.org/wiki/File:Madeleine_cookies.jpg) · Hcallas · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `shortbread`: [Shortbread.JPG](https://commons.wikimedia.org/wiki/File:Shortbread.JPG) · Werner100359 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- `tart`: [Blueberry tart.jpg](https://commons.wikimedia.org/wiki/File:Blueberry_tart.jpg) · Captain-tucker · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `toast`: [French toast with cinnamon and coconut flakes.jpg](https://commons.wikimedia.org/wiki/File:French_toast_with_cinnamon_and_coconut_flakes.jpg) · W.carter · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `vanilla-cupcake`: [Vanilla cupcakes.jpg](https://commons.wikimedia.org/wiki/File:Vanilla_cupcakes.jpg) · Krishna Pradhan · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
