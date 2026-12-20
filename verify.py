@@ -15,10 +15,11 @@ assert len(ids | legacy_ids) >= 500
 assert all(r['url'].startswith('https://') and len(r['methodGuide']) >= 5 for r in catalog)
 assert ids | legacy_ids == set(photo['recipes'])
 credits = photo['assets']
-assert len(credits) == 44 and photo['hero'] in credits
+assert len(credits) >= 44 and photo['hero'] in credits
 assert set(photo['recipes'].values()) | {photo['hero']} == set(credits)
 for item in credits.values():
-    assert item['credit'] and item['license'] and item['page'].startswith('https://commons.wikimedia.org/wiki/File:')
+    assert item['credit'] and item['license']
+    assert item.get('ai') or item['page'].startswith('https://commons.wikimedia.org/wiki/File:')
     raw = (root/item['src']).read_bytes()
     assert raw.startswith(b'RIFF') and raw[8:12] == b'WEBP'
 index = (root/'index.html').read_text(encoding='utf-8')

@@ -124,22 +124,25 @@ const photoCredit = p => p ? `사진: ${ext(p.page,p.credit)} · ${p.licenseUrl 
 const recipeImage = (r, detail) => {
   const p = photoFor(r);
   if (!p) return '';
-  return `<img ${detail ? '' : 'loading="lazy" '}decoding="async" alt="${detail ? esc(r.title)+' 관련 실물 참고 사진' : ''}" src="${esc(p.src)}">`;
+  return `<img ${detail ? '' : 'loading="lazy" '}decoding="async" alt="${detail ? esc(r.title)+(p.ai?' AI 생성 참고 사진':' 관련 실물 참고 사진') : ''}" src="${esc(p.src)}">`;
 };
 const photoFigure = r => {
   const p = photoFor(r);
-  return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>참고 사진이에요. 원문 완성 사진과 달라요.</figcaption></figure>` : '';
+  return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>${p.ai?'AI로 만든 참고 사진이에요. 실제 완성품과 모양·색이 다를 수 있어요.':'참고 사진이에요. 원문 완성 사진과 달라요.'}</figcaption></figure>` : '';
 };
 /* 출처(사진 작가·라이선스, 레시피 원문 링크)는 화면 맨 아래 '사진·레시피 출처' 버튼에서 모두 보여 줘요. */
 const creditsView=()=>{
   const used=new Set(Object.values(snapshot.recipes||{}));
   if(snapshot.hero)used.add(snapshot.hero);
-  const items=Object.entries(snapshot.assets||{}).filter(([k])=>used.has(k)).sort((a,b)=>a[0].localeCompare(b[0]));
+  const items=Object.entries(snapshot.assets||{}).filter(([k,p])=>used.has(k)&&!p.ai).sort((a,b)=>a[0].localeCompare(b[0]));
+  const aiItems=Object.entries(snapshot.assets||{}).filter(([k,p])=>used.has(k)&&p.ai);
   return `<h2 id="panelTitle">사진·레시피 출처</h2>
     <p>레시피는 각 원문을 참고해 재료·양·온도·시간 같은 정보만 옮기고, 설명은 초보자용으로 새로 썼어요. 원문 링크는 아래 '레시피 원문'에 모아 두었어요.</p>
-    <h3>사진 (위키미디어 공용)</h3>
+    <h3>사진 (위키미디어 공용, 무료 라이선스)</h3>
     <p class="hint">모든 사진은 크기를 줄이고 화면에 맞춰 잘라서 보여 줘요. 레시피 원문의 완성 사진이 아니에요.</p>
     <ul class="credit-list">${items.map(([,p])=>`<li>${ext(p.page,p.file||p.credit)} · ${esc(p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)}</li>`).join('')}</ul>
+    ${aiItems.length?`<h3>AI 생성 사진</h3><p class="hint">맞는 무료 사진이 없는 메뉴는 AI(Canva)로 만든 사진을 써요. 카드에 'AI 사진' 표시가 있고, 실제 완성품과 모양·색이 다를 수 있어요.</p>
+    <ul class="credit-list">${aiItems.map(([,p])=>`<li>${esc(p.file||'AI 사진')} · ${esc(p.credit)}</li>`).join('')}</ul>`:''}
     <h3>레시피 원문</h3>
     <details class="credit-recipes"><summary>레시피 ${recipes.length}개의 원문 링크 보기</summary>
     <ul class="credit-list">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r=>`<li>${esc(r.title)} · ${r.url?ext(r.url,(r.source||'원문')+' 원문'):esc(r.source||'')}${r.author?' · '+esc(r.author):''}</li>`).join('')}</ul></details>
@@ -166,7 +169,7 @@ const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
   const head=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`${esc(c.checkedOn)}에 일부만 원문과 맞춰 봤어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
   return `<p class="check-detail check-${st}">${checkBadge(r)} ${head}${c.basis?` <span>근거: ${esc(c.basis)}.</span>`:''}${c.note?` <span>${esc(c.note)}</span>`:''}</p>`;};
 const card=r=>`<article class="card">
-  <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">참고 사진</span></div>
+  <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">${photoFor(r)?.ai?'AI 사진':'참고 사진'}</span></div>
   <div class="card-copy">
     <p class="card-category">${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
     <h3><button data-open="${r.id}">${esc(r.title)}</button></h3>
