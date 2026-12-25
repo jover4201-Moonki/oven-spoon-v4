@@ -35,6 +35,8 @@ const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;'
 const ext = (url,text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ${icon('link')}</a>`;
 const trimNumber = n => Number(n.toFixed(3));
 const duration = m => [m>=60 && Math.floor(m/60)+'시간',Math.floor(m%60) && Math.floor(m%60)+'분',Math.round((m%1)*60) && Math.round((m%1)*60)+'초'].filter(Boolean).join(' ');
+const timeText = m => m==null ? '원문 확인' : duration(m);
+const approxTimeText = m => m==null ? '원문 확인' : '약 '+duration(m);
 const findRecipe = id => recipes.find(r=>r.id===id);
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('oven1.'+key)) ?? fallback; }
@@ -96,7 +98,7 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g,
   .replaceAll('베이킹소다','식소다');
 function matches(r) {
   if((device.value && device.value!==r.device)||(filters.simpleOnly && r.ingredients.length>5))return false;
-  if ((filters.favorites && !saved.has(r.id)) || (time.value && r.minutes>+time.value)) return false;
+  if ((filters.favorites && !saved.has(r.id)) || (time.value && (r.minutes==null || r.minutes>+time.value))) return false;
   if ((region.value && region.value!==r.region) || (filters.category && r.kind!==filters.category) || (filters.fat && r.fat!==filters.fat)) return false;
   const haystack=normalize([r.title,r.category,r.kindLabel,r.fat,r.device,r.source,r.region,r.temp,r.author,...(r.aliases||[]),...r.tools,...r.ingredients.map(i=>i.name)].join(' '))
     .replace(/([중박강])력분/g,'$1력분밀가루');
@@ -106,12 +108,12 @@ function matches(r) {
 const compare={
   default:()=>0,
   rating:(a,b)=>(b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0),
-  length:(a,b)=>a.minutes-b.minutes,
+  length:(a,b)=>(a.minutes??Infinity)-(b.minutes??Infinity)||0,
   simple:(a,b)=>a.ingredients.length-b.ingredients.length
 };
 const meta = r => `<div class="meta">
   <span class="rating" aria-label="${r.rating?'별점 '+r.rating:'평점 없음'}">${icon('star')}${r.rating?(Number.isInteger(r.rating)?r.rating.toFixed(1):r.rating):'평점 없음'}</span>
-  <span>${icon('clock')}약 ${duration(r.minutes)}</span>
+  <span>${icon('clock')}${approxTimeText(r.minutes)}</span>
   ${r.temp?`<span>${icon('temp')}${esc(r.tempDisplay||r.temp)}</span>`:''}
   <span>${icon(r.fat==='버터'?'butter':'oil')}${esc(r.fatUse||r.fat)}</span>
 </div>`;
@@ -176,7 +178,7 @@ const card=r=>`<article class="card">
     <p class="card-description">${esc(r.description)}</p>
     <div class="card-stats">
       <span>${icon('star')} <span class="sr-only">원문 평점 </span><strong>${ratingText(r)}</strong><span class="card-count">${ratingCount(r)}</span></span>
-      <span>${icon('clock')}<span class="sr-only">전체 예상 시간 </span>${duration(r.minutes)}</span>
+      <span>${icon('clock')}<span class="sr-only">전체 예상 시간 </span>${timeText(r.minutes)}</span>
     </div>
     <p class="card-fat">${icon(r.fat==='버터'?'butter':'oil')} ${esc(r.fatUse||r.fat)}</p>
   </div>
@@ -414,7 +416,7 @@ function showRecipe(r){
     <section class="bake-summary" aria-labelledby="bakeTitle">
       <h3 id="bakeTitle">굽기 전에 확인</h3>
       <dl>
-        <div><dt>전체 예상</dt><dd>약 ${duration(r.minutes)}</dd></div>
+        <div><dt>전체 예상</dt><dd>${approxTimeText(r.minutes)}</dd></div>
         <div><dt>${r.catalog?"원문 조리 시간":"굽는 시간"}</dt><dd>${esc(r.bakeDisplay||r.bake)}</dd></div>
         <div><dt>${r.catalog?"원문 온도":"온도"}</dt><dd>${esc(r.tempDisplay||r.temp)}</dd></div>
       </dl>
