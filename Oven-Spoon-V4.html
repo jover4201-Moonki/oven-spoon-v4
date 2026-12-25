@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff7f9">
   <meta name="description" content="버터나 식용유, 간단한 손도구로 시작하는 홈베이킹. 국내외 빵과 과자 레시피 670개를 찾아보세요.">
   <title>오븐 한 스푼 · 쉬운 홈베이킹 레시피</title>
-  <meta name="claude:search" content="초보자를 위한 빵·과자 홈베이킹 레시피 모음 사이트예요. 레시피 670개를 검색하고 종류·기기·시간으로 골라, 재료 체크와 만드는 순서를 따라 할 수 있어요. 딸기우유 분홍과 민트, 바닐라 색의 파스텔 디저트 디자인이고, 동그란 아이콘 분류 메뉴가 있으며, 에어프라이어·오븐 레시피와 최근 본 레시피 줄이 있어요.">
+  <meta name="claude:search" content="초보자를 위한 빵·과자 홈베이킹 레시피 모음 사이트예요. 레시피 670개를 검색하고 종류·난이도·기기·시간으로 골라, 재료 체크와 만드는 순서를 따라 할 수 있어요. 딸기우유 분홍과 민트, 바닐라 색의 파스텔 디저트 디자인이고, 동그란 아이콘 분류 메뉴가 있으며, 에어프라이어·오븐 레시피와 최근 본 레시피 줄이 있어요.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTkyZDE3IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOSAzMiAyOSkiPg0KICA8cGF0aCBkPSJNNSAzMEMtMSAyMSA2IDEwIDE4IDlsMjItMmMxNC0xIDIzIDggMjAgMThsLTMgNC0xIDEwcS0uNyA2LTcgN2wtMjMgMy0xMy0xcS02LS40LTYtNkw3IDMyWiIgZmlsbD0iI2U5OGEzNiIvPg0KICA8cGF0aCBkPSJNMzUgMzJRNDYgMTcgMjkgMTBMMTkgOUM1IDktMSAyNCA3IDMydjEwYzAgNSA0IDYgNyA2bDE0IDFxNiAwIDYtNloiIGZpbGw9IiNmZmNmODAiIHN0cm9rZT0ibm9uZSIvPg0KICA8cGF0aCBkPSJNOSAzMFEzIDI0IDkgMTdRMTggOCAzMCAxNlEzNyAyMiAzMSAzMEwzMCA0MlEzMCA0NSAyNyA0NUwxNCA0NFExMSA0NCAxMSA0MVoiIGZpbGw9IiNmZmYwY2IiIHN0cm9rZT0ibm9uZSIvPg0KICA8cGF0aCBkPSJNMjEgOWMxNCAwIDIyIDEzIDEzIDIzbC0uNSAxMVEzMyA0OSAyNyA0OU0zNCAzMmwyMi0zTTMyIDhxOSAxIDEyIDEwTTQzIDdxOCAyIDExIDkiLz4NCiAgPHBhdGggZD0iTTE0IDI4djFtMTEtMXYxbS04IDRxMi41IDMgNSAwIiBzdHJva2Utd2lkdGg9IjIuNSIvPg0KICA8cGF0aCBkPSJNMTIgMzJoMm0xMSAwaDIiIHN0cm9rZT0iI2Y2YTc2MiIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4NCiA8L2c+DQo8L3N2Zz4NCg==" type="image/svg+xml">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1153,7 +1153,125 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
 .site-footer .ft-top{grid-area:top;margin:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pale)}
 @media(max-width:640px){.site-footer .ft-bottom{flex-direction:column}}
 
+/* 난이도 배지와 베이킹 학교 (2026-12-20) */
+.level-badge{display:inline-block;padding:1px 9px;margin-right:6px;border-radius:999px;font-size:12.5px;font-weight:780;line-height:1.6;vertical-align:1px;white-space:nowrap}
+.level-badge.lv1{background:#d6f3ea;color:#1f5446}
+.level-badge.lv2{background:#fff1c9;color:#6e4b00}
+.level-badge.lv3{background:#e6e0fb;color:#45348a}
+.level-line{display:flex;align-items:baseline;gap:4px;margin:6px 0 10px;font-size:15px;color:var(--muted)}
+.nav-sub .nav-school{color:var(--accent);font-weight:750}
+#content aside.lesson-links{background:#eef9f5}
+#content aside.lesson-links b{color:#1f5446}
+.lesson-link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lesson-link-row button{background:#fff;border:1.5px solid #bfe9dc;color:#1f5446;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;min-height:40px;text-align:left}
+.lesson-link-row button:hover{background:#d6f3ea}
+
+.school-home{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:18px;align-items:center;margin:clamp(24px,3vw,40px) 0;padding:clamp(18px,2.4vw,28px);background:linear-gradient(120deg,#fff1c9 0%,#fde3ea 55%,#e6e0fb 100%);border-radius:26px}
+.school-home:empty{display:none}
+.school-home h2{margin:0 0 6px;font-size:clamp(24px,2.4vw,30px)}
+.school-home-copy p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.school-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.school-step{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#ffffffd9;border-radius:18px;padding:14px 16px;min-height:150px;box-shadow:0 3px 12px #e9b9c933;transition:transform .15s}
+.school-step:hover{transform:translateY(-2px);background:#fff}
+.school-step .step-top{display:flex;justify-content:space-between;width:100%;align-items:center}
+.school-step strong{font-size:19px;color:var(--ink)}
+.school-step small{font-size:14px;color:var(--muted);line-height:1.45}
+.step-bar{display:block;width:100%;height:8px;border-radius:99px;background:#f3e3ea;margin-top:auto;overflow:hidden}
+.step-bar span{display:block;height:100%;background:#8fd8c3;border-radius:99px}
+.school-step.lv2 .step-bar span{background:#f1c75a}
+.school-step.lv3 .step-bar span{background:#a998e8}
+.step-count{font-size:13px;font-weight:700;color:var(--muted)}
+.badge-icon{font-size:22px;line-height:1}
+
+dialog:has(.school-view){width:min(820px,94vw)}
+.school-view{font-size:17px;line-height:1.7}
+.school-view h2{margin:0 0 8px}
+.school-view h3{margin:26px 0 8px;font-size:20px}
+.school-view h3 small{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.school-view p{margin:0 0 10px}
+.school-lead{color:var(--ink)}
+.school-badges{list-style:none;padding:0;margin:14px 0 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#content .school-badges li{margin:0;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--surface);filter:grayscale(1);opacity:.75}
+#content .school-badges li::before{content:none}
+#content .school-badges li.earned{filter:none;opacity:1;background:#fff1c9}
+.school-badges strong{display:block;font-size:16px}
+.school-badges small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.lesson-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#content .lesson-list li{margin:0}
+#content .lesson-list li::before{content:none}
+.lesson-list button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;border-radius:16px;background:#fff7f9;border:1.5px solid #f6dde6;min-height:64px}
+.lesson-list button:hover{border-color:var(--pink);background:#fff}
+.lesson-no{flex:none;font-size:14px;font-weight:800;color:var(--accent);width:40px}
+.lesson-text{flex:1;min-width:0}
+.lesson-text strong{display:block;font-size:17px;color:var(--ink)}
+.lesson-text small{display:block;font-size:14px;color:var(--muted);line-height:1.45}
+.lesson-state{flex:none;font-size:13px;font-weight:780;padding:2px 10px;border-radius:999px}
+.lesson-state.pass{background:#d6f3ea;color:#1f5446}
+.lesson-state.read{background:#f1eef0;color:#6b5560}
+.school-back{font-size:15px;font-weight:700;color:var(--accent);padding:4px 0;min-height:36px;margin-bottom:6px}
+.lesson-kicker{font-size:15px;font-weight:700;color:var(--muted)}
+#content .lesson-goal{background:#eef9f5;border-radius:16px;padding:14px 18px;margin:10px 0 4px}
+.lesson-goal b{color:#1f5446;margin-right:8px}
+.lesson-mistakes{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#content .lesson-mistakes li{margin:0;display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:#fff7f9}
+#content .lesson-mistakes li::before{content:none}
+.mk-bad{font-weight:700;color:#9b2f55}
+.mk-bad::before{content:'✗ ';}
+.mk-fix{color:var(--ink)}
+.mk-fix::before{content:'→ ';color:#1f5446;font-weight:800}
+.lesson-quiz fieldset{border:1.5px solid #f6dde6;border-radius:16px;padding:12px 16px 10px;margin:0 0 12px}
+.lesson-quiz legend{font-weight:750;padding:0 6px;font-size:17px}
+.lesson-quiz label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;min-height:44px}
+.lesson-quiz label:hover{background:#fff7f9}
+.lesson-quiz input{width:20px;height:20px;accent-color:#d9658a;flex:none}
+.lesson-quiz fieldset.right{border-color:#8fd8c3;background:#f3fbf8}
+.lesson-quiz fieldset.wrong{border-color:#f0a8bd;background:#fff5f8}
+.quiz-why{font-size:15px;margin:6px 4px 2px!important;color:var(--ink)}
+.lesson-quiz .right .quiz-why{color:#1f5446}
+.lesson-quiz .wrong .quiz-why{color:#8a2449}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#quizResult{font-weight:700}
+.lesson-recipes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#content .lesson-recipes li{margin:0}
+#content .lesson-recipes li::before{content:none}
+.lesson-recipes button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:16px;background:#fff7f9;min-height:84px}
+.lesson-recipes button:hover{background:#fde3ea}
+.lr-cover{flex:none;width:68px;height:68px;border-radius:12px;overflow:hidden;background:var(--surface)}
+.lr-cover img{width:100%;height:100%;object-fit:cover}
+.lr-text strong{display:block;font-size:16px;color:var(--ink);line-height:1.35;margin-top:2px}
+.lr-text small{display:block;font-size:13px;color:var(--muted)}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px dashed #f3dbe3}
+.lesson-nav button{font-size:15px;font-weight:700;color:var(--accent);padding:8px 0;min-height:44px;text-align:left}
+.lesson-nav button:last-child{text-align:right}
+@media(max-width:860px){
+  .school-home{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .school-steps{grid-template-columns:1fr}
+  .school-step{min-height:0}
+  .school-badges{grid-template-columns:1fr}
+  .lesson-recipes{grid-template-columns:1fr}
+  .lesson-nav{flex-direction:column}
+  .lesson-nav button:last-child{text-align:left}
+}
+@media print{.school-home,.lesson-links{display:none!important}}
+#content .lesson-list li,#content .lesson-recipes li,#content .lesson-mistakes li,#content .school-badges li{padding-left:0}
+#content .lesson-mistakes li{padding:12px 16px}
+#content .school-badges li{padding:12px 14px}
+.lesson-list button,.lesson-recipes button,.school-step{justify-content:flex-start}
+.school-home{margin-bottom:clamp(18px,2vw,28px)}
+@media(max-width:640px){
+  .school-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .school-step{padding:10px 11px;gap:3px;border-radius:14px}
+  .school-step small{display:none}
+  .school-step strong{font-size:16px}
+  .step-count{font-size:12px}
+}
+
 </style>
+  
+  
+  
   
   
   
@@ -1176,6 +1294,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
         <button data-navcat="toast" aria-pressed="false">토스트·러스크</button>
       </div>
       <div class="nav-sub">
+        <button id="school" class="nav-school">베이킹 학교</button>
         <button id="guide">초보자 가이드</button>
         <button id="convert">계량 도우미</button>
         <button type="button" data-m="jump">회원 레시피</button>
@@ -1208,6 +1327,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
       </div>
       <ul id="recentList" class="recent-list"></ul>
     </section>
+    <section id="schoolHome" class="school-home" aria-labelledby="schoolTitle"></section>
     <section id="catalog" aria-labelledby="listing" tabindex="-1">
       <div class="quick-shelf" role="group" aria-label="첫 베이킹 빠른 선택">
         <div class="quick-intro">
@@ -1233,6 +1353,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
             <option value="rating">별점순</option>
             <option value="length">전체 시간 짧은 순</option>
             <option value="simple">재료 적은 순</option>
+            <option value="level">쉬운 난이도 순</option>
           </select>
           <i data-icon="down"></i>
         </label>
@@ -1251,6 +1372,16 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
           <button class="pill" data-fat="식용유" aria-pressed="false"><i data-icon="oil"></i>식용유</button>
         </div>
         <div role="group" aria-label="조리 조건">
+          <label class="pill select">
+            <i data-icon="star"></i>
+            <select id="level" aria-label="난이도">
+              <option value="">모든 난이도</option>
+              <option value="1">초급</option>
+              <option value="2">중급</option>
+              <option value="3">고급</option>
+            </select>
+            <i data-icon="down"></i>
+          </label>
           <label class="pill select">
             <i data-icon="oven"></i>
             <select id="device" aria-label="굽는 기기">
@@ -1304,6 +1435,7 @@ footer.site-footer{display:grid;grid-template-columns:1fr auto;grid-template-are
       <p>처음 굽는 사람도 따라 하기 쉬운 빵·과자 레시피 모음이에요. 에어프라이어와 오븐으로 집에서 천천히 만들어 보세요.</p>
     </div>
     <nav class="ft-links" aria-label="바닥글 메뉴">
+      <button type="button" data-footer="school">베이킹 학교</button>
       <button type="button" data-footer="guide">초보자 가이드</button>
       <button type="button" data-footer="convert">계량 도우미</button>
       <button id="credits" type="button" class="footer-credits">사진·레시피 출처</button>
@@ -1701,6 +1833,445 @@ window.OVEN_REVIEWS = { url: 'https://vbygqrjvvmnvzeyrnpqs.supabase.co', key: 's
 
 </script>
 <script>
+// 자동 생성 파일: build-levels.py가 만듭니다. 직접 고치지 마세요.
+// 난이도 1 초급, 2 중급, 3 고급. recipes는 레시피 id와 이유 이름이에요.
+window.RECIPE_LEVELS = {"reasons":{"laminate":"버터를 반죽에 여러 번 접어 넣는 접기 반죽이에요.","macaron":"머랭과 가루를 섞는 정도(마카로나주)와 말리기가 결과를 크게 바꿔요.","choux":"불 위에서 반죽을 익히고 달걀 양을 눈으로 맞춰야 하는 슈 반죽이에요.","richyeast":"버터와 달걀이 많은 발효 반죽이라 오래 치대고 온도를 맞춰야 해요.","lean":"재료가 단순한 만큼 발효·성형·굽기 기술이 그대로 드러나는 빵이에요.","yeast":"이스트로 발효하고 반죽을 치대거나 모양을 만들어야 해요.","meringue":"달걀흰자 거품(머랭)을 올리고 꺼지지 않게 섞어야 해요.","roll":"얇은 시트를 굽고 크림을 발라 말아야 해요.","tart":"파이·타르트 반죽을 밀어 틀에 깔고 속을 채워야 해요.","bath":"중탕이나 낮은 온도로 천천히 익히고 오래 식혀야 해요.","brown":"버터를 갈색이 될 때까지 끓이는 과정이 있어요.","layers":"시트·크림·속처럼 여러 부분을 따로 만들어 합쳐야 해요.","mix":"재료를 섞어 굽기만 하면 되는 메뉴예요.","easy":"시판 빵이나 생지에 바르거나 올려 굽기만 하면 돼요."},"levelOf":{"laminate":3,"macaron":3,"choux":3,"richyeast":3,"lean":3,"yeast":2,"meringue":2,"roll":2,"tart":2,"bath":2,"brown":2,"layers":2,"mix":1,"easy":1},"recipes":{"kr-6946572":"mix","src-e9c271c74a74":"yeast","kr-6936911":"mix","src-7b6c4a32e8ba":"mix","kr-6936256":"mix","src-d6b79ef39bf0":"mix","kr-6832551":"tart","src-0aae23c27bfc":"mix","kr-6930753":"easy","src-ca277b4c4066":"easy","kr-6944946":"mix","src-bb9b87e16e23":"mix","kr-7075568":"mix","src-3c33370fb73c":"mix","kr-3973722":"mix","src-9b5534e34c56":"mix","kr-6895797":"mix","src-c6f22e9abae9":"tart","kr-6896168":"easy","src-36c34986dfd2":"easy","kr-6910325":"mix","src-bbb0d11dea6a":"yeast","kr-6896976":"mix","src-c89a160a7256":"mix","kr-1894779":"mix","src-7b2ededc4496":"mix","kr-563115":"mix","src-ee9020efe496":"tart","kr-6913219":"easy","src-89cddb5d6967":"easy","kr-6918136":"mix","src-570c66ff56b4":"mix","kr-6847652":"mix","src-003bd799790c":"mix","kr-6934137":"mix","src-6c50f044d561":"mix","kr-2328895":"bath","src-6a0bbad91bb4":"mix","kr-6911508":"easy","kr-6911199":"mix","src-2dd31e7df4f2":"mix","kr-6899995":"mix","src-fe84bfa9794d":"mix","kr-1525713":"mix","src-9a1e355cb0df":"mix","kr-4014039":"mix","src-7ca0abdcd056":"mix","kr-6907253":"easy","kr-6940912":"mix","src-8ca995cb98b1":"mix","kr-6907004":"mix","src-af013b647ba8":"mix","kr-6879634":"mix","src-06089e4b7155":"mix","kr-5242770":"mix","src-919bd894d7fc":"mix","kr-6912707":"easy","kr-6907719":"mix","src-178fc7853401":"yeast","kr-6900034":"mix","src-75fbbc51c74c":"mix","kr-6859037":"mix","src-c5cb826478b3":"mix","kr-6887258":"mix","src-ccb2554a24bd":"mix","kr-6833972":"easy","kr-7016208":"mix","src-3fd13d111591":"mix","kr-6837548":"mix","src-7e2ceec99e2c":"mix","kr-6837066":"mix","src-5ac4a7a376e4":"mix","kr-2978797":"mix","src-551f5e56ef4a":"mix","kr-6847766":"easy","kr-7038199":"mix","src-1ff0ad9571db":"mix","kr-6861653":"layers","src-bac4ce8483f6":"mix","kr-4211815":"mix","src-201186840452":"mix","kr-6863025":"mix","src-92a5caa4f3e6":"tart","kr-6935930":"yeast","kr-6832063":"mix","src-6c9ff195aa1c":"yeast","kr-6876723":"mix","src-8c8143056a08":"mix","kr-6862950":"mix","kr-6845665":"mix","src-12485c8a80d7":"mix","kr-6957125":"yeast","kr-6837032":"mix","src-8bce9dea5a35":"mix","kr-6892831":"mix","kr-6889551":"mix","src-d114a96acd66":"mix","kr-6864197":"yeast","kr-6873487":"mix","src-2ba8c695049f":"mix","kr-6883853":"mix","kr-1934702":"mix","src-e576fe57abb4":"mix","kr-6829822":"mix","kr-6842679":"mix","src-cd475a734456":"mix","kr-1772360":"mix","kr-6832102":"mix","src-796e36e909b6":"mix","kr-6983478":"yeast","kr-6900483":"mix","src-fb9a9914c8be":"mix","kr-6889038":"mix","kr-6926327":"mix","src-037c63828fb6":"mix","kr-6889196":"mix","kr-6859395":"mix","src-bc20e297f900":"mix","kr-6891802":"mix","kr-6862809":"bath","src-1abfe9a71a2a":"mix","kr-3022281":"mix","kr-6925791":"mix","src-d86b1e435839":"mix","kr-1710768":"mix","kr-6930586":"mix","src-31a627868fa0":"mix","kr-6862903":"mix","kr-6898404":"mix","kr-2912684":"mix","kr-6949102":"mix","src-cc2351d41a08":"mix","kr-6882010":"yeast","kr-6843560":"mix","kr-6863024":"mix","kr-5680530":"mix","src-c624ccf9444d":"mix","kr-3999013":"mix","kr-6859867":"mix","kr-6900813":"mix","kr-6835266":"mix","src-658e7b1735c5":"mix","kr-6930390":"mix","kr-2480375":"mix","kr-1652899":"mix","kr-850915":"mix","src-48cec946a2c5":"tart","kr-6837454":"mix","kr-6711683":"mix","kr-2636019":"mix","kr-6889879":"mix","kr-6834502":"mix","kr-6632159":"mix","kr-6833903":"mix","kr-6951857":"mix","kr-6929074":"mix","kr-6831477":"mix","kr-6880199":"mix","kr-6896866":"mix","kr-6952963":"yeast","kr-6848594":"mix","kr-4378990":"mix","kr-6952295":"mix","kr-6831528":"yeast","kr-6946695":"mix","kr-6838877":"mix","kr-6841772":"yeast","kr-6773969":"mix","kr-6878187":"mix","kr-6841926":"mix","kr-6847445":"mix","kr-6943724":"mix","kr-6865745":"mix","kr-6907230":"mix","kr-6969417":"mix","kr-6941680":"mix","kr-6859356":"mix","kr-6860926":"mix","kr-6913617":"mix","kr-6971429":"yeast","kr-6884973":"mix","kr-6989226":"yeast","kr-6893351":"mix","kr-6914171":"mix","kr-6872443":"mix","kr-6945078":"yeast","kr-6914730":"mix","kr-6958251":"yeast","kr-6839407":"mix","kr-6969539":"mix","kr-6913915":"mix","kr-6981010":"mix","kr-6927643":"mix","kr-6984732":"yeast","kr-6937991":"mix","kr-6875387":"mix","kr-6876578":"mix","kr-6858057":"mix","kr-6900297":"mix","kr-6920492":"mix","kr-6924053":"easy","kr-6905742":"tart","kr-6913489":"easy","kr-6881806":"mix","kr-6838450":"mix","kr-6908683":"mix","kr-6848445":"bath","kr-6917038":"mix","kr-6841718":"mix","kr-6881328":"meringue","kr-6939866":"yeast","kr-6906565":"yeast","kr-6837585":"tart","kr-6862635":"mix","kr-6859075":"easy","kr-6870667":"mix","kr-6869948":"tart","kr-6790299":"mix","kr-6833945":"yeast","kr-6233466":"mix","kr-4359615":"yeast","kr-6832477":"yeast","kr-765783":"meringue","kr-6873390":"bath","kr-6944989":"mix","kr-6846669":"tart","kr-6914391":"meringue","kr-1525724":"mix","kr-2917851":"lean","kr-6901221":"yeast","kr-6929970":"mix","kr-6876367":"mix","kr-6932848":"mix","kr-6847733":"mix","kr-6952354":"tart","kr-6865138":"macaron","kr-6909680":"mix","kr-6837021":"mix","kr-6955488":"mix","kr-6934100":"yeast","kr-2863161":"mix","kr-6910850":"mix","kr-6884342":"mix","kr-6904749":"mix","kr-6877875":"mix","kr-6829423":"easy","kr-6934049":"yeast","kr-6906605":"mix","kr-6964223":"mix","kr-6829616":"roll","kr-6830876":"mix","kr-6837629":"yeast","kr-6933005":"mix","kr-6932185":"yeast","kr-6832012":"yeast","kr-6951207":"meringue","kr-6909541":"mix","kr-6882628":"tart","kr-6928310":"mix","kr-6958639":"yeast","kr-6879950":"mix","kr-6829474":"mix","kr-6841122":"mix","kr-6920101":"easy","kr-6955991":"mix","kr-6926926":"tart","kr-6892360":"mix","kr-4007541":"mix","kr-6985561":"mix","kr-2999855":"yeast","kr-6894101":"tart","kr-6829146":"tart","kr-6949639":"yeast","kr-4219055":"mix","kr-4788019":"mix","kr-6947236":"mix","kr-6766806":"mix","kr-6841536":"mix","kr-6901073":"roll","kr-6889035":"easy","kr-6900179":"bath","kr-6858423":"mix","kr-6941548":"lean","kr-6835754":"mix","kr-6895605":"tart","kr-6833411":"mix","kr-6687462":"mix","kr-6854449":"mix","kr-6910597":"mix","kr-6879436":"mix","kr-3504983":"yeast","kr-6919927":"mix","kr-6903965":"mix","kr-1751379":"yeast","kr-6682135":"tart","kr-6884444":"choux","kr-1334788":"tart","kr-6862911":"tart","kr-1417759":"mix","kr-6878618":"mix","kr-6931199":"mix","kr-4671987":"mix","kr-2019368":"roll","kr-6875997":"yeast","kr-6845094":"mix","kr-6622543":"mix","kr-6842012":"macaron","kr-6839740":"mix","kr-6903304":"layers","kr-6866982":"tart","kr-6937871":"mix","kr-7005917":"mix","kr-2874492":"mix","kr-6897329":"mix","kr-3927413":"mix","kr-1816135":"roll","kr-4505161":"bath","kr-6936040":"roll","kr-6920254":"mix","kr-6841014":"mix","kr-7004153":"yeast","kr-6876348":"mix","kr-6935460":"mix","kr-6613689":"mix","kr-1771509":"mix","kr-6996645":"mix","kr-1921772":"tart","kr-6921734":"mix","kr-6943227":"laminate","kr-6862822":"lean","kr-6839279":"yeast","kr-6879795":"yeast","kr-6864492":"roll","kr-6928353":"mix","kr-6845962":"lean","kr-6875818":"mix","kr-1764475":"mix","kr-6840632":"mix","kr-6786649":"yeast","kr-6870416":"roll","kr-6919960":"meringue","kr-6961768":"roll","kr-6871408":"mix","kr-6928507":"mix","kr-6839883":"mix","kr-6884282":"meringue","kr-6880214":"mix","kr-6943577":"lean","kr-2914094":"mix","kr-6861945":"mix","kr-6902854":"mix","kr-6863747":"mix","kr-847514":"mix","kr-7078238":"mix","kr-6857432":"mix","kr-6901775":"mix","kr-2374646":"easy","kr-6973036":"easy","kr-7019122":"mix","kr-6836342":"yeast","kr-6933212":"mix","kr-6947535":"mix","kr-4914263":"yeast","kr-6726021":"mix","kr-6948792":"mix","kr-6952902":"macaron","kr-6944913":"tart","kr-6919160":"mix","kr-4925940":"mix","kr-6968208":"mix","kr-6890258":"mix","kr-2725120":"mix","kr-2359227":"mix","kr-7069903":"mix","kr-6851515":"mix","kr-6834657":"yeast","kr-4558955":"mix","kr-1895675":"yeast","kr-2737335":"mix","kr-6952023":"mix","kr-6887979":"mix","kr-6993514":"yeast","kr-6975368":"tart","kr-7071984":"mix","kr-6927493":"meringue","kr-6990202":"mix","kr-6989250":"mix","kr-6964842":"mix","kr-6970339":"mix","kr-6910063":"tart","kr-7031315":"yeast","kr-6945433":"yeast","kr-6936150":"lean","kr-6868746":"roll","kr-7011574":"layers","kr-7024533":"layers","kr-6888463":"layers","kr-6992626":"layers","kr-6985719":"mix","kr-6910269":"layers","kr-6977543":"tart","kr-3816501":"yeast","kr-6831218":"yeast","kr-4737367":"mix","kr-6985089":"yeast","kr-6979689":"richyeast","kr-6966532":"mix","kr-6898991":"mix","kr-6837813":"yeast","kr-6967456":"bath","kr-6969713":"mix","kr-5617344":"meringue","kr-7025534":"choux","kr-3063635":"mix","kr-6884688":"meringue","kr-7000381":"mix","kr-6948163":"tart","kr-6902004":"yeast","kr-7038330":"mix","kr-4692823":"mix","kr-6918582":"meringue","kr-947566":"mix","kr-6977019":"meringue","kr-7076888":"mix","kr-1861946":"mix","kr-7063550":"yeast","kr-7062112":"yeast","kr-6943757":"mix","kr-695701":"tart","kr-7000059":"mix","kr-3147016":"meringue","kr-7061458":"mix","kr-6866689":"choux","kr-7081561":"yeast","kr-6873705":"mix","kr-6929780":"meringue","kr-3528408":"yeast","kr-6495757":"yeast","kr-7025352":"yeast","kr-6942881":"mix","kr-6987055":"lean","kr-7081298":"yeast","kr-1646276":"mix","kr-6991839":"mix","kr-6965821":"meringue","kr-6943790":"mix","kr-6885556":"meringue","kr-3540729":"richyeast","kr-3930370":"mix","kr-7073499":"yeast","kr-6914505":"meringue","kr-7056098":"lean","kr-7044269":"mix","kr-7011165":"mix","kr-7027979":"meringue","kr-6987771":"yeast","kr-7059461":"mix","kr-6960674":"choux","kr-7048220":"mix","kr-7077771":"mix","kr-6845810":"choux","kr-2326039":"mix","kr-7013237":"mix","kr-944080":"yeast","kr-2476589":"richyeast","kr-7041979":"mix","kr-3869528":"richyeast","kr-6980043":"mix","kr-6733687":"mix","kr-7047804":"mix","kr-6953030":"mix","kr-2420413":"mix","kr-6899219":"macaron","kr-6932431":"mix","kr-6912875":"mix","kr-6993770":"mix","kr-7049764":"yeast","kr-2842883":"mix","kr-6987591":"yeast","kr-947118":"meringue","kr-6841430":"yeast","kr-7085445":"lean","kr-6836919":"mix","kr-7063423":"mix","kr-7063528":"meringue","kr-7067404":"mix","kr-2677123":"meringue","kr-6976534":"mix","kr-6972296":"yeast","kr-6849719":"meringue","kr-7002980":"mix","kr-7061781":"yeast","kr-6864189":"yeast","kr-6987400":"mix","kr-6996066":"yeast","kr-7044237":"mix","kr-7069603":"mix","kr-6924876":"meringue","kr-6985026":"yeast","kr-7068652":"mix","kr-6967636":"mix","kr-7078530":"mix","kr-6900336":"mix","kr-7076685":"yeast","kr-3775208":"choux","kr-6980801":"yeast","kr-6946401":"yeast","kr-2307259":"tart","kr-7082001":"mix","kr-6982101":"yeast","kr-6930197":"mix","kr-7058134":"mix","kr-6984675":"mix","kr-7020176":"mix","kr-7044461":"mix","kr-7047542":"mix","kr-6888464":"mix","kr-7018165":"yeast","kr-7032399":"tart","kr-6973803":"tart","kr-7057993":"mix","kr-7069280":"mix","kr-6947838":"mix","kr-7040106":"laminate","kr-7056483":"bath","kr-2659013":"easy","kr-7070456":"mix","kr-7035532":"laminate","kr-6857895":"mix","kr-6952918":"easy","kr-7064518":"mix","kr-7065099":"mix","kr-6893486":"laminate","kr-6987863":"mix","kr-7061342":"mix","kr-6929100":"meringue","kr-7042329":"easy","kr-7043504":"easy","kr-1797555":"mix","kr-6866536":"easy","kr-7029355":"mix","kr-6893022":"easy","kr-6943417":"easy","kr-6941551":"easy","kr-6903577":"easy","kr-6919925":"easy","kr-6987365":"easy","kr-7002865":"easy","kr-6978203":"mix","kr-6984265":"mix","kr-7055167":"mix","kr-6923033":"mix","kr-6942465":"meringue","kr-6923905":"mix","kr-6905740":"mix","kr-6929910":"yeast","kr-6927693":"easy","kr-6912616":"mix","kr-6914346":"easy","kr-6955207":"yeast","kr-6914562":"easy","kr-6947279":"easy","kr-6973427":"mix","kr-6891362":"mix","kr-6930508":"easy","kr-6955163":"mix","kr-6973046":"mix","kr-6974115":"mix","kr-6980355":"easy","kr-7041526":"easy","kr-7065322":"easy","kr-7065737":"mix","kr-7087816":"yeast","kr-6843325":"mix","kr-6924715":"mix","kr-6960973":"mix","kr-6968332":"mix","kr-6984199":"mix","kr-6983761":"mix","kr-6928906":"tart","kr-6990853":"mix","kr-6946843":"mix","kr-6946968":"tart","kr-6948468":"mix","kr-6950704":"mix","kr-6974073":"mix","kr-6975902":"mix","kr-6978324":"tart","kr-6917996":"meringue","kr-6945431":"mix","kr-6942326":"mix","kr-6973168":"mix","kr-6988963":"mix","kr-6943908":"mix","kr-6954871":"mix","kr-6960421":"mix","kr-6969649":"mix","kr-6974173":"mix","kr-6988962":"mix","kr-6989253":"mix","kr-7007991":"layers","kr-6904963":"easy","kr-6888534":"easy","kr-6909228":"easy","kr-6913050":"easy","kr-6926264":"easy","kr-6918531":"easy","kr-6915361":"easy","kr-6924117":"easy","kr-6926031":"easy","kr-6910614":"easy","kr-6915327":"easy","kr-6928723":"easy","kr-6903714":"easy","kr-6975013":"easy","kr-6912823":"easy","kr-1172813":"bath","kr-1546567":"tart","kr-6840296":"yeast","kr-6888240":"mix","kr-6942710":"mix","kr-852267":"mix","kr-6877428":"bath","kr-6970227":"mix","kr-7080834":"mix","kr-2747027":"mix","kr-1894251":"bath","kr-7082021":"mix","src-e685aad7b206":"yeast","src-f55f8aa29918":"layers","src-4b8f42c01468":"tart","src-1a8f148a3f29":"mix","src-41ca48924886":"roll","src-55d9770da008":"mix","src-9576afd51164":"layers","src-83bec9cac731":"layers","src-a09619c6f3f5":"layers","src-b307fb911bbd":"layers","src-9f594e9d2bbc":"easy","src-c833524236a9":"layers","src-f977862ed415":"yeast","kr-1633082":"mix","kr-6983230":"mix","kr-1424040":"mix","kr-6927723":"mix","kr-3660803":"mix","kr-6857962":"mix","kr-6904164":"mix","kr-6943456":"mix","kr-6856371":"mix","kr-6934676":"mix","kr-6957487":"mix","kr-5229892":"yeast","kr-6896542":"mix","kr-1135209":"mix","kr-6910128":"mix","kr-6216218":"mix","kr-6875911":"yeast","kr-7052223":"mix","kr-6949975":"mix","kr-6972973":"mix","kr-6917012":"mix","choc-chip":"mix","blueberry-muffin":"mix","egg-bread":"mix","brownie":"mix","banana-bread":"mix","shortbread":"mix","garlic-toast":"mix","cinnamon-rusk":"mix"}};
+
+</script>
+<script>
+// 베이킹 학교 강의 글이에요. 오븐 한 스푼에서 초보자용으로 새로 쓴 글이며 다른 사이트 글을 옮기지 않았어요.
+// level 1 초급, 2 중급, 3 고급. quiz의 answer는 options 안에서 정답의 순서(0부터)예요.
+// pick은 연결 레시피를 고르는 조건이에요. reasons는 levels.js의 이유 이름, title은 레시피 이름에 들어갈 말이에요.
+window.LESSONS = [
+{
+  id: 'b01', level: 1, title: '도구와 굽는 기기 알기',
+  summary: '볼, 주걱, 저울 같은 기본 도구와 오븐·에어프라이어의 차이를 알아봐요.',
+  goal: '처음 베이킹에 꼭 필요한 도구를 고르고, 우리 집 기기의 특징을 알 수 있어요.',
+  sections: [
+    { h: '꼭 있어야 하는 도구 다섯 가지', p: ['큰 볼, 고무 주걱, 거품기, 전자저울, 계량스푼만 있으면 대부분의 쿠키와 머핀을 만들 수 있어요.', '전자저울은 1g 단위로 재는 것을 골라요. 베이킹은 재료 비율이 맛과 모양을 정하기 때문에 저울이 가장 중요한 도구예요.'] },
+    { h: '오븐과 에어프라이어는 어떻게 달라요?', p: ['오븐은 상자 안 전체를 데워서 천천히, 고르게 익혀요. 큰 케이크나 식빵처럼 두꺼운 것을 굽기 좋아요.', '에어프라이어는 위쪽 열선 가까이에서 뜨거운 바람을 세게 돌려요. 그래서 윗면이 빨리 갈색이 되고, 작고 얇은 것을 빨리 굽기 좋아요.'] },
+    { h: '우리 집 기기와 친해지기', p: ['같은 온도로 맞춰도 기기마다 실제 온도가 조금씩 달라요. 처음에는 레시피 시간보다 조금 일찍 열어서 색을 보세요.', '잘 구워진 온도와 시간은 레시피 아래 \u2018나의 베이킹 기록\u2019에 적어 두면 다음에 훨씬 쉬워져요.'] }
+  ],
+  mistakes: [
+    { m: '컵이나 밥숟가락으로 대충 잰다', fix: '가루와 설탕은 저울로, 적은 양은 계량스푼으로 재요.' },
+    { m: '에어프라이어에 종이호일만 넣고 예열한다', fix: '바람에 날려 열선에 닿을 수 있어요. 반죽을 올린 뒤에 넣어요.' },
+    { m: '반죽이 열선에 너무 가깝다', fix: '부풀 자리를 생각해서 열선과 틀 사이에 여유를 둬요.' }
+  ],
+  quiz: [
+    { q: '베이킹에서 가장 중요한 도구는 무엇일까요?', options: ['전자저울', '밀대', '짤주머니'], answer: 0, why: '재료 비율이 맛과 모양을 정하기 때문에 정확히 재는 저울이 가장 중요해요.' },
+    { q: '에어프라이어로 구울 때 윗면이 빨리 타는 이유는 무엇일까요?', options: ['재료가 차가워서', '열선이 위쪽 가까이에 있어서', '설탕을 적게 넣어서'], answer: 1, why: '에어프라이어는 위쪽 열선 가까이에서 뜨거운 바람을 돌려서 윗면이 먼저 익어요.' },
+    { q: '처음 쓰는 기기로 구울 때 좋은 방법은 무엇일까요?', options: ['레시피 시간보다 오래 굽는다', '한 번도 열지 않는다', '조금 일찍 열어 색을 확인한다'], answer: 2, why: '기기마다 온도가 조금씩 달라서 일찍 확인하는 것이 안전해요.' }
+  ],
+  pick: { reasons: ['easy'], title: '러스크|토스트' }
+},
+{
+  id: 'b02', level: 1, title: '저울과 계량스푼으로 정확히 재기',
+  summary: 'g, mL, 큰술, 작은술을 헷갈리지 않고 재는 방법을 배워요.',
+  goal: '가루, 액체, 적은 양의 재료를 정확하게 잴 수 있어요.',
+  sections: [
+    { h: '저울은 \u20180\u2019부터 시작해요', p: ['볼을 저울에 올리고 \u2018영점(TARE)\u2019 버튼을 눌러 0g으로 만든 뒤 재료를 넣어요.', '재료를 하나 넣을 때마다 다시 0으로 맞추면 볼 하나로 여러 재료를 잴 수 있어요.'] },
+    { h: '계량스푼은 평평하게', p: ['1큰술은 15mL, 1작은술은 5mL예요. 밥숟가락은 크기가 제각각이라 계량스푼을 쓰는 게 좋아요.', '가루는 수북하게 담고 칼등이나 젓가락으로 윗면을 밀어 평평하게 만들어요. 꾹꾹 눌러 담으면 양이 많아져요.'] },
+    { h: '달걀과 액체 재기', p: ['달걀은 크기마다 무게가 달라요. 레시피에 g이 적혀 있으면 풀어서 저울로 재요.', '우유나 물 같은 액체도 저울에 올리면 편해요. 물과 우유는 1mL가 거의 1g이에요.'] }
+  ],
+  mistakes: [
+    { m: '가루를 계량컵에 꾹꾹 눌러 담는다', fix: '눌러 담으면 많이 들어가요. 저울로 g을 재는 것이 가장 정확해요.' },
+    { m: '영점을 맞추지 않고 볼 무게까지 잰다', fix: '볼을 올린 다음 꼭 영점 버튼을 눌러요.' },
+    { m: '베이킹파우더를 감으로 넣는다', fix: '적은 양이라도 맛이 크게 달라져요. 계량스푼으로 평평하게 재요.' }
+  ],
+  quiz: [
+    { q: '1큰술은 몇 mL일까요?', options: ['5mL', '15mL', '30mL'], answer: 1, why: '1큰술은 15mL, 1작은술은 5mL예요.' },
+    { q: '볼을 저울에 올린 뒤 가장 먼저 할 일은 무엇일까요?', options: ['영점 버튼 누르기', '밀가루 체 치기', '오븐 끄기'], answer: 0, why: '영점을 맞춰야 볼 무게를 빼고 재료 무게만 잴 수 있어요.' },
+    { q: '가루를 계량스푼으로 잴 때 맞는 방법은 무엇일까요?', options: ['꾹 눌러 담는다', '반만 담는다', '수북하게 담고 윗면을 평평하게 민다'], answer: 2, why: '윗면을 평평하게 밀어야 매번 같은 양을 잴 수 있어요.' }
+  ],
+  pick: { reasons: ['mix'], title: '쿠키' }
+},
+{
+  id: 'b03', level: 1, title: '밀가루·설탕·달걀·버터가 하는 일',
+  summary: '네 가지 기본 재료가 반죽 안에서 어떤 일을 하는지 알아봐요.',
+  goal: '재료를 빼거나 바꾸면 왜 결과가 달라지는지 이해할 수 있어요.',
+  sections: [
+    { h: '밀가루는 뼈대예요', p: ['밀가루에 물을 넣고 섞으면 \u2018글루텐\u2019이라는 쫀득한 그물이 생겨요. 이 그물이 빵과 과자의 모양을 잡아 줘요.', '박력분은 글루텐이 적어 쿠키·케이크처럼 부드러운 것에, 강력분은 글루텐이 많아 쫄깃한 빵에 써요. 중력분은 그 중간이에요.'] },
+    { h: '설탕과 버터는 부드러움을 줘요', p: ['설탕은 단맛만 내는 게 아니에요. 수분을 잡아서 촉촉하게 하고, 구울 때 예쁜 갈색을 만들어요.', '버터나 기름은 글루텐이 너무 많이 생기지 않게 막아서 부드럽고 바삭한 식감을 줘요. 버터는 고소한 향도 더해요.'] },
+    { h: '달걀은 묶어 주고 부풀려 줘요', p: ['달걀은 재료들을 하나로 묶고, 익으면서 굳어 모양을 지켜 줘요.', '달걀을 세게 저어 거품을 내면 공기가 들어가서 반죽이 부풀어요. 카스텔라나 시폰 케이크가 그런 원리예요.'] }
+  ],
+  mistakes: [
+    { m: '살이 찔까 봐 설탕을 반으로 줄인다', fix: '설탕은 촉촉함과 색에도 관여해요. 처음엔 레시피 그대로 만들고 조금씩 줄여 봐요.' },
+    { m: '박력분 대신 강력분을 쓴다', fix: '쿠키와 케이크가 질기고 단단해질 수 있어요. 레시피에 적힌 밀가루를 써요.' },
+    { m: '버터를 식용유로 마음대로 바꾼다', fix: '버터에는 물이 조금 들어 있고 굳는 성질도 달라요. 바꿀 수 있다고 적힌 레시피에서만 바꿔요.' }
+  ],
+  quiz: [
+    { q: '쫄깃한 식빵에 어울리는 밀가루는 무엇일까요?', options: ['박력분', '강력분', '전분'], answer: 1, why: '강력분은 글루텐이 많아 쫄깃하고 잘 부푸는 빵에 어울려요.' },
+    { q: '설탕이 하는 일이 아닌 것은 무엇일까요?', options: ['반죽을 촉촉하게 한다', '구운 색을 만든다', '글루텐을 많이 만든다'], answer: 2, why: '설탕은 오히려 글루텐이 지나치게 생기는 것을 줄여 부드럽게 해요.' },
+    { q: '달걀을 세게 저어 거품을 내면 어떻게 될까요?', options: ['공기가 들어가 반죽이 부푼다', '반죽이 딱딱해진다', '단맛이 사라진다'], answer: 0, why: '달걀 거품 속 공기가 구울 때 커지면서 반죽을 부풀려요.' }
+  ],
+  pick: { reasons: ['mix'], title: '파운드|머핀' }
+},
+{
+  id: 'b04', level: 1, title: '버터 온도 맞추기',
+  summary: '실온 버터, 녹인 버터, 차가운 버터가 각각 언제 쓰이는지 배워요.',
+  goal: '레시피가 말하는 버터 상태를 정확히 준비할 수 있어요.',
+  sections: [
+    { h: '실온 버터', p: ['냉장고에서 꺼내 30분~1시간쯤 두면 손가락으로 눌렀을 때 쏙 들어가는 상태가 돼요. 이때가 설탕과 섞기 가장 좋아요.', '녹아서 번들거리거나 물처럼 흐르면 너무 따뜻한 거예요. 냉장고에 잠깐 넣어 다시 굳혀요.'] },
+    { h: '녹인 버터', p: ['전자레인지에 10초씩 나눠 돌리거나 중탕으로 녹여요.', '뜨거운 버터를 달걀에 바로 넣으면 달걀이 익을 수 있어요. 손으로 만졌을 때 따뜻한 정도로 식혀서 넣어요.'] },
+    { h: '차가운 버터', p: ['스콘, 파이, 타르트는 차가운 버터를 작게 잘라 써요.', '버터 조각이 반죽 속에 남아 있다가 구울 때 녹으면서 결이 생겨요. 손의 열로 녹지 않게 빠르게 작업해요.'] }
+  ],
+  mistakes: [
+    { m: '급해서 버터를 전자레인지로 완전히 녹인다', fix: '실온 버터가 필요한 레시피에서는 거품이 덜 생겨요. 잘게 잘라 두면 더 빨리 말랑해져요.' },
+    { m: '녹인 버터를 뜨거울 때 넣는다', fix: '한 김 식혀서 따뜻한 정도에 넣어요.' },
+    { m: '스콘 반죽을 오래 주무른다', fix: '버터가 녹아 결이 사라져요. 가루가 보이지 않을 정도까지만 모아요.' }
+  ],
+  quiz: [
+    { q: '버터와 설탕을 섞을 때 좋은 버터 상태는 무엇일까요?', options: ['꽁꽁 언 상태', '손가락으로 누르면 쏙 들어가는 상태', '물처럼 녹은 상태'], answer: 1, why: '말랑한 실온 버터여야 설탕과 섞을 때 공기가 잘 들어가요.' },
+    { q: '녹인 버터를 달걀과 섞기 전에 해야 할 일은 무엇일까요?', options: ['한 김 식히기', '더 뜨겁게 데우기', '냉동실에 넣어 얼리기'], answer: 0, why: '뜨거운 버터는 달걀을 익힐 수 있어서 따뜻한 정도로 식혀요.' },
+    { q: '차가운 버터를 쓰는 메뉴는 무엇일까요?', options: ['브라우니', '머랭 쿠키', '스콘'], answer: 2, why: '스콘·파이는 차가운 버터 조각이 녹으면서 결을 만들어요.' }
+  ],
+  pick: { reasons: ['mix'], title: '쇼트브레드|사브레|버터 쿠키|스콘' }
+},
+{
+  id: 'b05', level: 1, title: '버터와 설탕을 크림처럼 섞기',
+  summary: '쿠키와 파운드케이크의 기본, 버터에 공기를 넣는 방법을 배워요.',
+  goal: '버터와 설탕을 알맞게 섞고, 달걀을 넣을 때 분리되지 않게 할 수 있어요.',
+  sections: [
+    { h: '공기를 넣는다는 뜻', p: ['말랑한 버터에 설탕을 넣고 거품기로 저으면 설탕 알갱이가 버터 속에 작은 공기 구멍을 만들어요.', '색이 처음보다 연해지고 부피가 조금 커지면 잘 섞인 거예요. 이 공기가 구울 때 반죽을 가볍게 해 줘요.'] },
+    { h: '달걀은 조금씩 나눠서', p: ['달걀은 실온에 두었다가 풀어서 3~4번에 나눠 넣어요. 한 번 넣을 때마다 완전히 섞은 뒤 다음을 넣어요.', '차가운 달걀을 한꺼번에 넣으면 버터가 굳으면서 몽글몽글 분리돼요.'] },
+    { h: '분리됐을 때 살리는 법', p: ['반죽이 몽글몽글 분리되면 넣을 밀가루를 한두 숟가락 먼저 넣고 섞어 보세요. 가루가 수분을 잡아 줘서 다시 매끈해져요.'] }
+  ],
+  mistakes: [
+    { m: '차가운 달걀을 한 번에 다 넣는다', fix: '실온 달걀을 3~4번에 나눠 넣어요.' },
+    { m: '버터가 딱딱한데 억지로 섞는다', fix: '공기가 잘 들어가지 않아요. 손가락으로 눌러 들어갈 때까지 기다려요.' },
+    { m: '밀가루를 넣은 뒤에도 거품기로 세게 오래 젓는다', fix: '공기를 넣는 단계는 가루를 넣기 전까지예요. 가루를 넣은 뒤에는 주걱으로 가볍게 섞어요.' }
+  ],
+  quiz: [
+    { q: '버터와 설탕이 잘 섞였다는 신호는 무엇일까요?', options: ['색이 연해지고 부피가 커진다', '물처럼 흐른다', '설탕이 바닥에 가라앉는다'], answer: 0, why: '공기가 들어가면 색이 연해지고 부피가 조금 커져요.' },
+    { q: '달걀을 넣는 좋은 방법은 무엇일까요?', options: ['차가운 달걀을 한 번에', '실온 달걀을 여러 번 나눠서', '달걀을 데워서 한 번에'], answer: 1, why: '나눠 넣어야 버터와 달걀이 분리되지 않고 잘 섞여요.' },
+    { q: '반죽이 몽글몽글 분리됐을 때 해 볼 수 있는 방법은 무엇일까요?', options: ['반죽을 모두 버린다', '달걀을 더 넣는다', '넣을 밀가루를 조금 먼저 넣고 섞는다'], answer: 2, why: '밀가루가 남은 수분을 잡아 줘서 반죽이 다시 매끈해져요.' }
+  ],
+  pick: { reasons: ['mix'], title: '파운드케이크|버터 쿠키|초코칩 쿠키' }
+},
+{
+  id: 'b06', level: 1, title: '가루 섞기: 체 치고 덜 섞기',
+  summary: '머핀과 쿠키를 부드럽게 만드는 가루 섞는 방법을 배워요.',
+  goal: '가루를 고르게 섞으면서도 반죽이 질겨지지 않게 할 수 있어요.',
+  sections: [
+    { h: '왜 체를 칠까요?', p: ['밀가루, 베이킹파우더, 코코아가루를 함께 체에 내리면 덩어리가 풀리고 고르게 섞여요.', '체가 없다면 거품기로 가루끼리 먼저 30초쯤 저어 줘도 비슷한 효과가 있어요.'] },
+    { h: '주걱으로 자르듯이 섞어요', p: ['가루를 넣은 뒤에는 주걱을 세워서 반죽을 가르듯 움직이고, 볼을 돌려 가며 바닥에서 위로 뒤집어요.', '빙글빙글 오래 저으면 글루텐이 많이 생겨서 머핀은 질기고 구멍이 길쭉하게 생겨요.'] },
+    { h: '\u2018가루가 안 보이면 멈추기\u2019', p: ['머핀 반죽은 마른 가루가 보이지 않으면 바로 멈춰요. 조금 울퉁불퉁해도 괜찮아요.', '초코칩이나 블루베리는 마지막에 넣고 두세 번만 섞어요.'] }
+  ],
+  mistakes: [
+    { m: '머핀 반죽을 매끈해질 때까지 계속 젓는다', fix: '질겨지고 가운데가 뾰족하게 솟아요. 가루가 안 보이면 멈춰요.' },
+    { m: '베이킹파우더를 마지막에 따로 넣는다', fix: '한곳에 뭉칠 수 있어요. 밀가루와 먼저 섞어서 함께 넣어요.' },
+    { m: '볼 바닥과 옆면을 긁지 않는다', fix: '바닥에 가루나 버터가 남아요. 주걱으로 바닥까지 긁어 올려요.' }
+  ],
+  quiz: [
+    { q: '머핀 반죽은 언제 섞기를 멈출까요?', options: ['완전히 매끈하고 윤기가 날 때', '마른 가루가 보이지 않을 때', '10분 동안 저은 뒤'], answer: 1, why: '더 섞으면 글루텐이 많아져서 머핀이 질겨져요.' },
+    { q: '체가 없을 때 가루를 고르게 섞는 방법은 무엇일까요?', options: ['거품기로 가루끼리 먼저 젓기', '물에 먼저 녹이기', '그냥 덩어리째 넣기'], answer: 0, why: '거품기로 저으면 덩어리가 풀리고 가루가 고르게 섞여요.' },
+    { q: '초코칩이나 블루베리는 언제 넣는 것이 좋을까요?', options: ['버터를 녹일 때', '설탕과 함께 맨 처음', '반죽 마지막에 넣고 두세 번만 섞기'], answer: 2, why: '마지막에 살짝 섞어야 반죽을 오래 젓지 않아도 돼요.' }
+  ],
+  pick: { reasons: ['mix'], title: '머핀' }
+},
+{
+  id: 'b07', level: 1, title: '베이킹파우더와 베이킹소다',
+  summary: '반죽을 부풀리는 두 가루의 차이와 쓰는 법을 배워요.',
+  goal: '두 가루를 헷갈리지 않고, 알맞은 양을 넣을 수 있어요.',
+  sections: [
+    { h: '부풀리는 원리', p: ['두 가루 모두 물기와 열을 만나면 이산화탄소 가스를 만들어요. 이 작은 거품이 반죽을 위로 밀어 올려요.'] },
+    { h: '무엇이 달라요?', p: ['베이킹소다는 레몬즙, 요거트, 흑설탕, 바나나처럼 신맛이 있는 재료를 만나야 힘을 내요. 힘이 세서 아주 조금만 넣어요.', '베이킹파우더는 소다에 신맛 재료를 미리 섞어 둔 가루예요. 그래서 다른 신맛 재료가 없어도 잘 부풀어요.', '두 가루는 서로 바꿔 쓰지 않아요. 레시피에 적힌 것을 써요.'] },
+    { h: '넣고 나서는 빨리 구워요', p: ['반죽에 물기가 닿으면 가스가 조금씩 나오기 시작해요. 반죽을 다 만들면 미리 예열한 오븐에 바로 넣어요.', '오래 두었던 베이킹파우더는 힘이 약해요. 뜨거운 물에 조금 넣었을 때 거품이 보글보글 나면 아직 쓸 수 있어요.'] }
+  ],
+  mistakes: [
+    { m: '베이킹소다를 많이 넣으면 더 부풀 거라 생각한다', fix: '많이 넣으면 쓴맛과 비누 같은 맛이 나요. 적힌 양만 넣어요.' },
+    { m: '반죽을 만들고 한참 두었다가 굽는다', fix: '가스가 빠져서 덜 부풀어요. 예열을 먼저 해 두고 바로 구워요.' },
+    { m: '두 가루를 같은 것이라 생각하고 바꿔 넣는다', fix: '힘과 필요한 재료가 달라요. 레시피대로 넣어요.' }
+  ],
+  quiz: [
+    { q: '베이킹소다가 힘을 내려면 무엇이 필요할까요?', options: ['신맛이 있는 재료', '소금', '얼음'], answer: 0, why: '베이킹소다는 레몬즙·요거트 같은 신맛 재료를 만나야 가스를 만들어요.' },
+    { q: '베이킹소다를 너무 많이 넣으면 어떻게 될까요?', options: ['더 달아진다', '쓴맛이나 비누 같은 맛이 난다', '아무 변화가 없다'], answer: 1, why: '남은 소다가 쓴맛을 내고 색도 지나치게 진해질 수 있어요.' },
+    { q: '반죽을 다 만든 뒤에는 어떻게 할까요?', options: ['냉장고에 하루 둔다', '한 시간 더 젓는다', '예열한 기기에 바로 넣는다'], answer: 2, why: '물기가 닿으면 가스가 나오기 시작해서 빨리 구워야 잘 부풀어요.' }
+  ],
+  pick: { reasons: ['mix'], title: '바나나|스콘|머핀' }
+},
+{
+  id: 'b08', level: 1, title: '예열과 굽는 자리, 온도',
+  summary: '예열을 왜 하는지, 틀은 어디에 두는지 배워요.',
+  goal: '예열을 제대로 하고, 색이 너무 빨리 날 때 대처할 수 있어요.',
+  sections: [
+    { h: '예열은 꼭 해요', p: ['예열은 반죽을 넣기 전에 기기를 미리 그 온도로 데우는 거예요. 오븐은 보통 10~20분, 에어프라이어는 3~5분쯤 걸려요(기기 설명서를 먼저 봐요).', '차가운 기기에 반죽을 넣으면 천천히 데워지는 동안 버터가 먼저 녹아 쿠키가 납작하게 퍼질 수 있어요.'] },
+    { h: '틀은 가운데에', p: ['오븐은 가운데 칸이 열이 가장 고르게 와요. 틀끼리, 틀과 벽 사이에 바람이 지날 틈을 둬요.', '에어프라이어는 바구니에 너무 꽉 채우지 말고, 반죽이 부풀어도 열선에 닿지 않게 해요.'] },
+    { h: '색이 너무 빨리 날 때', p: ['윗면만 빨리 갈색이 되면 알루미늄 포일을 살짝 덮어요. 에어프라이어는 바람에 날리지 않게 가장자리를 틀에 접어 고정해요.', '굽는 중간에 틀 방향을 한 번 돌려 주면 한쪽만 타는 것을 줄일 수 있어요. 문은 빨리 열고 닫아요.'] }
+  ],
+  mistakes: [
+    { m: '예열 없이 바로 굽는다', fix: '굽는 시간이 달라지고 잘 부풀지 않아요. 예열을 끝낸 뒤 넣어요.' },
+    { m: '굽는 동안 문을 자주 연다', fix: '온도가 떨어져서 덜 익거나 꺼질 수 있어요. 처음 확인 시간까지는 참아요.' },
+    { m: '포일을 고정하지 않고 에어프라이어에 넣는다', fix: '바람에 날려 열선에 닿을 수 있어요. 틀 가장자리에 접어 고정해요.' }
+  ],
+  quiz: [
+    { q: '예열을 하는 이유는 무엇일까요?', options: ['전기를 아끼려고', '처음부터 알맞은 온도에서 굽기 위해', '반죽을 차갑게 하려고'], answer: 1, why: '처음부터 알맞은 온도여야 반죽이 제대로 부풀고 모양이 잡혀요.' },
+    { q: '윗면만 빨리 갈색이 될 때 할 수 있는 일은 무엇일까요?', options: ['포일을 살짝 덮는다', '온도를 더 올린다', '설탕을 더 뿌린다'], answer: 0, why: '포일이 위쪽 열을 막아 줘서 속이 익는 동안 색이 덜 진해져요.' },
+    { q: '오븐에서 열이 가장 고르게 오는 칸은 어디일까요?', options: ['맨 아래 칸', '맨 위 칸', '가운데 칸'], answer: 2, why: '가운데는 위아래 열선에서 거리가 비슷해서 고르게 익어요.' }
+  ],
+  pick: { reasons: ['mix', 'easy'], title: '에어프라이어' }
+},
+{
+  id: 'b09', level: 1, title: '다 익었는지 확인하기',
+  summary: '꼬치, 색, 손가락 눌러 보기로 익힘을 확인하는 방법을 배워요.',
+  goal: '시간만 믿지 않고 눈과 손으로 다 익었는지 판단할 수 있어요.',
+  sections: [
+    { h: '타이머는 \u2018확인할 시간\u2019이에요', p: ['레시피의 시간은 대략적인 기준이에요. 타이머가 울리면 끝난 게 아니라 확인할 때가 된 거예요.'] },
+    { h: '메뉴별 확인 방법', p: ['머핀·파운드케이크: 가운데에 나무 꼬치를 찔러 봐요. 젖은 반죽이 묻어 나오지 않으면 다 익었어요. 촉촉한 부스러기 몇 개는 괜찮아요.', '쿠키: 가장자리가 연한 갈색이 되면 꺼내요. 가운데가 조금 말랑해 보여도 식으면서 단단해져요.', '빵: 윗면이 고르게 갈색이고 바닥을 두드리면 통통 빈 소리가 나요. 온도계가 있으면 속이 약 90℃ 이상인지 봐요.', '브라우니: 꼬치에 촉촉한 부스러기가 조금 묻으면 꾸덕한 브라우니가 돼요. 젖은 반죽이 줄줄 묻으면 더 구워요.'] },
+    { h: '덜 익었으면', p: ['몇 분씩 더 굽고 다시 확인해요. 겉이 이미 진하면 포일을 덮고 더 구워요.'] }
+  ],
+  mistakes: [
+    { m: '타이머가 울리면 확인 없이 꺼낸다', fix: '기기마다 달라요. 꼬치나 색으로 꼭 확인해요.' },
+    { m: '쿠키 가운데가 단단해질 때까지 굽는다', fix: '식으면 더 딱딱해져요. 가장자리 색을 보고 꺼내요.' },
+    { m: '가장자리 쪽에 꼬치를 찔러 본다', fix: '가장 늦게 익는 곳은 가장 두꺼운 가운데예요.' }
+  ],
+  quiz: [
+    { q: '머핀이 다 익었는지 확인할 때 꼬치는 어디에 찌를까요?', options: ['가장 두꺼운 가운데', '맨 가장자리', '바닥만'], answer: 0, why: '가운데가 가장 늦게 익어서 가운데를 확인해야 해요.' },
+    { q: '쿠키 가운데가 조금 말랑해 보일 때 꺼내도 될까요?', options: ['절대 안 된다', '가장자리 색이 났다면 괜찮다, 식으면서 굳는다', '10분 더 구워야 한다'], answer: 1, why: '쿠키는 식으면서 단단해지기 때문에 가장자리 색을 기준으로 꺼내요.' },
+    { q: '타이머가 울렸다는 것은 무슨 뜻일까요?', options: ['무조건 다 익었다', '기기를 꺼야 한다', '상태를 확인할 때가 됐다'], answer: 2, why: '레시피 시간은 기준일 뿐이라 상태를 보고 판단해요.' }
+  ],
+  pick: { reasons: ['mix'], title: '브라우니|파운드|바나나' }
+},
+{
+  id: 'b10', level: 1, title: '식히기와 보관하기',
+  summary: '구운 뒤 맛을 지키는 식히는 법과 보관하는 법을 배워요.',
+  goal: '메뉴에 맞게 식히고, 며칠 동안 맛있게 보관할 수 있어요.',
+  sections: [
+    { h: '식힘망을 써요', p: ['쿠키는 팬 위에서 2~5분쯤 두어 조금 굳힌 뒤 식힘망으로 옮겨요. 너무 일찍 옮기면 부서져요.', '머핀과 케이크는 틀에서 10분쯤 식힌 뒤 꺼내 식힘망 위에 둬요. 바닥에 김이 차지 않아 눅눅해지지 않아요.'] },
+    { h: '빵은 다 식은 뒤 잘라요', p: ['막 구운 빵은 속이 아직 김으로 익는 중이에요. 뜨거울 때 자르면 속이 떡처럼 눌려요. 손으로 만졌을 때 미지근해질 때까지 기다려요.'] },
+    { h: '보관하는 법', p: ['완전히 식힌 뒤 밀폐 용기나 지퍼백에 넣어요. 따뜻할 때 넣으면 김이 맺혀 눅눅해지고 곰팡이가 생기기 쉬워요.', '쿠키와 파운드케이크는 서늘한 실온에 2~3일, 생크림·크림치즈가 들어간 것은 냉장고에 넣어요. 오래 두려면 하나씩 싸서 냉동해요.'] }
+  ],
+  mistakes: [
+    { m: '따뜻할 때 봉지에 넣는다', fix: '김이 맺혀 눅눅해져요. 완전히 식힌 뒤 넣어요.' },
+    { m: '갓 구운 빵을 바로 자른다', fix: '속이 눌리고 질척해져요. 미지근해질 때까지 기다려요.' },
+    { m: '크림이 든 케이크를 실온에 둔다', fix: '쉽게 상해요. 생크림·크림치즈가 든 것은 냉장 보관해요.' }
+  ],
+  quiz: [
+    { q: '쿠키를 굽고 바로 식힘망으로 옮기면 어떻게 될까요?', options: ['더 맛있어진다', '아직 물러서 부서지기 쉽다', '색이 더 진해진다'], answer: 1, why: '팬 위에서 잠깐 굳힌 뒤 옮겨야 부서지지 않아요.' },
+    { q: '빵을 따뜻할 때 봉지에 넣으면 어떻게 될까요?', options: ['김이 맺혀 눅눅해진다', '더 바삭해진다', '오래 보관된다'], answer: 0, why: '따뜻한 김이 봉지 안에 물방울로 맺혀서 눅눅해지고 상하기 쉬워요.' },
+    { q: '생크림이 들어간 케이크는 어디에 보관할까요?', options: ['햇빛 드는 창가', '따뜻한 실온', '냉장고'], answer: 2, why: '생크림과 크림치즈는 상하기 쉬워서 냉장 보관해요.' }
+  ],
+  pick: { reasons: ['mix'], title: '쿠키|브라우니' }
+},
+{
+  id: 'm01', level: 2, title: '이스트와 발효 기초',
+  summary: '이스트가 빵을 부풀리는 원리와 1차 발효를 배워요.',
+  goal: '이스트를 알맞게 쓰고, 1차 발효가 끝났는지 알아볼 수 있어요.',
+  sections: [
+    { h: '이스트는 살아 있어요', p: ['이스트는 아주 작은 효모 생물이에요. 반죽 속 당분을 먹고 가스를 만들어서 빵을 부풀리고 빵 냄새를 만들어요.', '따뜻하면 활발하고, 차가우면 느려지고, 너무 뜨거우면(약 50℃ 넘게) 힘을 잃어요. 반죽에 넣는 물이나 우유는 손을 넣었을 때 미지근한 정도로 맞춰요.'] },
+    { h: '1차 발효', p: ['반죽을 다 치대면 볼에 담고 랩을 씌워 따뜻한 곳(약 27℃ 안팎)에 둬요. 보통 처음 크기의 2배쯤 부풀 때까지 기다려요.', '밀가루를 묻힌 손가락으로 반죽을 쿡 찔러 봐요. 구멍이 천천히 조금만 돌아오면 알맞아요. 바로 메워지면 더 기다리고, 반죽이 푹 꺼지면 지나친 거예요.'] },
+    { h: '시간보다 상태', p: ['겨울에는 발효가 느리고 여름에는 빨라요. 레시피의 발효 시간은 기준일 뿐이에요. 크기와 손가락 시험으로 판단해요.'] }
+  ],
+  mistakes: [
+    { m: '뜨거운 우유에 이스트를 넣는다', fix: '이스트가 힘을 잃어 부풀지 않아요. 미지근하게 식혀서 넣어요.' },
+    { m: '시간만 보고 발효를 끝낸다', fix: '계절마다 달라요. 2배 크기와 손가락 시험으로 확인해요.' },
+    { m: '반죽 표면을 덮지 않는다', fix: '겉이 말라 딱딱한 껍질이 생겨요. 랩이나 젖은 면보로 덮어요.' }
+  ],
+  quiz: [
+    { q: '이스트가 힘을 잃는 경우는 무엇일까요?', options: ['미지근한 물에 넣었을 때', '너무 뜨거운 물에 넣었을 때', '설탕과 함께 넣었을 때'], answer: 1, why: '이스트는 살아 있어서 너무 뜨거우면 힘을 잃어요.' },
+    { q: '1차 발효는 보통 언제 끝낼까요?', options: ['반죽이 처음의 2배쯤 부풀었을 때', '10분이 지났을 때', '반죽이 차가워졌을 때'], answer: 0, why: '시간보다 크기와 손가락 시험으로 판단해요.' },
+    { q: '손가락으로 찌른 구멍이 바로 메워지면 어떤 상태일까요?', options: ['발효가 지나쳤다', '발효가 딱 알맞다', '발효가 아직 덜 됐다'], answer: 2, why: '아직 힘이 남아 있어서 구멍이 바로 메워져요. 조금 더 기다려요.' }
+  ],
+  pick: { reasons: ['yeast'], title: '모닝빵|포카치아|디너롤' }
+},
+{
+  id: 'm02', level: 2, title: '반죽 치대기와 글루텐',
+  summary: '빵 반죽을 치대서 쫄깃한 글루텐 막을 만드는 방법을 배워요.',
+  goal: '반죽이 충분히 치대졌는지 \u2018막 시험\u2019으로 확인할 수 있어요.',
+  sections: [
+    { h: '왜 치댈까요?', p: ['밀가루와 물을 치대면 글루텐 그물이 길고 튼튼해져요. 이 그물이 이스트가 만든 가스를 풍선처럼 붙잡아서 빵이 높이 부풀어요.'] },
+    { h: '손으로 치대는 방법', p: ['손바닥 아랫부분으로 반죽을 앞으로 밀어 늘리고, 다시 접어서 돌리고, 또 밀어요. 이것을 10~15분쯤 반복해요.', '처음엔 끈적해도 계속 치대면 매끈해져요. 밀가루를 자꾸 더 뿌리면 반죽이 되직해지니 조금만 써요.', '버터는 반죽이 어느 정도 매끈해진 뒤에 넣으면 더 잘 섞여요.'] },
+    { h: '막 시험', p: ['반죽을 조금 떼어 양손으로 살살 늘려 봐요. 찢어지지 않고 얇은 막이 생겨 손가락이 비쳐 보이면 충분히 치댄 거예요.', '쉽게 툭 찢어지면 조금 더 치대요.'] }
+  ],
+  mistakes: [
+    { m: '끈적하다고 밀가루를 계속 더한다', fix: '빵이 퍽퍽해져요. 조금 더 치대면 덜 끈적해져요.' },
+    { m: '치대는 시간이 너무 짧다', fix: '덜 부풀고 속이 거칠어요. 막 시험으로 확인해요.' },
+    { m: '버터를 처음부터 한꺼번에 넣는다', fix: '글루텐이 잘 안 생겨요. 반죽이 매끈해진 뒤에 넣어요.' }
+  ],
+  quiz: [
+    { q: '반죽을 치대면 무엇이 튼튼해질까요?', options: ['글루텐 그물', '설탕 알갱이', '버터 조각'], answer: 0, why: '치대면 글루텐 그물이 튼튼해져서 가스를 잘 붙잡아요.' },
+    { q: '막 시험에서 잘 치댄 반죽은 어떻게 될까요?', options: ['바로 툭 찢어진다', '얇게 늘어나 손가락이 비쳐 보인다', '물처럼 흐른다'], answer: 1, why: '글루텐이 충분하면 찢어지지 않고 얇은 막이 생겨요.' },
+    { q: '반죽이 끈적할 때 좋은 방법은 무엇일까요?', options: ['밀가루를 많이 더한다', '물을 더 넣는다', '조금 더 치대며 기다린다'], answer: 2, why: '치대다 보면 글루텐이 생기면서 덜 끈적해져요.' }
+  ],
+  pick: { reasons: ['yeast'], title: '식빵' }
+},
+{
+  id: 'm03', level: 2, title: '빵 모양 만들기와 2차 발효',
+  summary: '나누기, 둥글리기, 쉬게 하기, 모양 만들기, 2차 발효를 배워요.',
+  goal: '같은 크기로 나누고, 매끈하게 모양을 잡아 2차 발효까지 할 수 있어요.',
+  sections: [
+    { h: '나누고 둥글리기', p: ['1차 발효가 끝난 반죽을 눌러 가스를 살짝 빼고, 저울로 같은 무게씩 나눠요. 크기가 같아야 함께 익어요.', '조각마다 끝을 아래로 모아 꼬집고, 손바닥으로 감싸 굴려 겉면을 팽팽하게 만들어요.'] },
+    { h: '중간 휴지', p: ['둥글린 반죽은 덮어서 10~20분쯤 쉬게 해요. 쉬는 동안 글루텐이 풀려서 모양을 만들 때 덜 줄어들어요.'] },
+    { h: '모양 만들기와 2차 발효', p: ['밀대로 밀고 말거나 접어서 원하는 모양을 만들어요. 이음매는 꼭 아래로 가게 놓아요.', '틀이나 팬에 놓고 다시 덮어 따뜻한 곳에서 부풀려요. 보통 처음보다 1.5~2배쯤, 손가락으로 살짝 눌렀을 때 천천히 돌아오면 구워요.'] }
+  ],
+  mistakes: [
+    { m: '눈대중으로 반죽을 나눈다', fix: '작은 것은 타고 큰 것은 덜 익어요. 저울로 나눠요.' },
+    { m: '쉬게 하지 않고 바로 밀어 편다', fix: '반죽이 고무줄처럼 줄어들어요. 10~20분 쉬게 해요.' },
+    { m: '이음매를 위로 놓는다', fix: '구울 때 벌어져요. 이음매는 아래로 놓아요.' }
+  ],
+  quiz: [
+    { q: '반죽을 나눌 때 저울을 쓰는 이유는 무엇일까요?', options: ['크기가 같아야 함께 익어서', '반죽이 더 달아져서', '발효가 필요 없어져서'], answer: 0, why: '크기가 같아야 같은 시간에 고르게 익어요.' },
+    { q: '중간 휴지를 하는 이유는 무엇일까요?', options: ['반죽을 차갑게 하려고', '글루텐이 풀려 모양 만들기 쉬워서', '설탕을 녹이려고'], answer: 1, why: '쉬는 동안 글루텐이 느슨해져서 밀어도 덜 줄어들어요.' },
+    { q: '모양을 만든 반죽의 이음매는 어디로 놓을까요?', options: ['위로', '옆으로', '아래로'], answer: 2, why: '이음매가 위에 있으면 부풀거나 구울 때 벌어져요.' }
+  ],
+  pick: { reasons: ['yeast'], title: '소금빵|모닝빵|단팥빵|베이글|크림빵|시나몬롤' }
+},
+{
+  id: 'm04', level: 2, title: '머랭 올리기',
+  summary: '달걀흰자로 단단한 거품(머랭)을 만드는 방법을 배워요.',
+  goal: '부드러운 뿔과 단단한 뿔을 구분하고, 꺼지지 않는 머랭을 만들 수 있어요.',
+  sections: [
+    { h: '준비가 반이에요', p: ['볼과 거품기에 기름기나 물기가 없어야 해요. 흰자에 노른자가 한 방울만 섞여도 거품이 잘 안 올라요.', '달걀은 차가울 때 흰자와 노른자를 나누는 게 쉬워요. 나눈 흰자는 잠깐 두어 너무 차갑지 않게 해요.'] },
+    { h: '설탕은 나눠서', p: ['흰자를 먼저 저어 큰 거품이 생기면 설탕을 3번쯤 나눠 넣어요. 설탕을 한꺼번에 넣으면 거품이 늦게 올라요.', '거품기를 들었을 때 끝이 고개를 숙이듯 휘면 \u2018부드러운 뿔\u2019, 끝이 뾰족하게 서 있으면 \u2018단단한 뿔\u2019이에요. 레시피가 어느 쪽을 원하는지 봐요.'] },
+    { h: '지나치게 젓지 않기', p: ['단단한 뿔을 지나 계속 저으면 머랭이 푸석하고 덩어리지며 물이 생겨요. 윤기가 나고 뿔이 서면 멈춰요.'] }
+  ],
+  mistakes: [
+    { m: '기름기 있는 볼을 쓴다', fix: '거품이 잘 안 생겨요. 깨끗이 씻어 물기를 닦은 볼을 써요.' },
+    { m: '설탕을 처음부터 한꺼번에 넣는다', fix: '거품이 잘 안 올라요. 큰 거품이 생긴 뒤 나눠 넣어요.' },
+    { m: '윤기가 사라질 때까지 계속 젓는다', fix: '머랭이 푸석해져요. 뿔이 서고 윤기가 날 때 멈춰요.' }
+  ],
+  quiz: [
+    { q: '흰자에 무엇이 섞이면 거품이 잘 안 생길까요?', options: ['설탕', '노른자나 기름기', '차가운 공기'], answer: 1, why: '기름 성분이 거품을 터뜨려서 머랭이 잘 안 올라요.' },
+    { q: '거품기 끝이 뾰족하게 서 있으면 어떤 상태일까요?', options: ['단단한 뿔', '부드러운 뿔', '아직 물 상태'], answer: 0, why: '끝이 꼿꼿하게 서면 단단한 뿔, 휘면 부드러운 뿔이에요.' },
+    { q: '설탕은 언제 넣는 것이 좋을까요?', options: ['흰자를 나누기 전에', '다 저은 뒤 마지막에 한꺼번에', '큰 거품이 생긴 뒤 나눠서'], answer: 2, why: '나눠 넣어야 거품이 잘 오르고 튼튼해져요.' }
+  ],
+  pick: { reasons: ['meringue'], title: '머랭|다쿠아즈' }
+},
+{
+  id: 'm05', level: 2, title: '거품 반죽: 시폰과 롤케이크',
+  summary: '머랭을 꺼뜨리지 않고 섞고, 폭신한 케이크 시트를 굽는 법을 배워요.',
+  goal: '머랭과 반죽을 가볍게 섞고, 시폰과 롤케이크를 알맞게 식힐 수 있어요.',
+  sections: [
+    { h: '머랭을 섞는 순서', p: ['머랭의 1/3을 먼저 반죽에 넣고 조금 세게 섞어 반죽을 묽게 만들어요. 그다음 남은 머랭을 넣고 주걱으로 바닥에서 위로 크게 뒤집듯 섞어요.', '하얀 줄이 거의 안 보이면 멈춰요. 오래 섞을수록 거품이 꺼져서 케이크가 낮아져요.'] },
+    { h: '시폰 케이크', p: ['시폰 틀에는 기름이나 버터를 바르지 않아요. 반죽이 틀 벽을 붙잡고 올라가야 높게 부풀어요.', '다 구우면 틀을 바로 거꾸로 뒤집어 완전히 식혀요. 뜨거울 때 똑바로 두면 무게 때문에 주저앉아요.'] },
+    { h: '롤케이크', p: ['얇은 시트는 오래 구우면 말 때 갈라져요. 손으로 눌렀을 때 탄력 있게 돌아오면 꺼내요.', '시트가 식으면서 마르지 않게 종이를 덮어 두고, 아직 촉촉할 때 크림을 발라 말아요. 다 만 뒤 냉장고에서 굳히면 모양이 잡혀요.'] }
+  ],
+  mistakes: [
+    { m: '머랭을 한 번에 다 넣고 오래 섞는다', fix: '거품이 꺼져요. 나눠 넣고 크게 뒤집듯 섞어요.' },
+    { m: '시폰 틀에 버터를 바른다', fix: '반죽이 미끄러져 높이 못 올라가요. 아무것도 바르지 않아요.' },
+    { m: '롤케이크 시트를 바싹 굽는다', fix: '말 때 갈라져요. 눌러 봐서 탄력 있으면 꺼내요.' }
+  ],
+  quiz: [
+    { q: '머랭을 반죽에 섞을 때 좋은 방법은 무엇일까요?', options: ['거품기로 세게 오래 젓기', '나눠 넣고 주걱으로 크게 뒤집듯 섞기', '믹서기로 갈기'], answer: 1, why: '거품을 살려야 케이크가 폭신하게 부풀어요.' },
+    { q: '시폰 케이크를 다 구운 뒤 어떻게 식힐까요?', options: ['틀째 거꾸로 뒤집어 식힌다', '바로 틀에서 꺼낸다', '냉동실에 넣는다'], answer: 0, why: '거꾸로 식혀야 무게로 주저앉지 않아요.' },
+    { q: '롤케이크를 말 때 갈라지지 않게 하려면?', options: ['시트를 오래 바싹 굽는다', '완전히 마를 때까지 둔다', '시트가 촉촉할 때 만다'], answer: 2, why: '마르면 잘 부러져서 촉촉할 때 말아야 해요.' }
+  ],
+  pick: { reasons: ['meringue', 'roll'], title: '시폰|롤케이크|카스텔라' }
+},
+{
+  id: 'm06', level: 2, title: '타르트·파이 반죽',
+  summary: '바삭한 타르트와 파이 바닥을 만드는 반죽법을 배워요.',
+  goal: '반죽을 차갑게 다루고, 쉬게 하고, 틀에 깔아 굽는 방법을 알 수 있어요.',
+  sections: [
+    { h: '차갑게, 짧게', p: ['버터는 차갑게 준비해서 가루와 빠르게 섞어요. 손 대신 스크레이퍼나 포크를 쓰면 버터가 덜 녹아요.', '물은 조금씩 넣고 반죽이 겨우 뭉칠 때 멈춰요. 오래 주무르면 구울 때 줄어들고 딱딱해져요.'] },
+    { h: '냉장고에서 쉬게 하기', p: ['반죽을 납작하게 눌러 랩에 싸서 냉장고에 30분 이상 둬요. 버터가 다시 굳고 글루텐이 풀려 밀기 쉬워져요.', '밀 때는 가운데에서 바깥쪽으로 밀고, 반죽을 조금씩 돌려 가며 두께를 고르게 해요.'] },
+    { h: '틀에 깔고 굽기', p: ['틀에 깐 반죽 바닥을 포크로 콕콕 찔러 구울 때 부풀지 않게 해요.', '축축한 속을 넣는 타르트는 바닥만 먼저 굽기도 해요. 종이를 깔고 누름돌(또는 콩)을 올려 구우면 바닥이 부풀지 않아요. 레시피에 이 과정이 있는지 확인해요.'] }
+  ],
+  mistakes: [
+    { m: '버터가 녹을 때까지 손으로 주무른다', fix: '바삭한 결이 사라져요. 차갑게, 빠르게 섞어요.' },
+    { m: '쉬지 않고 바로 밀어 굽는다', fix: '구울 때 줄어들어요. 냉장고에서 30분 이상 쉬게 해요.' },
+    { m: '바닥을 찌르지 않는다', fix: '바닥이 볼록 부풀어요. 포크로 콕콕 찔러요.' }
+  ],
+  quiz: [
+    { q: '타르트 반죽의 버터는 어떤 상태가 좋을까요?', options: ['차가운 상태', '완전히 녹은 상태', '끓는 상태'], answer: 0, why: '차가운 버터라야 바삭한 결이 생겨요.' },
+    { q: '반죽을 냉장고에서 쉬게 하는 이유는 무엇일까요?', options: ['더 달게 하려고', '버터가 굳고 글루텐이 풀려 밀기 쉬워서', '색을 진하게 하려고'], answer: 1, why: '쉬면 밀기 쉽고 구울 때 덜 줄어들어요.' },
+    { q: '타르트 바닥을 포크로 찌르는 이유는 무엇일까요?', options: ['장식하려고', '버터를 빼려고', '구울 때 바닥이 부풀지 않게'], answer: 2, why: '작은 구멍으로 김이 빠져서 바닥이 평평하게 구워져요.' }
+  ],
+  pick: { reasons: ['tart'] }
+},
+{
+  id: 'a01', level: 3, title: '접기 반죽: 크루아상',
+  summary: '반죽 사이에 버터를 여러 번 접어 넣어 겹겹이 결을 만드는 법을 배워요.',
+  goal: '버터와 반죽의 단단함을 맞추고, 접고 쉬는 순서를 지킬 수 있어요.',
+  sections: [
+    { h: '결이 생기는 원리', p: ['반죽 사이에 납작한 버터를 넣고 밀어서 접기를 여러 번 하면 얇은 반죽과 버터가 수십 겹으로 쌓여요.', '구울 때 버터 속 수분이 김이 되어 겹을 밀어 올리면서 바삭한 결이 생겨요.'] },
+    { h: '단단함이 같아야 해요', p: ['버터와 반죽은 눌렀을 때 단단함이 비슷해야 함께 고르게 늘어나요. 버터가 너무 단단하면 부서지고, 너무 무르면 반죽에 스며들어 결이 사라져요.', '버터는 차갑지만 휘어질 정도로, 반죽은 냉장고에서 차갑게 준비해요.'] },
+    { h: '접고, 쉬고, 또 접기', p: ['반죽을 길게 밀어 세 겹으로 접는 것을 \u20183절 접기\u2019라고 해요. 한 번 접을 때마다 냉장고에서 30분쯤 쉬게 해서 버터를 다시 굳혀요.', '모양을 만든 뒤 2차 발효는 버터가 녹지 않게 너무 따뜻하지 않은 곳(대략 26℃ 이하)에서 해요. 레시피의 온도를 꼭 따라요.'] }
+  ],
+  mistakes: [
+    { m: '쉬지 않고 연달아 접는다', fix: '버터가 녹고 반죽이 줄어들어요. 접을 때마다 냉장 휴지를 해요.' },
+    { m: '따뜻한 곳에서 2차 발효한다', fix: '버터가 녹아 흘러나와요. 서늘한 곳에서 천천히 발효해요.' },
+    { m: '밀다가 버터가 찢어져 보이는데 계속 민다', fix: '버터가 너무 차가운 거예요. 몇 분 두었다가 다시 밀어요.' }
+  ],
+  quiz: [
+    { q: '크루아상의 결은 무엇이 만들까요?', options: ['반죽 사이에 겹겹이 든 버터', '많이 넣은 설탕', '베이킹소다'], answer: 0, why: '겹겹이 든 버터의 수분이 김이 되면서 결을 만들어요.' },
+    { q: '버터와 반죽은 어떤 상태가 좋을까요?', options: ['버터는 녹고 반죽은 언 상태', '눌렀을 때 단단함이 비슷한 상태', '둘 다 따뜻한 상태'], answer: 1, why: '단단함이 같아야 함께 고르게 늘어나요.' },
+    { q: '한 번 접을 때마다 해야 할 일은 무엇일까요?', options: ['오븐에 굽기', '버터를 더 녹이기', '냉장고에서 쉬게 하기'], answer: 2, why: '쉬는 동안 버터가 다시 굳고 반죽도 풀려요.' }
+  ],
+  pick: { reasons: ['laminate'] }
+},
+{
+  id: 'a02', level: 3, title: '마카롱: 섞기와 말리기',
+  summary: '마카롱의 핵심인 마카로나주와 겉면 말리기를 배워요.',
+  goal: '반죽 흐름을 보고 섞기를 멈추고, 겉면을 알맞게 말려 \u2018피에\u2019를 만들 수 있어요.',
+  sections: [
+    { h: '마카로나주', p: ['머랭에 아몬드가루와 슈가파우더를 넣고, 주걱으로 반죽을 볼 벽에 펴 바르듯 눌러 섞어 거품을 알맞게 줄이는 과정이에요.', '주걱으로 떠서 떨어뜨렸을 때 리본처럼 끊기지 않고 흐르고, 떨어진 자국이 20~30초 안에 천천히 사라지면 멈춰요. 덜 섞으면 표면이 울퉁불퉁하고, 너무 섞으면 퍼지고 납작해져요.'] },
+    { h: '짜고 말리기', p: ['짤주머니를 수직으로 세우고 같은 크기로 짠 뒤, 팬 바닥을 탁탁 쳐서 큰 기포를 빼요.', '겉면을 손가락으로 살짝 만졌을 때 묻어나지 않을 때까지 말려요. 습한 날에는 더 오래 걸려요. 이 얇은 막 덕분에 구울 때 아래쪽으로 \u2018피에(주름 테두리)\u2019가 생겨요.'] },
+    { h: '굽기', p: ['마카롱은 비교적 낮은 온도에서 구워요. 기기마다 차이가 커서 한 판을 먼저 구워 보고 레시피 온도와 시간을 조금씩 맞춰요.', '다 식은 뒤 떼어야 바닥이 찢어지지 않아요.'] }
+  ],
+  mistakes: [
+    { m: '반죽이 물처럼 흐를 때까지 섞는다', fix: '퍼지고 피에가 안 생겨요. 리본처럼 흐르고 자국이 천천히 사라질 때 멈춰요.' },
+    { m: '겉면을 말리지 않고 굽는다', fix: '윗면이 갈라지기 쉬워요. 만져서 묻어나지 않을 때까지 말려요.' },
+    { m: '뜨거울 때 떼어 낸다', fix: '바닥이 붙어서 찢어져요. 완전히 식힌 뒤 떼어요.' }
+  ],
+  quiz: [
+    { q: '마카로나주를 멈추는 때는 언제일까요?', options: ['반죽이 리본처럼 흐르고 자국이 천천히 사라질 때', '머랭이 단단히 서 있을 때', '반죽이 물처럼 줄줄 흐를 때'], answer: 0, why: '이때가 거품이 알맞게 줄어든 상태예요.' },
+    { q: '짠 반죽의 겉면을 말리는 이유는 무엇일까요?', options: ['색을 진하게 하려고', '얇은 막이 생겨 피에가 생기고 갈라짐을 줄이려고', '단맛을 줄이려고'], answer: 1, why: '겉막이 있어야 김이 아래로 빠지면서 피에가 생겨요.' },
+    { q: '습한 날 말리는 시간은 어떻게 될까요?', options: ['짧아진다', '필요 없다', '더 오래 걸린다'], answer: 2, why: '공기에 물기가 많으면 겉면이 천천히 말라요.' }
+  ],
+  pick: { reasons: ['macaron'] }
+},
+{
+  id: 'a03', level: 3, title: '슈 반죽: 불 위에서 익히기',
+  summary: '속이 빈 슈와 에클레어를 만드는 반죽법을 배워요.',
+  goal: '반죽을 냄비에서 알맞게 익히고, 달걀 양을 반죽 상태로 맞출 수 있어요.',
+  sections: [
+    { h: '냄비에서 반죽 익히기', p: ['물(또는 우유), 버터, 소금을 냄비에 넣고 끓으면 불을 줄이고 밀가루를 한 번에 넣어 빠르게 저어요.', '반죽이 한 덩어리로 뭉치고 냄비 바닥에 얇은 막이 생길 때까지 1~2분 더 저으며 수분을 날려요.'] },
+    { h: '달걀은 상태를 보며', p: ['반죽을 볼에 옮겨 조금 식힌 뒤, 푼 달걀을 조금씩 넣어 섞어요. 뜨거운 반죽에 바로 넣으면 달걀이 익어요.', '주걱으로 떠 올렸을 때 반죽이 천천히 떨어지며 주걱 끝에 V자 모양으로 매달리면 알맞아요. 레시피의 달걀을 다 넣지 않아도 이 상태가 되면 멈춰요.'] },
+    { h: '굽는 동안 문을 열지 않기', p: ['슈는 반죽 속 수분이 김이 되어 크게 부풀어요. 다 굳기 전에 문을 열면 온도가 떨어져 푹 꺼져요.', '겉이 충분히 갈색이 되고 단단해질 때까지 구워야 식어도 꺼지지 않아요.'] }
+  ],
+  mistakes: [
+    { m: '반죽을 덜 익혀서 바로 달걀을 넣는다', fix: '수분이 많아 덜 부풀어요. 바닥에 막이 생길 때까지 저어요.' },
+    { m: '달걀을 한꺼번에 다 넣는다', fix: '반죽이 너무 묽어져요. 조금씩 넣고 V자 상태를 봐요.' },
+    { m: '부푸는 중간에 문을 연다', fix: '슈가 꺼져요. 겉이 단단해질 때까지 열지 않아요.' }
+  ],
+  quiz: [
+    { q: '냄비에서 반죽을 언제까지 저을까요?', options: ['바닥에 얇은 막이 생길 때까지', '밀가루를 넣자마자 바로 끈다', '반죽이 탈 때까지'], answer: 0, why: '바닥에 막이 생기면 수분이 알맞게 날아간 거예요.' },
+    { q: '달걀 양은 무엇을 보고 정할까요?', options: ['무조건 레시피의 달걀을 다 넣는다', '주걱 끝에 V자로 매달리는 반죽 상태', '달걀 색깔'], answer: 1, why: '밀가루와 반죽 상태가 매번 달라서 반죽 모양을 보고 맞춰요.' },
+    { q: '슈를 굽는 중간에 문을 열면 어떻게 될까요?', options: ['더 크게 부푼다', '색이 예뻐진다', '온도가 떨어져 꺼질 수 있다'], answer: 2, why: '김으로 부풀어 있어서 온도가 떨어지면 꺼져요.' }
+  ],
+  pick: { reasons: ['choux'] }
+},
+{
+  id: 'a04', level: 3, title: '바게트와 캄파뉴: 단순한 빵의 기술',
+  summary: '밀가루·물·소금·이스트만으로 만드는 빵의 발효, 칼집, 김 넣기를 배워요.',
+  goal: '진 반죽을 다루고, 칼집을 넣고, 김을 넣어 바삭한 껍질을 만들 수 있어요.',
+  sections: [
+    { h: '재료가 단순할수록 어려워요', p: ['버터와 설탕이 없어서 맛과 식감이 발효와 굽기에서 거의 다 나와요. 천천히 오래 발효할수록 맛이 깊어져요.', '물이 많은 진 반죽은 치대기보다 \u2018늘려 접기\u2019를 여러 번 해서 글루텐을 키워요. 반죽 끝을 잡아 늘리고 가운데로 접는 것을 30분 간격으로 몇 번 반복해요.'] },
+    { h: '칼집(쿠프)', p: ['굽기 직전에 아주 날카로운 칼이나 면도날로 반죽 겉을 얕게, 비스듬히 그어요. 칼집은 빵이 부풀 때 터질 길을 미리 만들어 줘요.', '머뭇거리면 반죽이 끌려요. 한 번에 빠르게 그어요.'] },
+    { h: '뜨겁게, 김과 함께', p: ['아주 뜨겁게 예열한 오븐에서 처음 몇 분 동안 김(스팀)이 있으면 겉이 늦게 굳어서 빵이 크게 부풀고, 껍질이 얇고 바삭해져요.', '김 넣는 방법은 기기마다 달라요. 오븐 설명서에서 허용하는 방법만 써요. 에어프라이어나 작은 오븐은 김을 넣기 어려워서 결과가 다를 수 있어요.'] }
+  ],
+  mistakes: [
+    { m: '진 반죽이 끈적하다고 밀가루를 잔뜩 더한다', fix: '속이 빽빽해져요. 손에 물을 묻히고 늘려 접기를 해요.' },
+    { m: '칼집을 깊고 천천히 넣는다', fix: '반죽이 꺼지거나 끌려요. 얕게, 빠르게 그어요.' },
+    { m: '예열이 덜 된 오븐에 넣는다', fix: '덜 부풀고 껍질이 두꺼워져요. 충분히 뜨겁게 예열해요.' }
+  ],
+  quiz: [
+    { q: '진 반죽에서 글루텐을 키우는 좋은 방법은 무엇일까요?', options: ['늘려 접기를 여러 번 한다', '밀가루를 많이 더한다', '설탕을 더 넣는다'], answer: 0, why: '늘려 접기는 진 반죽을 덜 만지면서 글루텐을 키워요.' },
+    { q: '칼집을 넣는 이유는 무엇일까요?', options: ['장식만을 위해서', '부풀 때 터질 길을 만들어 주려고', '반죽을 식히려고'], answer: 1, why: '칼집이 없으면 아무 데나 터져서 모양이 망가져요.' },
+    { q: '굽기 처음에 김이 있으면 어떻게 될까요?', options: ['빵이 덜 부푼다', '껍질이 두꺼워진다', '겉이 늦게 굳어 크게 부풀고 껍질이 바삭해진다'], answer: 2, why: '김이 겉을 촉촉하게 해서 빵이 충분히 부푼 뒤 굳어요.' }
+  ],
+  pick: { reasons: ['lean'] }
+}
+];
+window.LESSON_BADGES = [
+  { level: 1, name: '초급 수료', icon: '🥄', text: '초급 강의 10개의 퀴즈를 모두 통과했어요.' },
+  { level: 2, name: '중급 수료', icon: '🥐', text: '중급 강의 6개의 퀴즈를 모두 통과했어요.' },
+  { level: 3, name: '고급 수료', icon: '🎂', text: '고급 강의 4개의 퀴즈를 모두 통과했어요.' }
+];
+
+</script>
+<script>
 'use strict';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -1741,6 +2312,12 @@ const duration = m => [m>=60 && Math.floor(m/60)+'시간',Math.floor(m%60) && Ma
 const timeText = m => m==null ? '원문 확인' : duration(m);
 const approxTimeText = m => m==null ? '원문 확인' : '약 '+duration(m);
 const findRecipe = id => recipes.find(r=>r.id===id);
+/* 난이도: levels.js(build-levels.py가 만듦)의 이유 이름 -> 1 초급, 2 중급, 3 고급 */
+const LEVELS=window.RECIPE_LEVELS||{recipes:{},levelOf:{},reasons:{}};
+const LEVEL_NAME={1:'초급',2:'중급',3:'고급'};
+const levelOf=r=>LEVELS.levelOf[LEVELS.recipes[r.id]]||0;
+const levelReason=r=>LEVELS.reasons[LEVELS.recipes[r.id]]||'';
+const levelBadge=r=>{const n=levelOf(r);return n?`<span class="level-badge lv${n}"><span class="sr-only">난이도 </span>${LEVEL_NAME[n]}</span>`:'';};
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('oven1.'+key)) ?? fallback; }
   catch { return fallback; }
@@ -1790,7 +2367,7 @@ function rememberRecent(id){
   renderRecent();
 }
 let activeRecipe=null;
-const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),device=$('#device');
+const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),device=$('#device'),level=$('#level');
 all('.select select').forEach(node=>{
   node.insertAdjacentHTML('beforebegin','<span aria-hidden="true"></span>');
   node.onchange=render;
@@ -1800,6 +2377,7 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g,
   .replaceAll('달걀','계란').replaceAll('초콜릿','초코')
   .replaceAll('베이킹소다','식소다');
 function matches(r) {
+  if(level.value && levelOf(r)!==+level.value)return false;
   if((device.value && device.value!==r.device)||(filters.simpleOnly && r.ingredients.length>5))return false;
   if ((filters.favorites && !saved.has(r.id)) || (time.value && (r.minutes==null || r.minutes>+time.value))) return false;
   if ((region.value && region.value!==r.region) || (filters.category && r.kind!==filters.category) || (filters.fat && r.fat!==filters.fat)) return false;
@@ -1812,7 +2390,8 @@ const compare={
   default:()=>0,
   rating:(a,b)=>(b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0),
   length:(a,b)=>(a.minutes??Infinity)-(b.minutes??Infinity)||0,
-  simple:(a,b)=>a.ingredients.length-b.ingredients.length
+  simple:(a,b)=>a.ingredients.length-b.ingredients.length,
+  level:(a,b)=>levelOf(a)-levelOf(b)
 };
 const meta = r => `<div class="meta">
   <span class="rating" aria-label="${r.rating?'별점 '+r.rating:'평점 없음'}">${icon('star')}${r.rating?(Number.isInteger(r.rating)?r.rating.toFixed(1):r.rating):'평점 없음'}</span>
@@ -1876,7 +2455,7 @@ const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
 const card=r=>`<article class="card">
   <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">${photoFor(r)?.ai?'AI 사진':'참고 사진'}</span></div>
   <div class="card-copy">
-    <p class="card-category">${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
+    <p class="card-category">${levelBadge(r)}${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
     <h3><button data-open="${r.id}">${esc(r.title)}</button></h3>
     <p class="card-description">${esc(r.description)}</p>
     <div class="card-stats">
@@ -1895,7 +2474,7 @@ function updateSaved(){
 const pageSize=24;
 let visibleLimit=pageSize,lastFilter='';
 function render(){
-  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,device.value]);
+  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,device.value,level.value]);
   if(signature!==lastFilter){visibleLimit=pageSize;lastFilter=signature;}
   const items=recipes.filter(matches).sort(compare[sort.value]);
   const hiddenCount=items.length-visibleLimit;
@@ -1934,7 +2513,7 @@ function render(){
 function reset(favorites){
   Object.assign(filters,{favorites,category:'',fat:'',simpleOnly:false});
   visibleLimit=pageSize;
-  time.value=region.value=device.value=query.value='';
+  time.value=region.value=device.value=level.value=query.value='';
   sort.value='default';
   render();
 }
@@ -2105,6 +2684,7 @@ function showRecipe(r){
       ${photoFigure(r)}
       <div>
         <div class="row"><h2 id="panelTitle">${esc(r.title)}</h2>${saveButton(r)}</div>
+        ${levelOf(r)?`<p class="level-line">${levelBadge(r)} <span>${esc(levelReason(r))}</span></p>`:''}
         ${meta(r)}
         <p>${esc(r.description)}</p>
         <div class="source">${esc(r.device)} · ${esc(r.region)}${reviewText}</div>
@@ -2139,6 +2719,7 @@ function showRecipe(r){
     <p class="hint">${r.catalog ? (r.methodMode==='source-rewrite' ? `원문 작업 순서를 초보자가 따라가기 쉽게 다시 썼어요. 참고: ${ext(r.url,"레시피 원문")}` : `초보자용 작업 가이드와 원문에서 확인한 단계를 함께 담았어요. 레시피마다 다른 틀 규격·분량·휴지 조건은 ${ext(r.url,"레시피 원문")}을 우선하세요.`) : "열선과 틀 사이에 여유를 두고, 종이호일만 넣어 예열하지 마세요. 타이머는 완료가 아니라 상태를 확인할 시점을 알려줘요."}</p>
     ${methodView(r)}
     ${coreNotes[r.id] ? `<aside class="core-check"><b>익힘·식힘 확인</b> ${esc(coreNotes[r.id])}</aside>` : ""}
+    ${window.lessonLinks?.(r)||''}
     <aside><b>한 스푼 팁</b> ${esc(r.tip)} ${r.flourGuide?ext(r.flourGuide,'밀가루 대체 가이드'):''}</aside>
     <h3 id="notesTitle" tabindex="-1"><label for="note">나의 베이킹 기록</label></h3>
     <textarea id="note" maxlength="2000" placeholder="우리 집 기기에서 잘 구워진 온도와 시간을 기록하세요."></textarea>
@@ -2343,6 +2924,190 @@ $('#timerDetail').onclick=()=>{
 };
 updateTimer();
 setInterval(()=>{if(timer?.end)updateTimer();},300);
+
+</script>
+<script>
+'use strict';
+/* 베이킹 학교: 강의 목록, 강의 보기, 퀴즈, 수료 배지.
+   강의 글은 lessons.js, 레시피 난이도는 levels.js에 있어요. app.js 다음에 읽혀서 show·read·write 같은 함수를 같이 써요.
+   배움 기록은 이 브라우저에만 저장해요: oven1.school.<강의 id> = {read:1, best:맞힌 개수(0~3)} */
+(() => {
+  const lessons = window.LESSONS || [];
+  const badges = window.LESSON_BADGES || [];
+  if (!lessons.length) return;
+  const PASS = 2; // 3문제 중 2문제 이상 맞히면 통과
+  const key = id => 'school.' + id;
+  const progress = id => { const v = read(key(id), null); return v && typeof v === 'object' ? v : {}; };
+  const passed = id => (progress(id).best || 0) >= PASS;
+  const byLevel = n => lessons.filter(l => l.level === n);
+  const numberOf = l => byLevel(l.level).indexOf(l) + 1;
+  const earned = n => { const list = byLevel(n); return list.length > 0 && list.every(l => passed(l.id)); };
+  const levelTag = n => `<span class="level-badge lv${n}">${LEVEL_NAME[n]}</span>`;
+  const findLesson = id => lessons.find(l => l.id === id);
+  let screen = null; // 지금 대화상자에 보이는 학교 화면: {list:true} 또는 {lesson:id}
+
+  const picked = new Map();
+  function recipesFor(l) {
+    if (picked.has(l.id)) return picked.get(l.id);
+    const title = l.pick.title ? new RegExp(l.pick.title) : null;
+    const list = recipes.filter(r => l.pick.reasons.includes(LEVELS.recipes[r.id]) && (!title || title.test(r.title)))
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0));
+    const seen = new Set(), out = [];
+    for (const r of list) {
+      const base = r.title.replace(/\s*\(.*\)\s*$/, '');
+      if (seen.has(base)) continue;
+      seen.add(base); out.push(r);
+      if (out.length === 4) break;
+    }
+    picked.set(l.id, out);
+    return out;
+  }
+
+  /* 레시피 상세 화면에 '이 기술 배우기' 강의 연결을 붙여요(app.js가 부름). */
+  window.lessonLinks = r => {
+    const reason = LEVELS.recipes[r.id];
+    const fit = lessons.filter(l => l.pick.reasons.includes(reason));
+    const strong = fit.filter(l => l.pick.title && new RegExp(l.pick.title).test(r.title));
+    const chosen = [...strong, ...fit.filter(l => !strong.includes(l))].slice(0, 2);
+    if (!chosen.length) return '';
+    return `<aside class="lesson-links"><b>베이킹 학교</b> 이 레시피 전에 보면 좋은 강의예요.
+      <span class="lesson-link-row">${chosen.map(l => `<button type="button" data-lesson="${l.id}">${LEVEL_NAME[l.level]} ${numberOf(l)}강 · ${esc(l.title)}</button>`).join('')}</span></aside>`;
+  };
+
+  function badgeRow() {
+    return `<ul class="school-badges" aria-label="수료 배지">${badges.map(b => {
+      const done = earned(b.level), list = byLevel(b.level), count = list.filter(l => passed(l.id)).length;
+      return `<li class="${done ? 'earned' : ''}"><span class="badge-icon" aria-hidden="true">${b.icon}</span>
+        <span><strong>${esc(b.name)}</strong><small>${done ? esc(b.text) : `퀴즈 통과 ${count} / ${list.length}`}</small></span></li>`;
+    }).join('')}</ul>`;
+  }
+
+  function listView() {
+    return `<div class="school-view">
+      <h2 id="panelTitle">베이킹 학교</h2>
+      <p class="school-lead">초급부터 고급까지 차근차근 배워요. 강의를 읽고 퀴즈 3문제 중 2문제 이상 맞히면 통과예요. 한 단계의 강의를 모두 통과하면 수료 배지를 받아요.</p>
+      ${badgeRow()}
+      ${[1, 2, 3].map(n => `<section class="school-level" aria-labelledby="schoolLevel${n}">
+        <h3 id="schoolLevel${n}" tabindex="-1">${levelTag(n)} ${LEVEL_NAME[n]} 강의 <small>${byLevel(n).length}강</small></h3>
+        <ol class="lesson-list">${byLevel(n).map((l, i) => {
+          const p = progress(l.id);
+          const state = passed(l.id) ? '<span class="lesson-state pass">통과</span>' : p.read ? '<span class="lesson-state read">읽음</span>' : '';
+          return `<li><button type="button" data-lesson="${l.id}"><span class="lesson-no">${i + 1}강</span><span class="lesson-text"><strong>${esc(l.title)}</strong><small>${esc(l.summary)}</small></span>${state}</button></li>`;
+        }).join('')}</ol></section>`).join('')}
+      <p class="hint">배움 기록은 이 브라우저에만 저장돼요. 다른 기기나 브라우저에서는 처음부터 보여요.</p>
+    </div>`;
+  }
+
+  function lessonView(l) {
+    const list = byLevel(l.level), i = list.indexOf(l), prev = list[i - 1], next = list[i + 1] || byLevel(l.level + 1)[0];
+    const best = progress(l.id).best;
+    const cards = recipesFor(l);
+    return `<div class="school-view lesson">
+      <button type="button" class="school-back" data-school-list="${l.level}">← 강의 목록</button>
+      <p class="lesson-kicker">${levelTag(l.level)} ${LEVEL_NAME[l.level]} ${i + 1}강${passed(l.id) ? ' · <b class="lesson-state pass">통과</b>' : ''}</p>
+      <h2 id="panelTitle">${esc(l.title)}</h2>
+      <p class="lesson-goal"><b>이번 강의 목표</b> ${esc(l.goal)}</p>
+      ${l.sections.map(s => `<h3>${esc(s.h)}</h3>${s.p.map(t => `<p>${esc(t)}</p>`).join('')}`).join('')}
+      <h3>자주 하는 실수</h3>
+      <ul class="lesson-mistakes">${l.mistakes.map(m => `<li><span class="mk-bad">${esc(m.m)}</span><span class="mk-fix">${esc(m.fix)}</span></li>`).join('')}</ul>
+      <h3 id="quizTitle">확인 퀴즈 <small>3문제 중 2문제 이상 맞히면 통과</small></h3>
+      <form class="lesson-quiz" id="lessonQuiz" aria-labelledby="quizTitle">
+        ${l.quiz.map((q, qi) => `<fieldset data-q="${qi}"><legend>${qi + 1}. ${esc(q.q)}</legend>
+          ${q.options.map((o, oi) => `<label><input type="radio" name="q${qi}" value="${oi}"><span>${esc(o)}</span></label>`).join('')}
+          <p class="quiz-why" hidden></p></fieldset>`).join('')}
+        <div class="quiz-actions"><button type="submit" class="m-primary">채점하기</button><span id="quizResult" role="status">${Number.isInteger(best) ? `지난 최고 기록: 3문제 중 ${best}문제` : ''}</span></div>
+      </form>
+      ${cards.length ? `<h3>이 기술로 만들어 볼 레시피</h3>
+      <ul class="lesson-recipes">${cards.map(r => `<li><button type="button" data-open="${esc(r.id)}"><span class="lr-cover">${recipeImage(r, false)}</span><span class="lr-text">${levelBadge(r)}<strong>${esc(r.title)}</strong><small>${esc(r.kindLabel)} · ${esc(r.device)} · 약 ${duration(r.minutes)}</small></span></button></li>`).join('')}</ul>` : ''}
+      <nav class="lesson-nav" aria-label="강의 이동">
+        ${prev ? `<button type="button" data-lesson="${prev.id}">← ${i}강 ${esc(prev.title)}</button>` : '<span></span>'}
+        ${next ? `<button type="button" data-lesson="${next.id}">${next.level !== l.level ? LEVEL_NAME[next.level] + ' 1강' : (i + 2) + '강'} ${esc(next.title)} →</button>` : ''}
+      </nav>
+    </div>`;
+  }
+
+  function openList(level) {
+    screen = { list: true }; activeRecipe = null;
+    show('베이킹 학교', listView());
+    if (level) {
+      const head = document.getElementById('schoolLevel' + level);
+      head?.focus({ preventScroll: true });
+      head?.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  function openLesson(id) {
+    const l = findLesson(id);
+    if (!l) return;
+    const p = progress(id);
+    if (!p.read) write(key(id), { ...p, read: 1 });
+    screen = { lesson: id }; activeRecipe = null;
+    show('베이킹 학교 · ' + LEVEL_NAME[l.level], lessonView(l));
+    $('#lessonQuiz').onsubmit = e => { e.preventDefault(); grade(l); };
+    renderHome();
+  }
+
+  function grade(l) {
+    const form = $('#lessonQuiz');
+    const answers = l.quiz.map((q, qi) => form.querySelector(`input[name="q${qi}"]:checked`));
+    if (answers.some(a => !a)) { message('세 문제 모두 답을 골라 주세요.'); return; }
+    let score = 0;
+    l.quiz.forEach((q, qi) => {
+      const ok = +answers[qi].value === q.answer;
+      if (ok) score++;
+      const box = form.querySelector(`[data-q="${qi}"]`);
+      box.classList.toggle('right', ok); box.classList.toggle('wrong', !ok);
+      const why = box.querySelector('.quiz-why');
+      why.hidden = false;
+      why.textContent = (ok ? '정답이에요. ' : `아쉬워요. 정답은 '${q.options[q.answer]}'예요. `) + q.why;
+    });
+    const before = earned(l.level);
+    const p = progress(l.id);
+    write(key(l.id), { ...p, read: 1, best: Math.max(p.best || 0, score) });
+    const pass = score >= PASS;
+    $('#quizResult').textContent = `3문제 중 ${score}문제 맞혔어요. ${pass ? '통과예요!' : '강의를 한 번 더 읽고 다시 풀어 보세요.'}`;
+    if (!before && earned(l.level)) {
+      const b = badges.find(x => x.level === l.level);
+      message(`${b.icon} ${b.name} 배지를 받았어요!`);
+    } else message(pass ? '퀴즈를 통과했어요.' : '다시 풀어 볼 수 있어요.');
+    renderHome();
+  }
+
+  function renderHome() {
+    const box = $('#schoolHome');
+    if (!box) return;
+    box.innerHTML = `<div class="school-home-copy">
+        <h2 id="schoolTitle">베이킹 학교</h2>
+        <p>계량부터 크루아상까지, 쉬운 강의와 퀴즈로 차근차근 배워요.</p>
+      </div>
+      <div class="school-steps">${[1, 2, 3].map(n => {
+        const list = byLevel(n), count = list.filter(l => passed(l.id)).length, b = badges.find(x => x.level === n);
+        return `<button type="button" class="school-step lv${n}" data-school-list="${n}">
+          <span class="step-top">${levelTag(n)}${earned(n) ? `<span class="badge-icon" aria-label="${esc(b.name)}">${b.icon}</span>` : ''}</span>
+          <strong>${LEVEL_NAME[n]} ${list.length}강</strong>
+          <small>${esc(list.slice(0, 2).map(l => l.title).join(', '))} 등</small>
+          <span class="step-bar" aria-hidden="true"><span style="width:${list.length ? Math.round(count / list.length * 100) : 0}%"></span></span>
+          <span class="step-count">통과 ${count} / ${list.length}</span>
+        </button>`;
+      }).join('')}</div>`;
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('button');
+    if (!el) return;
+    if (el.dataset.open) screen = null;
+    if (el.dataset.lesson) openLesson(el.dataset.lesson);
+    else if (el.dataset.schoolList !== undefined) openList(+el.dataset.schoolList || 0);
+  });
+  if ($('#school')) $('#school').onclick = () => openList(0);
+  panel.addEventListener('close', () => { screen = null; });
+  window.addEventListener('storage', e => {
+    if (e.storageArea !== localStorage || (e.key !== null && !e.key.startsWith('oven1.school.'))) return;
+    renderHome();
+    if (screen?.list && panel.open) { const y = panel.scrollTop; show('베이킹 학교', listView()); panel.scrollTop = y; }
+  });
+  renderHome();
+})();
 
 </script>
 <script>

@@ -38,6 +38,12 @@ const duration = m => [m>=60 && Math.floor(m/60)+'시간',Math.floor(m%60) && Ma
 const timeText = m => m==null ? '원문 확인' : duration(m);
 const approxTimeText = m => m==null ? '원문 확인' : '약 '+duration(m);
 const findRecipe = id => recipes.find(r=>r.id===id);
+/* 난이도: levels.js(build-levels.py가 만듦)의 이유 이름 -> 1 초급, 2 중급, 3 고급 */
+const LEVELS=window.RECIPE_LEVELS||{recipes:{},levelOf:{},reasons:{}};
+const LEVEL_NAME={1:'초급',2:'중급',3:'고급'};
+const levelOf=r=>LEVELS.levelOf[LEVELS.recipes[r.id]]||0;
+const levelReason=r=>LEVELS.reasons[LEVELS.recipes[r.id]]||'';
+const levelBadge=r=>{const n=levelOf(r);return n?`<span class="level-badge lv${n}"><span class="sr-only">난이도 </span>${LEVEL_NAME[n]}</span>`:'';};
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('oven1.'+key)) ?? fallback; }
   catch { return fallback; }
@@ -87,7 +93,7 @@ function rememberRecent(id){
   renderRecent();
 }
 let activeRecipe=null;
-const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),device=$('#device');
+const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),device=$('#device'),level=$('#level');
 all('.select select').forEach(node=>{
   node.insertAdjacentHTML('beforebegin','<span aria-hidden="true"></span>');
   node.onchange=render;
@@ -97,6 +103,7 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g,
   .replaceAll('달걀','계란').replaceAll('초콜릿','초코')
   .replaceAll('베이킹소다','식소다');
 function matches(r) {
+  if(level.value && levelOf(r)!==+level.value)return false;
   if((device.value && device.value!==r.device)||(filters.simpleOnly && r.ingredients.length>5))return false;
   if ((filters.favorites && !saved.has(r.id)) || (time.value && (r.minutes==null || r.minutes>+time.value))) return false;
   if ((region.value && region.value!==r.region) || (filters.category && r.kind!==filters.category) || (filters.fat && r.fat!==filters.fat)) return false;
@@ -109,7 +116,8 @@ const compare={
   default:()=>0,
   rating:(a,b)=>(b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0),
   length:(a,b)=>(a.minutes??Infinity)-(b.minutes??Infinity)||0,
-  simple:(a,b)=>a.ingredients.length-b.ingredients.length
+  simple:(a,b)=>a.ingredients.length-b.ingredients.length,
+  level:(a,b)=>levelOf(a)-levelOf(b)
 };
 const meta = r => `<div class="meta">
   <span class="rating" aria-label="${r.rating?'별점 '+r.rating:'평점 없음'}">${icon('star')}${r.rating?(Number.isInteger(r.rating)?r.rating.toFixed(1):r.rating):'평점 없음'}</span>
@@ -173,7 +181,7 @@ const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
 const card=r=>`<article class="card">
   <div class="card-cover">${recipeImage(r, false)}<span class="photo-tag" aria-hidden="true">${photoFor(r)?.ai?'AI 사진':'참고 사진'}</span></div>
   <div class="card-copy">
-    <p class="card-category">${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
+    <p class="card-category">${levelBadge(r)}${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
     <h3><button data-open="${r.id}">${esc(r.title)}</button></h3>
     <p class="card-description">${esc(r.description)}</p>
     <div class="card-stats">
@@ -192,7 +200,7 @@ function updateSaved(){
 const pageSize=24;
 let visibleLimit=pageSize,lastFilter='';
 function render(){
-  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,device.value]);
+  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,device.value,level.value]);
   if(signature!==lastFilter){visibleLimit=pageSize;lastFilter=signature;}
   const items=recipes.filter(matches).sort(compare[sort.value]);
   const hiddenCount=items.length-visibleLimit;
@@ -231,7 +239,7 @@ function render(){
 function reset(favorites){
   Object.assign(filters,{favorites,category:'',fat:'',simpleOnly:false});
   visibleLimit=pageSize;
-  time.value=region.value=device.value=query.value='';
+  time.value=region.value=device.value=level.value=query.value='';
   sort.value='default';
   render();
 }
@@ -402,6 +410,7 @@ function showRecipe(r){
       ${photoFigure(r)}
       <div>
         <div class="row"><h2 id="panelTitle">${esc(r.title)}</h2>${saveButton(r)}</div>
+        ${levelOf(r)?`<p class="level-line">${levelBadge(r)} <span>${esc(levelReason(r))}</span></p>`:''}
         ${meta(r)}
         <p>${esc(r.description)}</p>
         <div class="source">${esc(r.device)} · ${esc(r.region)}${reviewText}</div>
@@ -436,6 +445,7 @@ function showRecipe(r){
     <p class="hint">${r.catalog ? (r.methodMode==='source-rewrite' ? `원문 작업 순서를 초보자가 따라가기 쉽게 다시 썼어요. 참고: ${ext(r.url,"레시피 원문")}` : `초보자용 작업 가이드와 원문에서 확인한 단계를 함께 담았어요. 레시피마다 다른 틀 규격·분량·휴지 조건은 ${ext(r.url,"레시피 원문")}을 우선하세요.`) : "열선과 틀 사이에 여유를 두고, 종이호일만 넣어 예열하지 마세요. 타이머는 완료가 아니라 상태를 확인할 시점을 알려줘요."}</p>
     ${methodView(r)}
     ${coreNotes[r.id] ? `<aside class="core-check"><b>익힘·식힘 확인</b> ${esc(coreNotes[r.id])}</aside>` : ""}
+    ${window.lessonLinks?.(r)||''}
     <aside><b>한 스푼 팁</b> ${esc(r.tip)} ${r.flourGuide?ext(r.flourGuide,'밀가루 대체 가이드'):''}</aside>
     <h3 id="notesTitle" tabindex="-1"><label for="note">나의 베이킹 기록</label></h3>
     <textarea id="note" maxlength="2000" placeholder="우리 집 기기에서 잘 구워진 온도와 시간을 기록하세요."></textarea>
