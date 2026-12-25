@@ -1131,6 +1131,16 @@ dialog:has(.school-view){width:min(820px,94vw)}
 .lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px dashed #f3dbe3}
 .lesson-nav button{font-size:15px;font-weight:700;color:var(--accent);padding:8px 0;min-height:44px;text-align:left}
 .lesson-nav button:last-child{text-align:right}
+.lesson-steps .steps-lead{font-size:15px;color:var(--muted);margin:0 0 12px}
+.lesson-steps h4{margin:16px 0 8px;font-size:17px;color:var(--ink)}
+#content .lesson-steps ol{list-style:decimal;padding-left:26px;margin:0 0 14px;display:grid;gap:8px;counter-reset:none}
+#content .lesson-steps li{margin:0;padding:12px 14px;border-radius:14px;background:#fff7f9;counter-increment:none;position:static}
+#content .lesson-steps li::before{content:none}
+#content .lesson-steps li::marker{color:var(--accent);font-weight:800;font-size:16px}
+#content .lesson-steps .step-do{margin:0 0 2px;color:var(--ink)}
+#content .lesson-steps .step-how{margin:0 0 6px;color:var(--ink)}
+#content .lesson-steps .step-check{margin:0;font-size:15px;color:#1f5446}
+.step-check span{display:inline-block;background:var(--mint-soft);color:var(--mint-ink);font-weight:750;font-size:13px;padding:1px 8px;border-radius:999px;margin-right:5px}
 @media(max-width:860px){
   .school-home{grid-template-columns:1fr}
 }
@@ -1141,6 +1151,9 @@ dialog:has(.school-view){width:min(820px,94vw)}
   .lesson-recipes{grid-template-columns:1fr}
   .lesson-nav{flex-direction:column}
   .lesson-nav button:last-child{text-align:left}
+  .lesson-steps h4{margin:14px 0 6px}
+  #content .lesson-steps ol{padding-left:24px}
+  #content .lesson-steps li{padding:10px 12px}
 }
 @media print{.school-home,.lesson-links{display:none!important}}
 #content .lesson-list li,#content .lesson-recipes li,#content .lesson-mistakes li,#content .school-badges li{padding-left:0}

@@ -29,7 +29,7 @@
 | `dist/assets/recipe-photos/` | 카드 실물 사진 43장과 대표 실물 사진 1장 |
 | `PHOTO-CREDITS.md` | 사진 출처와 라이선스 목록 |
 | `build-levels.py` → `dist/levels.js`, `V4-recipe-levels.csv` | 레시피 난이도(초급·중급·고급)와 이유. 사람이 다시 본 값은 스크립트의 `OVERRIDES`에 적어요 |
-| `dist/lessons.js` | 베이킹 학교 강의 20개(초급 10·중급 6·고급 4) 글, 퀴즈, 연결 레시피 조건 |
+| `dist/lessons.js` | 베이킹 학교 강의 40개(초급 20·중급 12·고급 8) 글, 퀴즈, 연결 레시피 조건. 모든 강의에 준비·작업·마무리로 나눈 작업 순서(`steps`)가 들어 있어요 |
 | `dist/school.js` | 베이킹 학교 화면, 퀴즈 채점, 수료 배지. 배움 기록은 `oven1.school.<강의 id>`에 저장 |
 
 레시피나 강의를 고친 뒤에는 `python3 build-levels.py` → `python3 build-pwa.py` → `python3 verify.py` → `python3 build-preview.py` 순서로 실행하세요.

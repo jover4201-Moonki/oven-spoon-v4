@@ -77,7 +77,7 @@
   const section = $('#members');
   if (!section) return;
   const grid = $('#memberCards'), more = $('#moreMembers'), countEl = $('#memberCount');
-  let rows = [], limit = PAGE, onlyMine = false, loaded = false, loading = null;
+  let rows = [], limit = PAGE, onlyMine = false, loaded = false, loading = null, loadFailed = false, onlineRetry = false;
 
   function renderAccount() {
     const box = $('#memberAccount');
@@ -130,13 +130,25 @@
           .select('id,user_id,author_name,title,category,device,minutes,temp,summary,ingredients,steps,photos,hidden,created_at,updated_at')
           .order('created_at', {ascending: false}).limit(300);
         if (error) throw error;
-        rows = data || []; loaded = true; renderAccount(); renderList();
+        rows = data || []; loaded = true; loadFailed = false; renderAccount(); renderList();
       } catch (e) {
+        loadFailed = true;
         grid.innerHTML = `<p class="rv-off">회원 레시피를 불러오지 못했어요. ${esc(errText(e))}</p>`;
-      } finally { loading = null; }
+      } finally {
+        loading = null;
+        const retry = loadFailed && onlineRetry;
+        onlineRetry = false;
+        if (retry) load();
+      }
     })();
     return loading;
   }
+
+  // 다시 연결되면 실패했거나 진행 중이던 요청이 끝난 뒤 한 번만 다시 불러와요
+  window.addEventListener('online', () => {
+    if (loading) { onlineRetry = true; return; }
+    if (loadFailed) load();
+  });
 
   // 화면 가까이 오면 불러와요
   if ('IntersectionObserver' in window) {

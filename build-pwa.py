@@ -16,6 +16,7 @@ version = digest.hexdigest()[:12]
 # 나머지는 페이지가 'WARM_PHOTOS'를 보내면 뒤에서 조금씩 받아 따로 저장해요(오프라인용).
 photo_dir = 'assets/recipe-photos/'
 photos = [n for n in files if n.startswith(photo_dir) and n != photo_dir + 'hero.webp']
+photo_hashes = {n: hashlib.sha256((dist / n).read_bytes()).hexdigest()[:12] for n in photos}
 precache = ['./'] + [n for n in files if n not in photos]
 sw = f"""'use strict';
 // 자동 생성 파일: build-pwa.py가 만듭니다. 직접 고치지 마세요.
@@ -23,7 +24,9 @@ const VERSION = '{version}';
 const CACHE = 'oven-spoon-' + VERSION;
 const PRECACHE = {json.dumps(precache, ensure_ascii=False, indent=0)};
 const PHOTO_CACHE = 'oven-spoon-photos';
-const PHOTOS = {json.dumps(photos, ensure_ascii=False, indent=0)};
+const PHOTOS = {json.dumps(photo_hashes, ensure_ascii=False, indent=0)};
+const photoMap = new Map(Object.entries(PHOTOS).map(([name, hash]) => [new URL(name, self.location).href, hash]));
+const baseUrl = url => url.split('?')[0];
 
 self.addEventListener('install', event => {{
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE.map(url => new Request(url, {{cache: 'reload'}})))));
@@ -37,16 +40,54 @@ self.addEventListener('activate', event => {{
   }})());
 }});
 
+// 사진을 새 열쇠로 저장한 뒤에만 같은 경로의 옛 항목을 지워요
+async function savePhoto(cache, response, base, key) {{
+  await cache.put(key, response.clone());
+  for (const request of await cache.keys()) if (request.url !== key && baseUrl(request.url) === base) await cache.delete(request);
+}}
+
 async function warmPhotos() {{
   const cache = await caches.open(PHOTO_CACHE);
-  const wanted = new Set(PHOTOS.map(name => new URL(name, self.location).href));
-  for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request);
+  for (const request of await cache.keys()) if (!photoMap.has(baseUrl(request.url))) await cache.delete(request);
   const missing = [];
-  for (const url of wanted) if (!(await cache.match(url))) missing.push(url);
+  for (const [url, hash] of photoMap) {{
+    const key = `${{url}}?h=${{hash}}`;
+    if (!(await cache.match(key))) missing.push([url, key]);
+  }}
   for (let i = 0; i < missing.length; i += 6) {{
-    await Promise.all(missing.slice(i, i + 6).map(async url => {{
-      try {{ const response = await fetch(url); if (response.ok) await cache.put(url, response); }} catch (error) {{}}
+    await Promise.all(missing.slice(i, i + 6).map(async ([url, key]) => {{
+      try {{
+        const response = await fetch(url, {{cache: 'no-cache'}});
+        if (response.ok) await savePhoto(cache, response, url, key);
+      }} catch (error) {{}}
     }}));
+  }}
+}}
+
+async function handlePhoto(request, url) {{
+  const cache = await caches.open(PHOTO_CACHE);
+  const base = url.origin + url.pathname;
+  const hash = photoMap.get(base);
+  const key = hash ? `${{base}}?h=${{hash}}` : '';
+  if (key) {{
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }}
+  try {{
+    const response = await fetch(request, {{cache: 'no-cache'}});
+    if (response.ok) {{
+      if (key) await savePhoto(cache, response, base, key).catch(() => {{}});
+      return response;
+    }}
+    const old = await cache.match(base, {{ignoreSearch: true}});
+    if (old) return old;
+    return response;
+  }} catch (error) {{
+    const old = await cache.match(base, {{ignoreSearch: true}});
+    if (old) return old;
+    if (request.mode === 'navigate') return Response.error();
+    // 첫 방문 때 브라우저가 따로 저장해 둔 사진이라도 보여 줘요
+    return fetch(request, {{cache: 'force-cache'}});
   }}
 }}
 
@@ -68,13 +109,12 @@ self.addEventListener('fetch', event => {{
       const page = await cache.match('index.html') || await cache.match('./');
       if (page) return page;
     }}
-    const isPhoto = url.pathname.includes('/assets/recipe-photos/');
-    const photoCache = isPhoto ? await caches.open(PHOTO_CACHE) : null;
-    const hit = await cache.match(request, {{ignoreSearch: true}}) || (photoCache && await photoCache.match(request, {{ignoreSearch: true}}));
+    const hit = await cache.match(request, {{ignoreSearch: true}});
     if (hit) return hit;
+    if (url.pathname.includes('/assets/recipe-photos/')) return handlePhoto(request, url);
     try {{
       const response = await fetch(request);
-      if (response.ok && response.type === 'basic') (photoCache || cache).put(request, response.clone());
+      if (response.ok && response.type === 'basic') cache.put(request, response.clone());
       return response;
     }} catch (error) {{
       if (request.mode === 'navigate') return Response.error();
