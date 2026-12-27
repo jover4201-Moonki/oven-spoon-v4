@@ -93,7 +93,7 @@ function rememberRecent(id){
   renderRecent();
 }
 let activeRecipe=null;
-const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),device=$('#device'),level=$('#level');
+const query=$('#query'),time=$('#time'),region=$('#region'),sort=$('#sort'),level=$('#level');
 all('.select select').forEach(node=>{
   node.insertAdjacentHTML('beforebegin','<span aria-hidden="true"></span>');
   node.onchange=render;
@@ -104,7 +104,7 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g,
   .replaceAll('베이킹소다','식소다');
 function matches(r) {
   if(level.value && levelOf(r)!==+level.value)return false;
-  if((device.value && device.value!==r.device)||(filters.simpleOnly && r.ingredients.length>5))return false;
+  if(filters.simpleOnly && r.ingredients.length>5)return false;
   if ((filters.favorites && !saved.has(r.id)) || (time.value && (r.minutes==null || r.minutes>+time.value))) return false;
   if ((region.value && region.value!==r.region) || (filters.category && r.kind!==filters.category) || (filters.fat && r.fat!==filters.fat)) return false;
   const haystack=normalize([r.title,r.category,r.kindLabel,r.fat,r.device,r.source,r.region,r.temp,r.author,...(r.aliases||[]),...r.tools,...r.ingredients.map(i=>i.name)].join(' '))
@@ -200,7 +200,7 @@ function updateSaved(){
 const pageSize=24;
 let visibleLimit=pageSize,lastFilter='';
 function render(){
-  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,device.value,level.value]);
+  const signature=JSON.stringify([filters,query.value,time.value,region.value,sort.value,level.value]);
   if(signature!==lastFilter){visibleLimit=pageSize;lastFilter=signature;}
   const items=recipes.filter(matches).sort(compare[sort.value]);
   const hiddenCount=items.length-visibleLimit;
@@ -239,7 +239,7 @@ function render(){
 function reset(favorites){
   Object.assign(filters,{favorites,category:'',fat:'',simpleOnly:false});
   visibleLimit=pageSize;
-  time.value=region.value=device.value=level.value=query.value='';
+  time.value=region.value=level.value=query.value='';
   sort.value='default';
   render();
 }
@@ -404,7 +404,7 @@ function showRecipe(r){
   const fail=()=>message('이 브라우저에서는 기록을 저장할 수 없어요.');
   const persist=()=>{if(!write(prepKey(r.id),{scale:state.scale,checked:state.checked}))fail();};
   let lastNote=state.note, editedHere=false;
-  const reviewText=r.reviews?` · ${esc(r.reviewLabel||'평가')} ${r.reviews.toLocaleString('ko-KR')}개`:'';
+  const reviewText=r.reviews?` · ${esc(r.reviewLabel||'평가')} ${r.reviews.toLocaleString('ko-KR')}개`:'';const airHint=r.airBasis?({계산:`원문의 오븐 값(${esc(r.ovenOriginal)})을 비교해 계산한 값이에요. 직접 구워 본 값이 아니니 확인 시간을 꼭 지켜 주세요.`,추정:'원문에 굽는 시간이 없어 비슷한 레시피와 비교해 추정한 값이에요. 확인 시간을 꼭 지켜 주세요.',후기:`원문 후기에 나온 에어프라이어 값이에요. 원래 오븐 값은 ${esc(r.ovenOriginal)}이에요. 기기마다 다르니 색을 보며 구워 주세요.`,원문:'원문에 적힌 에어프라이어 값이에요. 기기마다 다르니 색을 보며 구워 주세요.'}[r.airBasis]||''):(r.catalog?"원문 참고값이며 16L 기기의 실측값이 아니에요. 여러 온도가 있으면 예열·굽기 구분과 각 구간을 원문에서 확인하세요.":"한 판 기준의 원문 참고값으로, 16L 모델별 실측값은 아니에요. 여러 판이나 완전 냉각에는 시간이 더 걸려요.");
   show('레시피 · '+r.kindLabel,`
     <div class="summary">
       ${photoFigure(r)}
@@ -426,11 +426,11 @@ function showRecipe(r){
       <h3 id="bakeTitle">굽기 전에 확인</h3>
       <dl>
         <div><dt>전체 예상</dt><dd>${approxTimeText(r.minutes)}</dd></div>
-        <div><dt>${r.catalog?"원문 조리 시간":"굽는 시간"}</dt><dd>${esc(r.bakeDisplay||r.bake)}</dd></div>
-        <div><dt>${r.catalog?"원문 온도":"온도"}</dt><dd>${esc(r.tempDisplay||r.temp)}</dd></div>
+        <div><dt>${r.catalog&&!r.airBasis?"원문 조리 시간":"굽는 시간"}</dt><dd>${esc(r.bakeDisplay||r.bake)}</dd></div>
+        <div><dt>${r.catalog&&!r.airBasis?"원문 온도":"온도"}</dt><dd>${esc(r.tempDisplay||r.temp)}</dd></div>
       </dl>
-      <p><strong>${r.catalog?"기기 확인:":"첫 확인:"}</strong> ${esc(r.firstCheck)}</p>
-      <p class="hint">${r.catalog?"원문 참고값이며 16L 기기의 실측값이 아니에요. 여러 온도가 있으면 예열·굽기 구분과 각 구간을 원문에서 확인하세요.":"한 판 기준의 원문 참고값으로, 16L 모델별 실측값은 아니에요. 여러 판이나 완전 냉각에는 시간이 더 걸려요."}</p>
+      <p><strong>${r.catalog&&!r.airBasis?"기기 확인:":"첫 확인:"}</strong> ${esc(r.firstCheck)}</p>
+      <p class="hint">${airHint}</p>${r.airCaution?`<p class="air-caution"><strong>주의</strong> ${esc(r.airCaution)}. 처음에는 적은 양만 구워 보세요.</p>`:''}
     </section>
     <p class="tools"><strong>준비 도구</strong> ${r.tools.map(esc).join(' · ')}</p>
     <div class="row ingredients"><h3 id="ingredientTitle" tabindex="-1">재료 <span id="portion"></span></h3>
@@ -446,7 +446,7 @@ function showRecipe(r){
     ${methodView(r)}
     ${coreNotes[r.id] ? `<aside class="core-check"><b>익힘·식힘 확인</b> ${esc(coreNotes[r.id])}</aside>` : ""}
     ${window.lessonLinks?.(r)||''}
-    <aside><b>한 스푼 팁</b> ${esc(r.tip)} ${r.flourGuide?ext(r.flourGuide,'밀가루 대체 가이드'):''}</aside>
+    <aside><b>베이킹 팁</b> ${esc(r.tip)} ${r.flourGuide?ext(r.flourGuide,'밀가루 대체 가이드'):''}</aside>
     <h3 id="notesTitle" tabindex="-1"><label for="note">나의 베이킹 기록</label></h3>
     <textarea id="note" maxlength="2000" placeholder="우리 집 기기에서 잘 구워진 온도와 시간을 기록하세요."></textarea>
     <div id="noteConflict" class="note-conflict" role="alert" hidden>

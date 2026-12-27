@@ -1,5 +1,5 @@
 'use strict';
-// 오븐 한 스푼 앱 설치(PWA): 서비스 워커 등록, 설치 안내, 업데이트 안내, 오프라인 알림.
+// 에프 베이킹 앱 설치(PWA): 서비스 워커 등록, 설치 안내, 업데이트 안내, 오프라인 알림.
 (() => {
   if (location.protocol === 'file:') return;
   const say = text => (typeof message === 'function' ? message(text) : null);

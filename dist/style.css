@@ -1168,3 +1168,5 @@ dialog:has(.school-view){width:min(820px,94vw)}
   .school-step strong{font-size:16px}
   .step-count{font-size:12px}
 }
+
+.air-caution,#content .air-caution{background:#ffe8d2;color:#4a2e20;border-radius:12px;padding:10px 14px}

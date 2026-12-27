@@ -9,7 +9,7 @@
   const MAX_PHOTOS = 5, MAX_BYTES = 2 * 1024 * 1024, MAX_INPUT = 20 * 1024 * 1024, MAX_SIDE = 1600;
   const PAGE = 12;
   const CATS = {bread: '빵', cookies: '쿠키', muffins: '머핀', cakes: '케이크·브라우니', toast: '토스트·러스크', etc: '기타'};
-  const DEVICES = ['에어프라이어', '오븐', '둘 다'];
+  const DEVICES = ['에어프라이어'];
   const REPORTS = {spam: '광고·도배', copy: '남의 글·사진을 베낌', rude: '욕설·불쾌한 내용', private: '개인정보가 보여요', unsafe: '위험한 방법', etc: '기타'};
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -265,7 +265,7 @@
         <label><span>레시피 이름 <small>(2~60자)</small></span><input name="title" maxlength="60" required value="${esc(r.title)}" placeholder="예: 에어프라이어 우유 식빵"></label>
         <div class="m-row">
           <label><span>분류</span><select name="category" required><option value="">골라 주세요</option>${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${r.category === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-          <label><span>굽는 기기 <small>(선택)</small></span><select name="device"><option value="">고르지 않음</option>${DEVICES.map(d => `<option ${r.device === d ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
+          <label><span>굽는 기기 <small>(선택)</small></span><select name="device"><option value="">고르지 않음</option>${[...DEVICES, ...(r.device === '오븐' || r.device === '둘 다' ? [r.device] : [])].map(d => `<option ${r.device === d ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
           <label><span>전체 시간(분) <small>(선택)</small></span><input name="minutes" type="number" min="1" max="1440" inputmode="numeric" value="${esc(r.minutes ?? '')}" placeholder="예: 40"></label>
           <label><span>온도 <small>(선택)</small></span><input name="temp" maxlength="30" value="${esc(r.temp)}" placeholder="예: 160℃ 15분"></label>
         </div>
@@ -365,7 +365,7 @@
         ${info.length ? `<dl class="m-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
         <h3>재료</h3><ul class="m-ing">${r.ingredients.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <h3>만드는 순서</h3><ol class="m-steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-        <p class="m-hint">회원이 직접 올린 레시피예요. 오븐 한 스푼이 확인한 배합이 아니니, 처음에는 조금만 만들어 보세요.</p>
+        <p class="m-hint">회원이 직접 올린 레시피예요. 에프 베이킹이 확인한 배합이 아니니, 처음에는 조금만 만들어 보세요.</p>
         <div class="m-actions">
           <button type="button" class="pill" data-share>링크 복사</button>
           ${mineNow ? `<button type="button" class="pill" data-edit>고치기</button><button type="button" class="pill m-danger" data-del>지우기</button>`

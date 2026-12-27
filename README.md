@@ -1,4 +1,4 @@
-# 오븐 한 스푼 | 빵과 과자 만들기 V3
+# 에프 베이킹 | 빵과 과자 만들기 V3
 
 홈페이지: https://jover4201-moonki.github.io/oven-spoon-v4/
 
