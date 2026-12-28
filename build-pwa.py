@@ -106,6 +106,8 @@ self.addEventListener('fetch', event => {{
   event.respondWith((async () => {{
     const cache = await caches.open(CACHE);
     if (request.mode === 'navigate') {{
+      const privacy = url.pathname.endsWith('/privacy.html') && await cache.match('privacy.html');
+      if (privacy) return privacy;
       const page = await cache.match('index.html') || await cache.match('./');
       if (page) return page;
     }}

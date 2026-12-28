@@ -1,6 +1,6 @@
 'use strict';
 // 자동 생성 파일: build-pwa.py가 만듭니다. 직접 고치지 마세요.
-const VERSION = 'bf73e18e07f6';
+const VERSION = '59bd4b4ebe2a';
 const CACHE = 'oven-spoon-' + VERSION;
 const PRECACHE = [
 "./",
@@ -25,6 +25,7 @@ const PRECACHE = [
 "manifest.webmanifest",
 "members.js",
 "photos.js",
+"privacy.html",
 "pwa.js",
 "recipes.js",
 "reviews-config.js",
@@ -294,6 +295,8 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (request.mode === 'navigate') {
+      const privacy = url.pathname.endsWith('/privacy.html') && await cache.match('privacy.html');
+      if (privacy) return privacy;
       const page = await cache.match('index.html') || await cache.match('./');
       if (page) return page;
     }

@@ -55,3 +55,33 @@
 ## 꼭 지킬 것
 - secret·service_role 키는 저장소에 절대 넣지 마세요. 사이트에는 publishable 키만 들어가요.
 - 무료 요금제 한도(https://supabase.com/pricing 기준 DB 500MB, 파일 1GB, 월 활성 회원 5만 명)를 넘으면 유료가 필요할 수 있어요. 사진을 줄여 올리므로 1장 약 0.2~0.5MB예요.
+
+---
+
+# 간편 회원가입(카카오톡·네이버·구글) 켜는 방법
+
+사이트 코드는 `dist/members.js`에 들어 있어요. 세 곳 모두 Supabase의 **Custom OAuth/OIDC Provider**(무료 요금제 3개까지)로 연결해요. 이메일은 받지 않아요. 이메일을 받으면 같은 이메일의 다른 계정과 저절로 합쳐질 수 있는데, 지금은 이메일 가입 때 주소 확인을 하지 않아서 위험해요.
+
+**돌아올 주소(Callback / Redirect URI, 세 곳 모두 같아요):** `https://vbygqrjvvmnvzeyrnpqs.supabase.co/auth/v1/callback`
+
+| 곳 | 등록하는 곳 | Supabase Identifier | Issuer URL | Scopes |
+|---|---|---|---|---|
+| 카카오톡 | https://developers.kakao.com | `custom:kakao` | `https://kauth.kakao.com` | `openid` |
+| 네이버 | https://developers.naver.com | `custom:naver` | `https://nid.naver.com` | `openid` |
+| 구글 | https://console.cloud.google.com | `custom:google` | `https://accounts.google.com` | `openid` |
+
+1. 각 곳에 앱을 등록하고 돌아올 주소를 넣은 뒤 Client ID와 Client Secret을 받아요. 카카오는 카카오 로그인과 **OpenID Connect**를 켜고, 동의항목은 켜지 않아요(닉네임은 우리가 직접 받아요). REST API 키를 Client ID로 써요.
+2. Supabase **Authentication > Sign In / Providers > New Provider > Auto-discovery (OIDC)**에 위 표대로 넣어요. **이메일 없이도 가입 허용(email optional)**을 꼭 켜요.
+3. **Authentication > URL Configuration**의 Redirect URLs에 `https://jover4201-moonki.github.io/oven-spoon-v4/`와 `https://jover4201-moonki.github.io/oven-spoon-v4/index.html`이 있어야 해요.
+4. 등록을 마친 곳만 `dist/reviews-config.js`의 `social`에 `custom:kakao`처럼 넣어요. 비워 두면 버튼이 안 보여요.
+5. 실제 계정으로 가입, 로그아웃, 다시 로그인, 탈퇴를 확인한 뒤 공개해요.
+
+- **Client Secret은 Supabase 화면에만 넣어요.** 이 저장소, 대화, 메모에는 절대 쓰지 않아요.
+- 구글은 앱을 공개 상태(Publish app)로, 네이버는 검수를 통과해야 모든 사람이 쓸 수 있어요(네이버 검수 조건은 등록할 때 화면에서 확인).
+- 닉네임은 `user_metadata.oven_nickname`에 따로 저장해요. 로그인할 때마다 카카오·네이버·구글의 이름(실명일 수 있음)이 `user_metadata`에 덮어써지므로 그 이름은 화면에 쓰지 않아요.
+
+## 공개 순서와 검수 준비 (2026-12-28 조사)
+
+1. 홈페이지를 카카오톡 가입과 개인정보처리방침까지 넣어 먼저 공개해요(시행일 넣기, Redirect URLs에 공개 주소 넣기). 구글은 공개된 홈페이지와 방침 주소가 필요하고, 네이버도 검수자가 볼 수 있는 주소가 있는 편이 좋아요.
+2. 구글: 방침 주소를 넣고 앱 게시. `openid`만 쓰면 앱 검수는 의무가 아니에요. 이름과 로고를 보이려면 브랜드 확인이 필요한데, 내 소유 도메인이 필요해서 `github.io`로는 어려울 수 있어요(추정). 근거: https://support.google.com/cloud/answer/13463073 , https://support.google.com/cloud/answer/15549049
+3. 네이버: 로고 등록 → `네이버 로그인 검수상태`에서 신청. 가입 과정을 처음부터 끝까지 캡처해서 한 장으로 묶어요. 제공 정보는 하나도 고르지 않아요. 비공식 자료로만 확인했으니 신청 화면의 안내를 먼저 봐요. 근거: https://imweb.me/faq/71732 , https://github.com/Twin-Fang/elum/issues/379

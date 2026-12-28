@@ -1170,3 +1170,27 @@ dialog:has(.school-view){width:min(820px,94vw)}
 }
 
 .air-caution,#content .air-caution{background:#ffe8d2;color:#4a2e20;border-radius:12px;padding:10px 14px}
+/* 간편 가입 버튼과 머리말 로그인 버튼 */
+.m-social{display:grid;gap:10px;margin:0 0 4px}
+.m-soc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:700;line-height:1;white-space:nowrap}
+.m-soc svg{width:20px;height:20px;flex:none}
+.m-soc:disabled{opacity:.6}
+.m-soc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.m-soc-kakao,.m-soc-kakao:hover{background:#fee500;color:#191600}
+.m-soc-naver,.m-soc-naver:hover{background:#03a94d;color:#fff}
+.m-soc-google,.m-soc-google:hover{background:#fff;color:#1f1f1f;border:1.5px solid #747775}
+.m-or{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--muted);font-size:14px}
+.m-or::before,.m-or::after{content:"";flex:1;height:1px;background:#e2d3c1}
+.head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;justify-self:end}
+#headerAccount{display:inline-block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:1440px){#headerAccount{max-width:180px}}
+#headerAccount[hidden]{display:none}
+.head-actions .pill{white-space:nowrap}
+@media(max-width:1380px){#favorites .icon{display:none}}
+@media(max-width:1270px){
+  header{height:auto;display:flex;justify-content:space-between;flex-wrap:wrap;padding:13px 0;row-gap:4px}
+  nav{order:3;width:100%;justify-content:space-between;gap:12px}
+}
+@media(max-width:430px){#headerAccount{max-width:76px;padding-left:11px;padding-right:11px}header{column-gap:8px}.head-actions{gap:6px}}
+footer.site-footer .ft-links a{display:inline-flex;align-items:center;grid-area:auto;position:static;width:auto;height:auto;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;white-space:nowrap;font-size:14px;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.m-check a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}

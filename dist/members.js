@@ -19,6 +19,10 @@
   const lines = t => String(t || '').split('\n').map(s => s.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, '').trim()).filter(Boolean);
   const dateText = iso => new Date(iso).toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'});
   const SHARE = 'member-';
+  // 소셜 로그인: 설정값이 맞는 곳만, http(s)에서만 보여요
+  const SOCIAL = location.protocol === 'http:' || location.protocol === 'https:'
+    ? [['kakao', '카카오톡으로'], ['naver', '네이버로'], ['google', '구글로']].filter(([key]) => typeof cfg.social?.[key] === 'string' && /^(custom:)?[a-z0-9:-]{2,50}$/.test(cfg.social[key]))
+    : [];
   const errText = e => {
     const m = String(e?.message || e?.code || e || '');
     const map = [
@@ -34,6 +38,7 @@
       [/Password should|weak_password/i, '비밀번호가 너무 쉬워요. 8자 이상으로 숫자와 글자를 섞어 주세요.'],
       [/rate limit|too many|429/i, '시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.'],
       [/signup.*disabled|Signups not allowed/i, '지금은 회원가입을 잠시 막아 두었어요.'],
+      [/provider is not enabled|Unsupported provider|custom_provider_not_found/i, '이 로그인 방법은 아직 준비하고 있어요. 다른 방법으로 해 주세요.'],
       [/invalid.*email|email_address_invalid/i, '이메일 주소를 다시 확인해 주세요.'],
       [/exceeded|maximum allowed size|Payload too large|413/i, '사진이 너무 커요. 다른 사진을 골라 주세요.'],
       [/row-level security|violates|policy/i, '사진을 더 올릴 수 없어요. 한 사람당 사진은 100장까지예요.'],
@@ -50,7 +55,7 @@
     if (!clientPromise) clientPromise = new Promise((resolve, reject) => {
       const go = () => {
         try {
-          const sb = window.supabase.createClient(base, cfg.key, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'oven-spoon.member-auth'}});
+          const sb = window.supabase.createClient(base, cfg.key, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'oven-spoon.member-auth'}});
           sb.auth.onAuthStateChange((_event, session) => { user = session?.user || null; renderAccount(); });
           resolve(sb);
         } catch (e) { reject(e); }
@@ -65,7 +70,16 @@
     return clientPromise;
   }
   let user = null;
-  const nick = () => String(user?.user_metadata?.nickname || '').trim() || '이름 없는 제빵사';
+  // 소셜 계정은 제공자 프로필(실제 이름 등)을 쓰지 않고 우리가 받은 닉네임만 보여요
+  const isSocial = u => !!u?.app_metadata?.provider && u.app_metadata.provider !== 'email';
+  const nick = () => {
+    const m = user?.user_metadata;
+    const own = String(m?.oven_nickname || '').trim();
+    if (own) return own;
+    if (!isSocial(user)) return String(m?.nickname || '').trim() || '이름 없는 제빵사';
+    return '이름 없는 제빵사';
+  };
+  const needsProfile = u => isSocial(u) && !String(u?.user_metadata?.oven_nickname || '').trim();
   async function currentUser() {
     const sb = await client();
     const {data} = await sb.auth.getSession();
@@ -80,15 +94,35 @@
   let rows = [], limit = PAGE, onlyMine = false, loaded = false, loading = null, loadFailed = false, onlineRetry = false;
 
   function renderAccount() {
+    const hb = $('#headerAccount');
+    if (hb) {
+      hb.hidden = !ready;
+      if (ready) {
+        // 로그인하면 닉네임을 보여요. 닉네임이 아직 없으면 할 일을 알려요
+        const m = user?.user_metadata, named = user && !needsProfile(user) && (m?.oven_nickname || m?.nickname);
+        hb.textContent = !user ? '로그인' : named ? `${nick()}님` : needsProfile(user) ? '가입 마치기' : '내 계정';
+        if (named) { hb.title = `${nick()}님의 내 계정`; hb.setAttribute('aria-label', hb.title); }
+        else { hb.removeAttribute('title'); hb.removeAttribute('aria-label'); }
+        hb.dataset.m = user ? 'account' : 'login';
+      }
+    }
     const box = $('#memberAccount');
     if (!box) return;
     if (!ready) { box.innerHTML = ''; return; }
-    box.innerHTML = user
-      ? `<span><b>${esc(nick())}</b>님으로 로그인했어요</span>
+    if (!user) {
+      box.innerHTML = `<button type="button" class="text-button" data-m="login">로그인 · 회원가입</button>`;
+      return;
+    }
+    if (needsProfile(user)) {
+      box.innerHTML = `<span>닉네임을 정하면 가입이 끝나요</span>
+         <button type="button" class="text-button" data-m="profile">가입 마치기</button>
+         <button type="button" class="text-button" data-m="logout">로그아웃</button>`;
+      return;
+    }
+    box.innerHTML = `<span><b>${esc(nick())}</b>님으로 로그인했어요</span>
          <button type="button" class="text-button" data-m="mine" aria-pressed="${onlyMine}">내 레시피만</button>
          <button type="button" class="text-button" data-m="account">내 계정</button>
-         <button type="button" class="text-button" data-m="logout">로그아웃</button>`
-      : `<button type="button" class="text-button" data-m="login">로그인 · 회원가입</button>`;
+         <button type="button" class="text-button" data-m="logout">로그아웃</button>`;
   }
 
   const card = r => {
@@ -149,6 +183,8 @@
     if (loading) { onlineRetry = true; return; }
     if (loadFailed) load();
   });
+  // 뒤로 가기로 돌아오면(bfcache) 소셜 버튼을 다시 살려요(한 번만 등록)
+  window.addEventListener('pageshow', () => document.querySelectorAll('.m-soc').forEach(b => { b.disabled = false; }));
 
   // 화면 가까이 오면 불러와요
   if ('IntersectionObserver' in window) {
@@ -156,28 +192,71 @@
     io.observe(section);
   } else load();
   renderAccount();
+  // 저장된 로그인 세션이 있을 때만 먼저 확인해요(없으면 supabase.js를 미리 받지 않아요)
+  let hasSavedAuth = false;
+  try { hasSavedAuth = !!localStorage.getItem('oven-spoon.member-auth'); } catch {}
+  if (hasSavedAuth) currentUser().then(renderAccount).catch(() => {});
 
   // ---- 큰 창(#panel)을 같이 써요 ----
   const open = (label, html) => { window.show(label, html); return $('#content'); };
 
+  // 소셜 로그인 버튼(아이콘은 장식이라 aria-hidden)
+  const SOC_ICON = {
+    kakao: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.9 3 3 6.1 3 10c0 2.4 1.6 4.5 4 5.8-.2.7-.6 1.9-.7 2.2-.1.3.1.3.3.2.2-.1 2.4-1.6 3.4-2.3.6.1 1.3.1 2 .1 5.1 0 9-3.1 9-7s-3.9-7-9-7z"/></svg>',
+    naver: '<svg viewBox="4 5 16 14" aria-hidden="true"><path fill="#fff" d="M6 7h4.4l5.2 7.4V7H20v10h-4.4l-5.2-7.4V17H6z"/></svg>',
+    google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285f4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4.1H24v7.8h12c-.2 2-1.5 5-4.4 7l6.7 5.2c4-3.7 6.8-9.1 6.8-15.9z"/><path fill="#34a853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-6.7-5.2c-1.9 1.3-4.5 2.2-7.8 2.2-6 0-11-3.9-12.8-9.2l-7 5.4C7.9 41.1 15.4 46 24 46z"/><path fill="#fbbc05" d="M11.2 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7-5.4C2.7 17 2 20.4 2 24s.7 7 2.2 9.9z"/><path fill="#ea4335" d="M24 10.7c4.2 0 7.1 1.8 8.7 3.4l6.4-6.2C35 4.2 29.9 2 24 2 15.4 2 7.9 6.9 4.2 14.1l7 5.4C13 14.6 18 10.7 24 10.7z"/></svg>'
+  };
+  const socialHtml = () => SOCIAL.length ? `<div class="m-social">
+      ${SOCIAL.map(([key, name]) => `<button type="button" class="m-soc m-soc-${key}" data-social="${key}">${SOC_ICON[key]}<span>${name} 시작하기</span></button>`).join('')}
+      <p class="m-hint">처음이면 회원가입, 이미 가입했으면 로그인이 돼요. 레시피 검색과 보기는 가입 없이도 할 수 있어요.</p>
+    </div>
+    <p class="m-or"><span>또는 이메일로</span></p>` : '';
+
+  // 사진 지우기: 실패하면 한 번 더 해 보고, 그래도 안 되면 false
+  async function removePhotos(sb, paths) {
+    for (let i = 0; i < 2; i++) {
+      try { const {error} = await sb.storage.from(BUCKET).remove(paths); if (!error) return true; } catch {}
+    }
+    return false;
+  }
+
   // 로그인 · 회원가입
-  function authView(mode = 'login', after) {
+  function authView(mode = 'login', after, write = false) {
     const c = open('회원', `
       <h2 id="panelTitle">${mode === 'signup' ? '회원가입' : '로그인'}</h2>
       <div class="m-tabs" role="group" aria-label="로그인 또는 회원가입">
         <button type="button" data-tab="login" aria-pressed="${mode === 'login'}">로그인</button>
         <button type="button" data-tab="signup" aria-pressed="${mode === 'signup'}">회원가입</button>
       </div>
+      ${socialHtml()}
       <form class="m-form" id="mAuth" novalidate>
         ${mode === 'signup' ? `<label><span>닉네임 <small>(레시피에 보이는 이름, 20자까지)</small></span><input name="nickname" maxlength="20" required autocomplete="nickname" placeholder="예: 빵굽는곰"></label>` : ''}
         <label><span>이메일</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
         <label><span>비밀번호 ${mode === 'signup' ? '<small>(8자 이상, 숫자와 글자를 섞어 주세요)</small>' : ''}</span><input name="password" type="password" required minlength="8" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}"></label>
         ${mode === 'signup' ? `<label><span>비밀번호 한 번 더</span><input name="password2" type="password" required minlength="8" autocomplete="new-password"></label>
-        <label class="m-check"><input type="checkbox" name="agree" required><span>이메일은 로그인에만 쓰고 다른 사람에게 보이지 않아요. 닉네임과 내가 올린 레시피·사진은 누구나 볼 수 있어요. 이 내용에 동의해요.</span></label>` : ''}
+        <label class="m-check"><input type="checkbox" name="agree" required><span>이메일은 로그인에만 쓰고 다른 사람에게 보이지 않아요. 닉네임과 내가 올린 레시피·사진은 누구나 볼 수 있어요. 이 내용과 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의해요.</span></label>
+        <label class="m-check"><input type="checkbox" name="age" required><span>만 14세 이상이에요.</span></label>` : ''}
         <button type="submit" class="m-primary">${mode === 'signup' ? '가입하기' : '로그인'}</button>
         <p class="m-hint">${mode === 'signup' ? '가입하면 바로 레시피를 올릴 수 있어요. 언제든 ‘내 계정’에서 탈퇴할 수 있어요.' : '레시피 보기는 가입 없이 누구나 할 수 있어요. 올리려면 로그인해 주세요.'}</p>
       </form>`);
-    c.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => authView(b.dataset.tab, after));
+    c.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => authView(b.dataset.tab, after, write));
+    const socBtns = [...c.querySelectorAll('.m-soc')];
+    c.querySelectorAll('[data-social]').forEach(b => b.onclick = async () => {
+      const provider = cfg.social?.[b.dataset.social];
+      if (!provider) return;
+      socBtns.forEach(x => x.disabled = true);
+      try {
+        const hash = new RegExp('^#' + SHARE + '[0-9a-f-]{36}$').test(location.hash) ? location.hash : '';
+        try { sessionStorage.setItem('oven-spoon.social-after', JSON.stringify({hash, write: !!write})); } catch {}
+        const sb = await client();
+        const {error} = await sb.auth.signInWithOAuth({provider, options: {redirectTo: location.origin + location.pathname}});
+        if (error) throw error;
+      } catch (err) {
+        try { sessionStorage.removeItem('oven-spoon.social-after'); } catch {}
+        say(errText(err));
+        socBtns.forEach(x => x.disabled = false);
+      }
+    });
     const f = c.querySelector('#mAuth');
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -189,12 +268,14 @@
         if (password.length < 8 || !/\d/.test(password) || !/\D/.test(password)) { f.password.focus(); return say('비밀번호는 8자 이상, 숫자와 글자를 섞어 주세요.'); }
         if (password !== f.password2.value) { f.password2.focus(); return say('비밀번호 두 개가 서로 달라요.'); }
         if (!f.agree.checked) return say('안내 내용에 동의해 주세요.');
+        if (!f.age.checked) return say('만 14세 이상만 가입할 수 있어요. 나이 칸을 확인해 주세요.');
       } else if (!email || !password) return say('이메일과 비밀번호를 써 주세요.');
       const btn = f.querySelector('[type=submit]'); btn.disabled = true;
       try {
         const sb = await client();
         if (mode === 'signup') {
-          const {data, error} = await sb.auth.signUp({email, password, options: {data: {nickname: f.nickname.value.trim()}, emailRedirectTo: location.origin + location.pathname}});
+          const signupNick = f.nickname.value.trim();
+          const {data, error} = await sb.auth.signUp({email, password, options: {data: {oven_nickname: signupNick, nickname: signupNick, oven_agreed_at: new Date().toISOString(), oven_age14: true}, emailRedirectTo: location.origin + location.pathname}});
           if (error) throw error;
           if (!data.session) {
             if (data.user && !data.user.identities?.length) throw new Error('already registered');
@@ -214,15 +295,18 @@
       } catch (err) { say(errText(err)); }
       finally { btn.disabled = false; }
     });
-    f.querySelector('input')?.focus();
+    if (!SOCIAL.length) f.querySelector('input')?.focus(); // 소셜 버튼이 있으면 키보드가 가리지 않게
   }
 
-  async function needLogin(after) {
+  async function needLogin(after, write) {
     try {
-      if (await currentUser()) return true;
+      if (await currentUser()) {
+        if (needsProfile(user)) { profileView(after); return false; }
+        return true;
+      }
     } catch (e) { say(errText(e)); return false; }
     say('레시피를 올리려면 먼저 로그인해 주세요.');
-    authView('login', after);
+    authView('login', after, write);
     return false;
   }
 
@@ -254,7 +338,7 @@
 
   // ---- 올리기 · 고치기 ----
   async function editor(recipe) {
-    if (!(await needLogin(() => editor(recipe)))) return;
+    if (!(await needLogin(() => editor(recipe), !recipe))) return;
     const r = recipe || {title: '', category: '', device: '', minutes: '', temp: '', summary: '', ingredients: [], steps: [], photos: []};
     const keep = [...(r.photos || [])];          // 그대로 둘 예전 사진(경로)
     const fresh = [];                             // 새로 고른 사진 {blob, ext, url}
@@ -336,7 +420,7 @@
         const {data: saved, error} = await q.select().single();
         if (error) throw error;
         const removed = (recipe?.photos || []).filter(p => !keep.includes(p));
-        if (removed.length) sb.storage.from(BUCKET).remove(removed).catch(() => {});
+        if (removed.length) removePhotos(sb, removed);
         fresh.forEach(p => URL.revokeObjectURL(p.url));
         say(recipe ? '고친 내용을 저장했어요.' : '레시피를 올렸어요. 고마워요!');
         await reload();
@@ -383,8 +467,8 @@
         const sb = await client();
         const {error} = await sb.from('member_recipes').delete().eq('id', r.id);
         if (error) throw error;
-        if (r.photos?.length) await sb.storage.from(BUCKET).remove(r.photos).catch(() => {});
-        $('#panel').close(); say('레시피를 지웠어요.'); reload();
+        const clean = !r.photos?.length || await removePhotos(sb, r.photos);
+        $('#panel').close(); say(clean ? '레시피를 지웠어요.' : '레시피는 지웠는데 사진이 서버에 남았어요. 개인정보처리방침의 문의처로 알려 주세요.'); reload();
       } catch (err) { say(errText(err)); }
     });
     c.querySelector('[data-report]')?.addEventListener('click', () => report(r));
@@ -392,6 +476,7 @@
 
   async function report(r) {
     if (!(await currentUser())) { say('신고하려면 로그인해 주세요. 장난 신고를 막기 위해서예요.'); return authView('login', () => report(r)); }
+    if (needsProfile(user)) { profileView(() => report(r)); return; }
     const c = open('신고하기', `
       <h2 id="panelTitle">이 레시피 신고하기</h2>
       <p>“${esc(r.title)}”에 어떤 문제가 있나요? 서로 다른 3명이 신고하면 글이 자동으로 숨겨지고, 관리자가 확인해요.</p>
@@ -414,10 +499,59 @@
     });
   }
 
+  // 소셜 가입 마무리: 제공자 이름 대신 닉네임을 직접 받아요
+  function profileView(next) {
+    const c = open('닉네임 정하기', `
+      <h2 id="panelTitle">닉네임 정하기</h2>
+      <p class="m-hint">레시피에 보일 닉네임을 정하고 안내에 동의해 주세요.</p>
+      <form class="m-form" id="mProfile" novalidate>
+        <label><span>닉네임 <small>(레시피에 보이는 이름, 20자까지)</small></span><input name="nickname" maxlength="20" required autocomplete="off" placeholder="예: 빵굽는곰"></label>
+        <label class="m-check"><input type="checkbox" name="agree" required><span>카카오톡·네이버·구글에서 받은 정보는 로그인에만 쓰고 다른 사람에게 보이지 않아요. 닉네임과 내가 올린 레시피·사진은 누구나 볼 수 있어요. 이 내용과 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의해요.</span></label>
+        <label class="m-check"><input type="checkbox" name="age" required><span>만 14세 이상이에요.</span></label>
+        <div class="m-actions"><button type="button" class="pill" data-cancel>가입 취소</button><button type="submit" class="m-primary">가입 마치기</button></div>
+      </form>`);
+    const f = c.querySelector('#mProfile');
+    let busy = false;
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = f.nickname.value.trim();
+      if (!v) { f.nickname.focus(); return say('닉네임을 써 주세요.'); }
+      if (!f.agree.checked) return say('안내 내용에 동의해 주세요.');
+      if (!f.age.checked) return say('만 14세 이상만 가입할 수 있어요. 나이 칸을 확인해 주세요.');
+      if (busy) return; busy = true;
+      try {
+        const sb = await client();
+        const {data, error} = await sb.auth.updateUser({data: {oven_nickname: v, oven_agreed_at: new Date().toISOString(), oven_age14: true}});
+        if (error) throw error;
+        user = data.user;
+        renderAccount();
+        say(`${nick()}님, 가입을 환영해요!`);
+        $('#panel').close();
+        await reload();
+        if (next) next();
+      } catch (err) { say(errText(err)); }
+      finally { busy = false; }
+    });
+    c.querySelector('[data-cancel]').onclick = async () => {
+      if (!confirm('가입을 취소할까요? 방금 만든 계정을 지워요.')) return;
+      try {
+        const sb = await client();
+        const {error} = await sb.rpc('delete_my_account');
+        if (error) throw error;
+        await sb.auth.signOut({scope: 'local'}).catch(() => {});
+        user = null; renderAccount(); $('#panel').close(); say('가입을 취소했어요.');
+      } catch (err) { say(errText(err)); }
+    };
+    f.nickname.focus();
+  }
+
   function accountView() {
+    if (needsProfile(user)) return profileView();
+    const p = String(user?.app_metadata?.provider || 'email').replace(/^custom:/, '');
+    const pName = ({kakao: '카카오톡', naver: '네이버', google: '구글', email: '이메일'})[p] || '이메일';
     const c = open('내 계정', `
       <h2 id="panelTitle">내 계정</h2>
-      <p>닉네임: <b>${esc(nick())}</b><br>이메일: ${esc(user?.email || '')} <small>(나만 보여요)</small></p>
+      <p>닉네임: <b>${esc(nick())}</b><br>가입 방법: ${esc(pName)}${user?.email ? `<br>이메일: ${esc(user.email)} <small>(나만 보여요)</small>` : ''}</p>
       <form class="m-form" id="mNick"><label><span>닉네임 바꾸기 <small>(앞으로 올리거나 고치는 글에 보여요)</small></span><input name="nickname" maxlength="20" value="${esc(nick())}"></label>
         <div class="m-actions"><button type="submit" class="pill">닉네임 저장</button></div></form>
       <h3>탈퇴하기</h3>
@@ -427,15 +561,17 @@
       e.preventDefault();
       const v = e.target.nickname.value.trim();
       if (!v) return say('닉네임을 써 주세요.');
-      try { const sb = await client(); const {data, error} = await sb.auth.updateUser({data: {nickname: v}}); if (error) throw error; user = data.user; renderAccount(); say('닉네임을 바꿨어요.'); }
+      try { const sb = await client(); const {data, error} = await sb.auth.updateUser({data: {oven_nickname: v, nickname: v}}); if (error) throw error; user = data.user; renderAccount(); say('닉네임을 바꿨어요.'); }
       catch (err) { say(errText(err)); }
     });
     c.querySelector('[data-leave]').onclick = async () => {
       if (!confirm('정말 탈퇴할까요? 내 레시피와 사진이 모두 지워져요.')) return;
       try {
         const sb = await client();
-        const {data: files} = await sb.storage.from(BUCKET).list(user.id, {limit: 1000});
-        if (files?.length) await sb.storage.from(BUCKET).remove(files.map(x => `${user.id}/${x.name}`));
+        // 사진이 다 지워진 걸 확인한 뒤에만 계정을 지워요(사진만 서버에 남지 않게)
+        const photos = async () => { const {data, error} = await sb.storage.from(BUCKET).list(user.id, {limit: 1000}); if (error) throw error; return data || []; };
+        const files = await photos();
+        if (files.length && (!await removePhotos(sb, files.map(x => `${user.id}/${x.name}`)) || (await photos()).length)) return say('사진을 다 지우지 못해서 탈퇴를 멈췄어요. 잠시 뒤에 다시 해 주세요.');
         const {error} = await sb.rpc('delete_my_account');
         if (error) throw error;
         await sb.auth.signOut({scope: 'local'}).catch(() => {});
@@ -452,6 +588,7 @@
     if (!b) return;
     const what = b.dataset.m;
     if (what === 'write') return editor();
+    if (what === 'profile') return profileView();
     if (what === 'login') return authView('login');
     if (what === 'account') return accountView();
     if (what === 'logout') { try { const sb = await client(); await sb.auth.signOut({scope: 'local'}); } catch {} user = null; onlyMine = false; renderAccount(); renderList(); say('로그아웃했어요.'); return; }
@@ -471,6 +608,41 @@
     }
     if (r) detail(r); else say('이 회원 레시피를 찾지 못했어요. 지워졌을 수 있어요.');
   }
+  // 제공자에서 돌아왔을 때: 주소에 code·error·error_code가 있으면 바로 처리해요
+  function socialReturn() {
+    const p = new URLSearchParams(location.search);
+    if (!p.has('code') && !p.has('error') && !p.has('error_code')) return false;
+    let saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('oven-spoon.social-after') || '{}') || {}; } catch {}
+    const savedHash = /^#member-[0-9a-f-]{36}$/.test(String(saved.hash || '')) ? saved.hash : '';
+    const write = !!saved.write;
+    const drop = () => { try { sessionStorage.removeItem('oven-spoon.social-after'); } catch {} };
+    (async () => {
+      let signedIn = false;
+      if (p.has('error') || p.has('error_code')) {
+        say(p.get('error') === 'access_denied' ? '로그인을 취소했어요.' : '로그인하지 못했어요. 잠시 뒤에 다시 해 주세요.');
+      } else {
+        try { await client(); signedIn = !!(await currentUser()); } catch {}
+        if (!signedIn) say('로그인하지 못했어요. 잠시 뒤에 다시 해 주세요.');
+      }
+      // 돌아온 값만 지우고 나머지 주소는 그대로 둬요
+      const u = new URL(location.href);
+      for (const k of ['code', 'error', 'error_code', 'error_description', 'state', 'sb']) u.searchParams.delete(k);
+      if (/^#(?:error|sb)/.test(u.hash)) u.hash = '';
+      if (savedHash) u.hash = savedHash;
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      drop();
+      const next = () => { if (signedIn && write) editor(); else if (savedHash) fromHash(); };
+      if (!signedIn) return next();
+      renderAccount();
+      if (needsProfile(user)) { reload(); return profileView(next); }
+      say(`${nick()}님, 반가워요!`);
+      await reload();
+      next();
+    })();
+    return true;
+  }
   window.addEventListener('hashchange', fromHash);
-  fromHash();
+  // 돌아온 처리와 공유 링크 열기가 겹치지 않게 한쪽만 실행해요
+  if (!socialReturn()) fromHash();
 })();

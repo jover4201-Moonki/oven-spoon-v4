@@ -23,6 +23,9 @@ html = re.sub(r'<link rel="preload"[^>]*>', '', html)
 html = re.sub(r'\s*<link rel="(?:manifest|apple-touch-icon)"[^>]*>', '', html)
 html = re.sub(r'\s*<script src="pwa\.js[^"]*" defer data-pwa></script>', '', html)
 html = re.sub(r'<link rel="stylesheet"[^>]*>', lambda m:'<style>\n'+css+'\n</style>', html)
+# 단일 파일 사본에는 방침 파일이 없으니 공개 주소로 이어요
+PRIVACY = 'href="https://jover4201-moonki.github.io/oven-spoon-v4/privacy.html"'
+html = html.replace('href="privacy.html"', PRIVACY)
 html = html.replace('loaf.svg',uri('loaf.svg','image/svg+xml')).replace('href="./index.html"', 'href="#top"')
 photos = json.loads(read('photos.js').split('=',1)[1].strip().removesuffix(';'))
 for item in photos['assets'].values():
@@ -31,7 +34,7 @@ for item in photos['assets'].values():
     html = html.replace('src="'+name+'"','src="'+item['src']+'"')
 scripts = []
 for name in re.findall(r'<script src="([^"?]+)(?:\?[^"]*)?" defer></script>',html):
-    js = 'window.RECIPE_PHOTOS = '+json.dumps(photos,ensure_ascii=False)+';' if name=='photos.js' else read(name)
+    js = 'window.RECIPE_PHOTOS = '+json.dumps(photos,ensure_ascii=False)+';' if name=='photos.js' else read(name).replace('href="privacy.html"', PRIVACY)
     if '</script' in js.lower():
         raise ValueError(name)
     scripts.append('<script>\n'+js+'\n</script>')
