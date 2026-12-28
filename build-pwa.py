@@ -29,7 +29,12 @@ const photoMap = new Map(Object.entries(PHOTOS).map(([name, hash]) => [new URL(n
 const baseUrl = url => url.split('?')[0];
 
 self.addEventListener('install', event => {{
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE.map(url => new Request(url, {{cache: 'reload'}})))));
+  // 주소 뒤에 버전을 붙여 받아요. 막 공개했을 때 중간 서버에 남은 옛 파일이 새 버전에 섞이지 않게 해요.
+  event.waitUntil(caches.open(CACHE).then(cache => Promise.all(PRECACHE.map(async url => {{
+    const response = await fetch(new Request(url + '?sw=' + VERSION, {{cache: 'reload'}}));
+    if (!response.ok) throw new Error(url + ' ' + response.status);
+    await cache.put(url, response);
+  }}))));
 }});
 
 self.addEventListener('activate', event => {{

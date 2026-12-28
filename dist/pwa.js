@@ -76,15 +76,26 @@
     reloading = true;
     location.reload();
   });
+  // 새 버전이 이미 받아져 있으면 열거나 F5를 눌렀을 때 바로 바꿔요.
+  // 화면을 이미 만지기 시작했거나, 창이 열렸거나, 로그인하고 막 돌아온 때는 바꾸지 않고 안내만 보여요.
+  let touched = false;
+  for (const type of ['pointerdown', 'keydown', 'input']) addEventListener(type, () => { touched = true; }, { capture: true, once: true, passive: true });
+  const LOGIN_RETURN = /[?&#](code|error|access_token|sb)=/;
+  const openedAt = location.href + ' ' + (performance.getEntriesByType('navigation')[0]?.name || '');
+  function loginReturn() {
+    try { return LOGIN_RETURN.test(openedAt) || sessionStorage.getItem('oven-spoon.social-after') !== null; } catch { return true; }
+  }
+  const calm = () => !touched && !loginReturn() && !document.querySelector('dialog[open]');
+  function applyUpdate(worker) { updateRequested = true; worker.postMessage('SKIP_WAITING'); }
   function offerUpdate(worker) {
     bar.dataset.mode = 'update';
-    show('새 버전이 준비됐어요. 지금 바꿀까요?', '새로 고침', () => { updateRequested = true; worker.postMessage('SKIP_WAITING'); });
+    show('새 버전이 준비됐어요. 지금 바꿀까요?', '새로 고침', () => applyUpdate(worker));
   }
   addEventListener('load', async () => {
     try {
       const firstInstall = !navigator.serviceWorker.controller;
       const reg = await navigator.serviceWorker.register('sw.js', { scope: './' });
-      if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+      if (reg.waiting && navigator.serviceWorker.controller) (calm() ? applyUpdate : offerUpdate)(reg.waiting);
       reg.addEventListener('updatefound', () => {
         const worker = reg.installing;
         if (!worker) return;
