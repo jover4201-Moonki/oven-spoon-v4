@@ -1291,6 +1291,15 @@ dialog:has(.school-view){width:min(820px,94vw)}
 .m-soc-kakao,.m-soc-kakao:hover{background:#fee500;color:#191600}
 .m-soc-naver,.m-soc-naver:hover{background:#03a94d;color:#fff}
 .m-soc-google,.m-soc-google:hover{background:#fff;color:#1f1f1f;border:1.5px solid #747775}
+/* 지난번 로그인 표시 */
+.m-last{margin:8px 0;color:var(--muted);font-size:14px;line-height:1.4}
+.m-last b{color:var(--ink)}
+.m-last-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:3px 7px;border:1px solid #e2d3c1;border-radius:999px;background:#fff;color:#5b3a45;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.m-form .m-last-tag{margin-left:8px}
+@media (max-width:360px){
+.m-soc{gap:6px;padding:0 12px}
+.m-last-tag{padding:2px 5px;font-size:11px}
+}
 .m-or{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--muted);font-size:14px}
 .m-or::before,.m-or::after{content:"";flex:1;height:1px;background:#e2d3c1}
 .head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;justify-self:end}
@@ -4395,6 +4404,23 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
     return '이름 없는 제빵사';
   };
   const needsProfile = u => isSocial(u) && !String(u?.user_metadata?.oven_nickname || '').trim();
+  const LAST_KEY = 'oven-spoon.last-login';
+  const LAST_NAMES = {kakao: '카카오톡', naver: '네이버', google: '구글', email: '이메일'};
+  const providerKey = u => String(u?.app_metadata?.provider || '').replace(/^custom:/, '') || 'email';
+  function saveLast(key, at) {
+    try {
+      if (!Object.hasOwn(LAST_NAMES, key)) return;
+      localStorage.setItem(LAST_KEY, JSON.stringify({p: key, at: at || new Date().toISOString()}));
+    } catch {}
+  }
+  function readLast() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+      if (!v || !Object.hasOwn(LAST_NAMES, v.p)) return null;
+      return {p: v.p, at: v.at};
+    } catch { return null; }
+  }
+  function clearLast() { try { localStorage.removeItem(LAST_KEY); } catch {} }
   async function currentUser() {
     const sb = await client();
     const {data} = await sb.auth.getSession();
@@ -4521,8 +4547,8 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
     naver: '<svg viewBox="4 5 16 14" aria-hidden="true"><path fill="#fff" d="M6 7h4.4l5.2 7.4V7H20v10h-4.4l-5.2-7.4V17H6z"/></svg>',
     google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285f4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4.1H24v7.8h12c-.2 2-1.5 5-4.4 7l6.7 5.2c4-3.7 6.8-9.1 6.8-15.9z"/><path fill="#34a853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-6.7-5.2c-1.9 1.3-4.5 2.2-7.8 2.2-6 0-11-3.9-12.8-9.2l-7 5.4C7.9 41.1 15.4 46 24 46z"/><path fill="#fbbc05" d="M11.2 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7-5.4C2.7 17 2 20.4 2 24s.7 7 2.2 9.9z"/><path fill="#ea4335" d="M24 10.7c4.2 0 7.1 1.8 8.7 3.4l6.4-6.2C35 4.2 29.9 2 24 2 15.4 2 7.9 6.9 4.2 14.1l7 5.4C13 14.6 18 10.7 24 10.7z"/></svg>'
   };
-  const socialHtml = () => SOCIAL.length ? `<div class="m-social">
-      ${SOCIAL.map(([key, name]) => `<button type="button" class="m-soc m-soc-${key}" data-social="${key}">${SOC_ICON[key]}<span>${name} 시작하기</span></button>`).join('')}
+  const socialHtml = lastKey => SOCIAL.length ? `<div class="m-social">
+      ${SOCIAL.map(([key, name]) => `<button type="button" class="m-soc m-soc-${key}" data-social="${key}">${SOC_ICON[key]}<span>${name} 시작하기</span>${key === lastKey ? '<small class="m-last-tag">지난번 로그인</small>' : ''}</button>`).join('')}
       <p class="m-hint">처음이면 회원가입, 이미 가입했으면 로그인이 돼요. 레시피 검색과 보기는 가입 없이도 할 수 있어요.</p>
     </div>
     <p class="m-or"><span>또는 이메일로</span></p>` : '';
@@ -4537,16 +4563,25 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
 
   // 로그인 · 회원가입
   function authView(mode = 'login', after, write = false) {
+    const rec = mode === 'login' ? readLast() : null;
+    const last = rec && (rec.p === 'email' || SOCIAL.some(([key]) => key === rec.p)) ? rec : null;
+    let lastLine = '', emailTag = '';
+    if (last) {
+      const d = new Date(last.at);
+      const date = last.at && !Number.isNaN(d.getTime()) ? ` <small>(${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일)</small>` : '';
+      lastLine = `\n      <p class="m-last">지난번에는 <b>${LAST_NAMES[last.p]}</b>${last.p === 'kakao' ? '으로' : '로'} 로그인했어요.${date}</p>`;
+      if (last.p === 'email') emailTag = '<small class="m-last-tag">지난번 로그인</small>';
+    }
     const c = open('회원', `
       <h2 id="panelTitle">${mode === 'signup' ? '회원가입' : '로그인'}</h2>
       <div class="m-tabs" role="group" aria-label="로그인 또는 회원가입">
         <button type="button" data-tab="login" aria-pressed="${mode === 'login'}">로그인</button>
         <button type="button" data-tab="signup" aria-pressed="${mode === 'signup'}">회원가입</button>
-      </div>
-      ${socialHtml()}
+      </div>${lastLine}
+      ${socialHtml(last?.p)}
       <form class="m-form" id="mAuth" novalidate>
         ${mode === 'signup' ? `<label><span>닉네임 <small>(레시피에 보이는 이름, 20자까지)</small></span><input name="nickname" maxlength="20" required autocomplete="nickname" placeholder="예: 빵굽는곰"></label>` : ''}
-        <label><span>이메일</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
+        <label><span>이메일${emailTag}</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
         <label><span>비밀번호 ${mode === 'signup' ? '<small>(8자 이상, 숫자와 글자를 섞어 주세요)</small>' : ''}</span><input name="password" type="password" required minlength="8" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}"></label>
         ${mode === 'signup' ? `<label><span>비밀번호 한 번 더</span><input name="password2" type="password" required minlength="8" autocomplete="new-password"></label>
         <label class="m-check"><input type="checkbox" name="agree" required><span>이메일은 로그인에만 쓰고 다른 사람에게 보이지 않아요. 닉네임과 내가 올린 레시피·사진은 누구나 볼 수 있어요. 이 내용과 <a href="https://jover4201-moonki.github.io/oven-spoon-v4/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의해요.</span></label>
@@ -4562,7 +4597,7 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
       socBtns.forEach(x => x.disabled = true);
       try {
         const hash = new RegExp('^#' + SHARE + '[0-9a-f-]{36}$').test(location.hash) ? location.hash : '';
-        try { sessionStorage.setItem('oven-spoon.social-after', JSON.stringify({hash, write: !!write})); } catch {}
+        try { sessionStorage.setItem('oven-spoon.social-after', JSON.stringify({hash, write: !!write, provider: b.dataset.social})); } catch {}
         const sb = await client();
         const {error} = await sb.auth.signInWithOAuth({provider, options: {redirectTo: location.origin + location.pathname}});
         if (error) throw error;
@@ -4597,11 +4632,13 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
             open('회원', `<h2 id="panelTitle">메일함을 확인해 주세요</h2><p>${esc(email)}로 인증 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요. 그다음 여기서 로그인해 주세요.</p>`);
             return;
           }
+          saveLast('email');
           user = data.session.user;
           say(`${nick()}님, 가입을 환영해요!`);
         } else {
           const {data, error} = await sb.auth.signInWithPassword({email, password});
           if (error) throw error;
+          saveLast('email');
           user = data.user;
           say(`${nick()}님, 반가워요!`);
         }
@@ -4854,6 +4891,7 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
         const {error} = await sb.rpc('delete_my_account');
         if (error) throw error;
         await sb.auth.signOut({scope: 'local'}).catch(() => {});
+        clearLast();
         user = null; renderAccount(); $('#panel').close(); say('가입을 취소했어요.');
       } catch (err) { say(errText(err)); }
     };
@@ -4869,6 +4907,9 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
       <p>닉네임: <b>${esc(nick())}</b><br>가입 방법: ${esc(pName)}${user?.email ? `<br>이메일: ${esc(user.email)} <small>(나만 보여요)</small>` : ''}</p>
       <form class="m-form" id="mNick"><label><span>닉네임 바꾸기 <small>(앞으로 올리거나 고치는 글에 보여요)</small></span><input name="nickname" maxlength="20" value="${esc(nick())}"></label>
         <div class="m-actions"><button type="submit" class="pill">닉네임 저장</button></div></form>
+      <h3>로그아웃</h3>
+      <p>로그아웃해도 내가 올린 레시피와 계정은 그대로 남아요.</p>
+      <div class="m-actions"><button type="button" class="pill" data-m="logout">로그아웃</button></div>
       <h3>탈퇴하기</h3>
       <p>탈퇴하면 내가 올린 레시피와 사진이 모두 지워지고 되돌릴 수 없어요.</p>
       <div class="m-actions"><button type="button" class="pill m-danger" data-leave>탈퇴하기</button></div>`);
@@ -4890,9 +4931,18 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
         const {error} = await sb.rpc('delete_my_account');
         if (error) throw error;
         await sb.auth.signOut({scope: 'local'}).catch(() => {});
+        clearLast();
         user = null; onlyMine = false; renderAccount(); $('#panel').close(); say('탈퇴했어요. 그동안 고마웠어요.'); reload();
       } catch (err) { say(errText(err)); }
     };
+  }
+
+  async function logout() {
+    if (user && !readLast()) saveLast(providerKey(user), user.last_sign_in_at);
+    try { const sb = await client(); await sb.auth.signOut({scope: 'local'}); } catch {}
+    user = null; onlyMine = false; renderAccount(); renderList();
+    if ($('#panel').open) $('#panel').close();
+    say('로그아웃했어요.');
   }
 
   // ---- 버튼 연결 ----
@@ -4906,7 +4956,7 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
     if (what === 'profile') return profileView();
     if (what === 'login') return authView('login');
     if (what === 'account') return accountView();
-    if (what === 'logout') { try { const sb = await client(); await sb.auth.signOut({scope: 'local'}); } catch {} user = null; onlyMine = false; renderAccount(); renderList(); say('로그아웃했어요.'); return; }
+    if (what === 'logout') return logout();
     if (what === 'mine') { onlyMine = !onlyMine; limit = PAGE; renderAccount(); renderList(); return; }
     if (what === 'jump') { load(); section.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); section.focus({preventScroll: true}); }
   });
@@ -4949,6 +4999,7 @@ setInterval(()=>{if(timer?.end)updateTimer();},300);
       drop();
       const next = () => { if (signedIn && write) editor(); else if (savedHash) fromHash(); };
       if (!signedIn) return next();
+      saveLast(Object.hasOwn(LAST_NAMES, saved.provider) ? saved.provider : providerKey(user));
       renderAccount();
       if (needsProfile(user)) { reload(); return profileView(next); }
       say(`${nick()}님, 반가워요!`);

@@ -1179,6 +1179,15 @@ dialog:has(.school-view){width:min(820px,94vw)}
 .m-soc-kakao,.m-soc-kakao:hover{background:#fee500;color:#191600}
 .m-soc-naver,.m-soc-naver:hover{background:#03a94d;color:#fff}
 .m-soc-google,.m-soc-google:hover{background:#fff;color:#1f1f1f;border:1.5px solid #747775}
+/* 지난번 로그인 표시 */
+.m-last{margin:8px 0;color:var(--muted);font-size:14px;line-height:1.4}
+.m-last b{color:var(--ink)}
+.m-last-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:3px 7px;border:1px solid #e2d3c1;border-radius:999px;background:#fff;color:#5b3a45;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.m-form .m-last-tag{margin-left:8px}
+@media (max-width:360px){
+.m-soc{gap:6px;padding:0 12px}
+.m-last-tag{padding:2px 5px;font-size:11px}
+}
 .m-or{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--muted);font-size:14px}
 .m-or::before,.m-or::after{content:"";flex:1;height:1px;background:#e2d3c1}
 .head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;justify-self:end}
