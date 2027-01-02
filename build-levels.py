@@ -70,7 +70,9 @@ OVERRIDES = {
 
 levels = {}
 for r in catalog:
-    levels[r['id']] = OVERRIDES.get(r['id']) or classify(r)
+    # 레시피에 level 값이 있으면 자동 분류보다 그 값을 먼저 써요.
+    given = r.get('level')
+    levels[r['id']] = given if given in REASONS else (OVERRIDES.get(r['id']) or classify(r))
 levels.update({k: OVERRIDES.get(k, v) for k, v in LEGACY.items()})
 
 out = {'reasons': {k: v[1] for k, v in REASONS.items()},
@@ -87,7 +89,7 @@ with open(root / 'V4-recipe-levels.csv', 'w', encoding='utf-8-sig', newline='') 
     names = {1: '초급', 2: '중급', 3: '고급'}
     for r in catalog:
         k = levels[r['id']]
-        w.writerow([r['id'], r['title'], names[REASONS[k][0]], k, REASONS[k][1], '확인' if r['id'] in OVERRIDES else '자동'])
+        w.writerow([r['id'], r['title'], names[REASONS[k][0]], k, REASONS[k][1], '지정' if r.get('level') in REASONS else ('확인' if r['id'] in OVERRIDES else '자동')])
 from collections import Counter
 count = Counter(REASONS[v][0] for v in levels.values())
 print(f"PASS: {len(levels)} recipes -> 초급 {count[1]}, 중급 {count[2]}, 고급 {count[3]}")

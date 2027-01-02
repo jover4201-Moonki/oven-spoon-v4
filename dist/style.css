@@ -437,6 +437,8 @@ body:has(#timer:not([hidden])) #content{padding-bottom:90px}
 .check-badge.check-verified{color:#17643a;background:#e8f5ec}
 .check-badge.check-partial{color:#7a5300;background:#fff4d6}
 .check-badge.check-unverified{color:#5b5b5b;background:#f1f1f1}
+.check-badge.check-own{color:#8a3f12;background:#fff1e3}
+.card-check{margin-top:5px}
 .check-detail{margin:8px 0 0;font-size:14px;line-height:1.6;color:#3d3d3d}
 .check-detail .check-badge{margin-right:4px}
 

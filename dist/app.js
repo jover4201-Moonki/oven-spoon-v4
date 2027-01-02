@@ -120,7 +120,7 @@ const compare={
   level:(a,b)=>levelOf(a)-levelOf(b)
 };
 const meta = r => `<div class="meta">
-  <span class="rating" aria-label="${r.rating?'별점 '+r.rating:'평점 없음'}">${icon('star')}${r.rating?(Number.isInteger(r.rating)?r.rating.toFixed(1):r.rating):'평점 없음'}</span>
+  ${r.own?'':`<span class="rating" aria-label="${r.rating?'별점 '+r.rating:'평점 없음'}">${icon('star')}${r.rating?(Number.isInteger(r.rating)?r.rating.toFixed(1):r.rating):'평점 없음'}</span>`}
   <span>${icon('clock')}${approxTimeText(r.minutes)}</span>
   ${r.temp?`<span>${icon('temp')}${esc(r.tempDisplay||r.temp)}</span>`:''}
   <span>${icon(r.fat==='버터'?'butter':'oil')}${esc(r.fatUse||r.fat)}</span>
@@ -138,7 +138,7 @@ const recipeImage = (r, detail) => {
 };
 const photoFigure = r => {
   const p = photoFor(r);
-  return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>${p.ai?'AI로 만든 참고 사진이에요. 실제 완성품과 모양·색이 다를 수 있어요.':'참고 사진이에요. 원문 완성 사진과 달라요.'}</figcaption></figure>` : '';
+  return p ? `<figure class="recipe-photo">${recipeImage(r,true)}<figcaption>${p.ai?'AI로 만든 참고 사진이에요. 실제 완성품과 모양·색이 다를 수 있어요.':r.own?'참고 사진이에요. 실제 완성품과 모양·색이 다를 수 있어요.':'참고 사진이에요. 원문 완성 사진과 달라요.'}</figcaption></figure>` : '';
 };
 /* 출처(사진 작가·라이선스, 레시피 원문 링크)는 화면 맨 아래 '사진·레시피 출처' 버튼에서 모두 보여 줘요. */
 const creditsView=()=>{
@@ -147,7 +147,7 @@ const creditsView=()=>{
   const items=Object.entries(snapshot.assets||{}).filter(([k,p])=>used.has(k)&&!p.ai).sort((a,b)=>a[0].localeCompare(b[0]));
   const aiItems=Object.entries(snapshot.assets||{}).filter(([k,p])=>used.has(k)&&p.ai);
   return `<h2 id="panelTitle">사진·레시피 출처</h2>
-    <p>레시피는 각 원문을 참고해 재료·양·온도·시간 같은 정보만 옮기고, 설명은 초보자용으로 새로 썼어요. 원문 링크는 아래 '레시피 원문'에 모아 두었어요.</p>
+    <p>레시피는 각 원문을 참고해 재료·양·온도·시간 같은 정보만 옮기고, 설명은 초보자용으로 새로 썼어요. 원문 링크는 아래 '레시피 원문'에 모아 두었어요. 에프 베이킹에서 직접 만든 배합은 원문이 없어요.</p>
     <h3>사진 (위키미디어 공용, 무료 라이선스)</h3>
     <p class="hint">모든 사진은 크기를 줄이고 화면에 맞춰 잘라서 보여 줘요. 레시피 원문의 완성 사진이 아니에요.</p>
     <ul class="credit-list">${items.map(([,p])=>`<li>${ext(p.page,p.file||p.credit)} · ${esc(p.credit)} · ${p.licenseUrl?ext(p.licenseUrl,p.license):esc(p.license)}</li>`).join('')}</ul>
@@ -155,7 +155,7 @@ const creditsView=()=>{
     <ul class="credit-list">${aiItems.map(([,p])=>`<li>${esc(p.file||'AI 사진')} · ${esc(p.credit)}</li>`).join('')}</ul>`:''}
     <h3>레시피 원문</h3>
     <details class="credit-recipes"><summary>레시피 ${recipes.length}개의 원문 링크 보기</summary>
-    <ul class="credit-list">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r=>`<li>${esc(r.title)} · ${r.url?ext(r.url,(r.source||'원문')+' 원문'):esc(r.source||'')}${r.author?' · '+esc(r.author):''}</li>`).join('')}</ul></details>
+    <ul class="credit-list">${[...recipes].sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r=>`<li>${esc(r.title)} · ${r.own?'직접 만든 배합 (에프 베이킹)':(r.url?ext(r.url,(r.source||'원문')+' 원문'):esc(r.source||''))}${r.own?'':(r.author?' · '+esc(r.author):'')}</li>`).join('')}</ul></details>
     <h3>글꼴</h3><p>Pretendard (SIL Open Font License 1.1)</p>`;
 };
 if($('#credits')) $('#credits').onclick=()=>show('출처',creditsView());
@@ -172,10 +172,12 @@ const coreNotes = {
   'garlic-toast':'마늘버터는 모서리까지 얇게 펴요. 덩어리로 얹으면 두꺼운 부분만 빨리 탈 수 있으니 두 번째 면은 색을 특히 주의해요.',
   'cinnamon-rusk':'작은 식빵 조각부터 색이 나요. 너무 작은 부스러기는 미리 걸러내고, 구운 조각은 펼쳐 식혀 겉의 바삭함을 확인하세요.'
 };
-const CHECK_LABEL={verified:'원문 확인됨',partial:'일부 확인',unverified:'원문 미확인'};
+const CHECK_LABEL={verified:'원문 확인됨',partial:'일부 확인',unverified:'원문 미확인',own:'직접 만든 배합'};
+const OWN_LABEL={yes:'만들어 봄',part:'일부 만들어 봄',no:'시험 전 배합'};
 const checkStatus=r=>CHECK_LABEL[r.sourceCheck?.status]?r.sourceCheck.status:'unverified';
-const checkBadge=r=>{const st=checkStatus(r);return `<span class="check-badge check-${st}">${CHECK_LABEL[st]}</span>`;};
+const checkBadge=r=>{const st=checkStatus(r);const label=st==='own'?(OWN_LABEL[r.tested]||CHECK_LABEL.own):CHECK_LABEL[st];return `<span class="check-badge check-${st}">${label}</span>`;};
 const checkDetail=r=>{const c=r.sourceCheck||{},st=checkStatus(r);
+  if(st==='own'){const msg={yes:'직접 만든 배합이고 만들어 본 기록이 있어요. 굽는 시간은 기기마다 달라요.',part:'직접 만든 배합이에요. 만들어 본 적은 있지만 지금 적힌 온도와 시간은 아직 확인하지 않았어요.',no:'직접 만든 배합이고 아직 구워 보지 않았어요. 2~3개나 적은 양만 먼저 구워 보세요.'}[r.tested]||'직접 만든 배합이에요.';return `<p class="check-detail check-own">${checkBadge(r)} ${msg}</p>`;}
   const head=st==='verified'?`${esc(c.checkedOn)}에 원문과 맞춰 봤어요.`:st==='partial'?`${esc(c.checkedOn)}에 일부만 원문과 맞춰 봤어요.`:'아직 원문과 하나하나 맞춰 보지 않았어요. 만들기 전에 원문을 같이 보세요.';
   return `<p class="check-detail check-${st}">${checkBadge(r)} ${head}${c.basis?` <span>근거: ${esc(c.basis)}.</span>`:''}${c.note?` <span>${esc(c.note)}</span>`:''}</p>`;};
 const card=r=>`<article class="card">
@@ -184,8 +186,9 @@ const card=r=>`<article class="card">
     <p class="card-category">${levelBadge(r)}${esc(r.kindLabel)} <span aria-hidden="true">·</span> ${esc(r.device)} <span aria-hidden="true">·</span> ${esc(r.region)}</p>
     <h3><button data-open="${r.id}">${esc(r.title)}</button></h3>
     <p class="card-description">${esc(r.description)}</p>
+    ${r.own?`<p class="card-check">${checkBadge(r)}</p>`:''}
     <div class="card-stats">
-      <span>${icon('star')} <span class="sr-only">원문 평점 </span><strong>${ratingText(r)}</strong><span class="card-count">${ratingCount(r)}</span></span>
+      ${r.own?'<span hidden></span>':`<span>${icon('star')} <span class="sr-only">원문 평점 </span><strong>${ratingText(r)}</strong><span class="card-count">${ratingCount(r)}</span></span>`}
       <span>${icon('clock')}<span class="sr-only">전체 예상 시간 </span>${timeText(r.minutes)}</span>
     </div>
     <p class="card-fat">${icon(r.fat==='버터'?'butter':'oil')} ${esc(r.fatUse||r.fat)}</p>
@@ -404,7 +407,7 @@ function showRecipe(r){
   const fail=()=>message('이 브라우저에서는 기록을 저장할 수 없어요.');
   const persist=()=>{if(!write(prepKey(r.id),{scale:state.scale,checked:state.checked}))fail();};
   let lastNote=state.note, editedHere=false;
-  const reviewText=r.reviews?` · ${esc(r.reviewLabel||'평가')} ${r.reviews.toLocaleString('ko-KR')}개`:'';const airHint=r.airBasis?({계산:`원문의 오븐 값(${esc(r.ovenOriginal)})을 비교해 계산한 값이에요. 직접 구워 본 값이 아니니 확인 시간을 꼭 지켜 주세요.`,추정:'원문에 굽는 시간이 없어 비슷한 레시피와 비교해 추정한 값이에요. 확인 시간을 꼭 지켜 주세요.',후기:`원문 후기에 나온 에어프라이어 값이에요. 원래 오븐 값은 ${esc(r.ovenOriginal)}이에요. 기기마다 다르니 색을 보며 구워 주세요.`,원문:'원문에 적힌 에어프라이어 값이에요. 기기마다 다르니 색을 보며 구워 주세요.'}[r.airBasis]||''):(r.catalog?"원문 참고값이며 16L 기기의 실측값이 아니에요. 여러 온도가 있으면 예열·굽기 구분과 각 구간을 원문에서 확인하세요.":"한 판 기준의 원문 참고값으로, 16L 모델별 실측값은 아니에요. 여러 판이나 완전 냉각에는 시간이 더 걸려요.");
+  const reviewText=r.reviews?` · ${esc(r.reviewLabel||'평가')} ${r.reviews.toLocaleString('ko-KR')}개`:'';const airHint=r.own?`16L 에어프라이어 기준으로 정한 첫 시험 값이에요. 첫 확인 시간부터 상태를 봐 주세요.${r.bakeGuess?' 비슷한 쿠키를 보고 추정한 값이에요.':''}`:(r.airBasis?({계산:`원문의 오븐 값(${esc(r.ovenOriginal)})을 비교해 계산한 값이에요. 직접 구워 본 값이 아니니 확인 시간을 꼭 지켜 주세요.`,추정:'원문에 굽는 시간이 없어 비슷한 레시피와 비교해 추정한 값이에요. 확인 시간을 꼭 지켜 주세요.',후기:`원문 후기에 나온 에어프라이어 값이에요. 원래 오븐 값은 ${esc(r.ovenOriginal)}이에요. 기기마다 다르니 색을 보며 구워 주세요.`,원문:'원문에 적힌 에어프라이어 값이에요. 기기마다 다르니 색을 보며 구워 주세요.'}[r.airBasis]||''):(r.catalog?"원문 참고값이며 16L 기기의 실측값이 아니에요. 여러 온도가 있으면 예열·굽기 구분과 각 구간을 원문에서 확인하세요.":"한 판 기준의 원문 참고값으로, 16L 모델별 실측값은 아니에요. 여러 판이나 완전 냉각에는 시간이 더 걸려요."));
   show('레시피 · '+r.kindLabel,`
     <div class="summary">
       ${photoFigure(r)}
@@ -414,6 +417,7 @@ function showRecipe(r){
         ${meta(r)}
         <p>${esc(r.description)}</p>
         <div class="source">${esc(r.device)} · ${esc(r.region)}${reviewText}</div>
+        ${r.own?checkDetail(r):''}
       </div>
     </div>
     <div class="recipe-jumps" role="group" aria-label="레시피 바로가기">
@@ -426,23 +430,23 @@ function showRecipe(r){
       <h3 id="bakeTitle">굽기 전에 확인</h3>
       <dl>
         <div><dt>전체 예상</dt><dd>${approxTimeText(r.minutes)}</dd></div>
-        <div><dt>${r.catalog&&!r.airBasis?"원문 조리 시간":"굽는 시간"}</dt><dd>${esc(r.bakeDisplay||r.bake)}</dd></div>
-        <div><dt>${r.catalog&&!r.airBasis?"원문 온도":"온도"}</dt><dd>${esc(r.tempDisplay||r.temp)}</dd></div>
+        <div><dt>${r.catalog&&!r.airBasis&&!r.own?"원문 조리 시간":"굽는 시간"}</dt><dd>${esc(r.bakeDisplay||r.bake)}</dd></div>
+        <div><dt>${r.catalog&&!r.airBasis&&!r.own?"원문 온도":"온도"}</dt><dd>${esc(r.tempDisplay||r.temp)}</dd></div>
       </dl>
-      <p><strong>${r.catalog&&!r.airBasis?"기기 확인:":"첫 확인:"}</strong> ${esc(r.firstCheck)}</p>
+      <p><strong>${r.catalog&&!r.airBasis&&!r.own?"기기 확인:":"첫 확인:"}</strong> ${esc(r.firstCheck)}</p>
       <p class="hint">${airHint}</p>${r.airCaution?`<p class="air-caution"><strong>주의</strong> ${esc(r.airCaution)}. 처음에는 적은 양만 구워 보세요.</p>`:''}
     </section>
     <p class="tools"><strong>준비 도구</strong> ${r.tools.map(esc).join(' · ')}</p>
     <div class="row ingredients"><h3 id="ingredientTitle" tabindex="-1">재료 <span id="portion"></span></h3>
       <div id="scale" role="group" aria-label="분량 선택" ${r.catalog?"hidden":""}>${scales.map(n=>`<button data-scale="${n}">${n}배</button>`).join('')}</div>
     </div>
-    ${r.catalog?`<p class="hint">원문 1배합이에요. 작은술·컵·온스 등은 원문 단위를 유지했어요. 용기 크기나 분할량을 임의로 환산하지 않았어요.</p>`:""}
+    ${r.catalog?(r.own?`<p class="hint">직접 만든 배합 1배합이에요. 적힌 분량 그대로 만들어요.</p>`:`<p class="hint">원문 1배합이에요. 작은술·컵·온스 등은 원문 단위를 유지했어요. 용기 크기나 분할량을 임의로 환산하지 않았어요.</p>`):""}
     <p id="scaleHint" class="hint" hidden>${wholeBatch?'한 번에 한 배씩 두 번 나눠 구워 주세요.':'반죽 크기와 굽는 시간은 유지하고 나눠 구워 주세요. 달걀이 반 개 등으로 표시되면 풀어서 필요한 비율만 덜어 쓰세요. 작은 분량을 정확히 잴 도구가 없다면 1배로 만드세요.'}</p>
     <div id="checklist">${r.ingredients.map((item,i)=>`<label>
       <input type="checkbox" ${state.checked.includes(i)?'checked':''}><span>${esc(item.name)}</span><strong></strong></label>`).join('')}</div>
     <div class="row progress"><span id="checked" aria-live="polite"></span><button id="uncheck">${icon('reset')}체크 해제</button></div>
     <h3 id="methodTitle" tabindex="-1">만드는 순서</h3>
-    <p class="hint">${r.catalog ? (r.methodMode==='source-rewrite' ? `원문 작업 순서를 초보자가 따라가기 쉽게 다시 썼어요. 참고: ${ext(r.url,"레시피 원문")}` : `초보자용 작업 가이드와 원문에서 확인한 단계를 함께 담았어요. 레시피마다 다른 틀 규격·분량·휴지 조건은 ${ext(r.url,"레시피 원문")}을 우선하세요.`) : "열선과 틀 사이에 여유를 두고, 종이호일만 넣어 예열하지 마세요. 타이머는 완료가 아니라 상태를 확인할 시점을 알려줘요."}</p>
+    <p class="hint">${r.catalog ? (r.own ? `에프 베이킹에서 직접 만든 배합을 초보자가 따라 하기 쉽게 단계별로 정리했어요.` : (r.methodMode==='source-rewrite' ? `원문 작업 순서를 초보자가 따라가기 쉽게 다시 썼어요. 참고: ${ext(r.url,"레시피 원문")}` : `초보자용 작업 가이드와 원문에서 확인한 단계를 함께 담았어요. 레시피마다 다른 틀 규격·분량·휴지 조건은 ${ext(r.url,"레시피 원문")}을 우선하세요.`)) : "열선과 틀 사이에 여유를 두고, 종이호일만 넣어 예열하지 마세요. 타이머는 완료가 아니라 상태를 확인할 시점을 알려줘요."}</p>
     ${methodView(r)}
     ${coreNotes[r.id] ? `<aside class="core-check"><b>익힘·식힘 확인</b> ${esc(coreNotes[r.id])}</aside>` : ""}
     ${window.lessonLinks?.(r)||''}
@@ -457,7 +461,7 @@ function showRecipe(r){
     <small>이 브라우저에 자동 저장되고, 같은 브라우저의 다른 탭에도 바로 반영돼요.</small>
     <details id="noteBackups" class="note-backups" hidden><summary>보관된 이전 메모 <span></span>건</summary><ol></ol><button id="clearBackups">보관 메모 지우기</button></details>
     <section id="reviews" class="reviews" aria-labelledby="reviewsTitle"></section>
-    <p class="print-source">원문 ${esc(r.url)}</p>`,true);
+    <p class="print-source">${r.own?'직접 만든 배합 · 에프 베이킹':`원문 ${esc(r.url)}`}</p>`,true);
   rememberRecent(r.id);
   window.mountReviews?.(r,$('#reviews'));
   const checks=all('#checklist input');
