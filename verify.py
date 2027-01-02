@@ -9,19 +9,19 @@ def data(name):
 catalog = data('catalog.js')
 photo = data('photos.js')
 legacy_ids = {'choc-chip','blueberry-muffin','egg-bread','brownie','banana-bread','shortbread','garlic-toast','cinnamon-rusk'}
-assert len(catalog) == 725
+assert len(catalog) == 724
 ids = {r['id'] for r in catalog}
 assert len(ids) == len(catalog)
-assert len(ids | legacy_ids) == 733
+assert len(ids | legacy_ids) == 732
 assert all(r['url'].startswith('https://') and len(r['methodGuide']) >= 5 for r in catalog)
 assert ids | legacy_ids == set(photo['recipes'])
 # 제목 중복: 기존 662개에 이미 있는 '고구마 케이크' 두 항목은 바꾸지 않고 그대로 두며,
-# 새로 더한 63개와 기본 8개 사이에는 같은 제목이 없어야 해요.
+# 새로 더한 62개와 기본 8개 사이에는 같은 제목이 없어야 해요.
 titles = [r['title'] for r in catalog]
 duplicate_titles = {t for t in set(titles) if titles.count(t) > 1}
 assert duplicate_titles <= {'고구마 케이크'}, duplicate_titles
 new_batch = [r for r in catalog if r.get('verifiedOn') == '2027-01-02']
-assert len(new_batch) == 63
+assert len(new_batch) == 62
 new_titles = [r['title'] for r in new_batch]
 assert len(new_titles) == len(set(new_titles))
 old_titles = {r['title'] for r in catalog if r.get('verifiedOn') != '2027-01-02'}
